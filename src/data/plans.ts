@@ -6,8 +6,8 @@
 export const UNIQUE = [
   {
     title: "Owns its own grid",
-    body: "Burbank Water and Power — municipal electric + water since the 1913 bond votes. 99.997% electric reliability (APPA RP3); targeting 100% zero-carbon power by 2040, five years ahead of state law.",
-    src: "https://www.burbankwaterandpower.com/the-history-of-bwp",
+    body: "Burbank Water and Power — municipal electric + water since the 1913 bond votes. 99.997% electric reliability per BWP itself (APPA RP3 top tier); targeting 100% zero-carbon power by 2040, five years ahead of state law.",
+    src: "https://burbankwaterandpower.com/electric/power-delivery/electric-reliability",
   },
   {
     title: "Municipal fiber network",
@@ -16,7 +16,7 @@ export const UNIQUE = [
   },
   {
     title: "Co-owns its airport",
-    body: "Hollywood Burbank Airport is run by the Burbank-Glendale-Pasadena Airport Authority (a three-city JPA; Burbank appoints 3 of 9 commissioners). Its $1.3B replacement terminal opened Oct 13, 2026.",
+    body: "Hollywood Burbank Airport is run by the Burbank-Glendale-Pasadena Airport Authority (a three-city JPA; Burbank appoints 3 of 9 commissioners). Its ~$1.2–1.3B replacement terminal opened Oct 13, 2026.",
     src: "https://www.hollywoodburbankairport.com/airport-authority/commissioners-staff/",
   },
   {
@@ -44,7 +44,7 @@ export const PLANS: Plan[] = [
     name: "Airport replacement terminal (Elevate BUR)",
     status: "done",
     statusLabel: "Opened Oct 13, 2026",
-    body: "$1.3B, 355,000 sq ft, same 14 gates (per Measure B, 2016). The 1930 terminal must be demolished within 12 months.",
+    body: "~$1.2–1.3B (the Authority's FAQ says $1.2B; press reported $1.3B), 355,000 sq ft, same 14 gates (per Measure B, 2016). The 1930 terminal must be demolished within 12 months.",
     src: "https://airlinegeeks.com/2026/10/14/hollywood-burbank-opens-new-1-3b-terminal/",
   },
   {
@@ -99,7 +99,7 @@ export const PLANS: Plan[] = [
 ];
 
 export const WATCHLIST = [
-  "Rent stabilization: all three 2026 winners ran on housing affordability; an Oct 2025 council vote (3–1) directed staff toward a ~4% rent cap ordinance.",
+  "Rent stabilization: all three 2026 winners ran on housing affordability; an Oct 2025 council vote (3–1, per coverage and AAGLA's opposition letter; post-vote status unconfirmed) directed staff toward a ~4% rent cap ordinance.",
   "Dec 14, 2026: new council sworn in; mayor/vice mayor chosen.",
   "Election-method ordinance under Measure CC, in the CVRA settlement's shadow.",
   "Specific-plan adoption votes (Downtown TOD, Media District, Golden State, Rancho) in 2027.",

@@ -15,7 +15,7 @@ export type Person = {
 
 export const TRANSITION_NOTE = {
   headline: "Council transition in progress",
-  body: "The November 3, 2026 election re-elected Nikki Perez and elected Mike Van Gorder and Nolan Southerland. Sitting Mayor Tamala Takahashi lost her seat; Vice Mayor Zizette Mullins did not run. The new council is sworn in December 14, 2026, when it also picks the next mayor and vice mayor. With Konstantine Anthony, DSA members hold a majority — reported by the Burbank Leader as the first DSA-member majority on any U.S. city council.",
+  body: "The November 3, 2026 election re-elected Nikki Perez and elected Mike Van Gorder and Nolan Southerland. Sitting Mayor Tamala Takahashi lost her seat; Vice Mayor Zizette Mullins did not run. The new council is sworn in December 14, 2026, when it also picks the next mayor and vice mayor. With Konstantine Anthony, DSA members hold a majority — the Burbank Leader called it the first DSA-member majority on any U.S. city council; LAist and DSA-LA claim only the first on the West Coast.",
   src: "https://outlooknewspapers.com/burbankleader/voters-elect-historic-dsa-majority-to-city-council/article_c26eb1e8-edd2-435d-ba1d-591ab8f29f5d.html",
 };
 

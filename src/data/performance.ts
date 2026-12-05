@@ -4,12 +4,12 @@
  */
 
 export const PERF_EVIDENCE = [
-  { label: "External audits", value: "Clean", note: "unmodified opinions, no material weaknesses (LSL CPAs)", good: true, src: "https://www.burbankca.gov/documents/d/financial-services/acfr-2025" },
+  { label: "External audits", value: "Clean, one blemish", note: "FY23-24: ~$9M of grant revenue misbooked (finding 2024-001 — the report calls it both 'significant deficiency' and 'material weakness'); fixed, FY24-25 letter clean", good: true, src: "https://www.burbankca.gov/documents/d/financial-services/city-of-burbank-report-on-ic-gas-final-01-13-25" },
   { label: "Fire department", value: "ISO Class 1", note: "Standards of Cover 2025 + annual reports", good: true, src: "https://www.burbankca.gov/documents/d/fire-department/2025-annual-report" },
-  { label: "Streets (PCI)", value: "73 · good", note: "but alleys rate 44 ('poor'); $51.7M backlog", good: true, src: "https://www.burbankca.gov/documents/d/public-works/2025-pavement-management-program-update" },
-  { label: "Grid reliability", value: "99.997%", note: "APPA RP3 top-tier; rates rising 9.9%/yr", good: true, src: "https://burbankwaterandpower.com/electric/power-delivery/electric-reliability" },
+  { label: "Streets (PCI)", value: "73 · good", note: "2025 PMP report; alleys rate 44 ('poor'); $51.7M backlog", good: true, src: "https://www.burbankca.gov/documents/d/public-works/2025-pavement-management-program-update" },
+  { label: "Grid reliability", value: "99.997%", note: "self-reported by BWP (its ACFR narrative says 99.9%); APPA RP3 top-tier; rates rising 9.9%/yr", good: true, src: "https://burbankwaterandpower.com/electric/power-delivery/electric-reliability" },
   { label: "Resident satisfaction", value: "~9 in 10", note: "rate Burbank excellent/good — but that survey was 2022", good: true, src: "https://www.burbankca.gov/2022-community-survey" },
-  { label: "Police oversight", value: "OIR Group", note: "independent annual audits of BPD + Police Commission", good: true, src: "https://www.burbankca.gov/documents/d/police-department/oir-group-2025-review-of-burbank-pd" },
+  { label: "Police oversight", value: "OIR Group", note: "independent outside reviews of BPD (2025 report) + Police Commission", good: true, src: "https://www.burbankca.gov/documents/d/police-department/oir-group-2025-review-of-burbank-pd" },
 ];
 
 export const PERF_HOLES = [

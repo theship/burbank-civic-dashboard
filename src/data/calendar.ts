@@ -42,7 +42,7 @@ export const YEAR_CYCLE: MonthEntry[] = [
   },
   {
     month: "June",
-    civic: ["Budget public hearing & adoption (early June)", "Pride Month proclamation"],
+    civic: ["Budget public hearing & adoption (early June)", "Pride Month proclamation (issued 2023; recurrence unverified)"],
     community: ["Civitan Jamboree Day (George Izay Park)", "Road Kings car show", "The Big Run"],
   },
   {
@@ -63,7 +63,7 @@ export const YEAR_CYCLE: MonthEntry[] = [
   {
     month: "October",
     civic: ["Candidate forums (LWV; Chamber + Leadership Burbank) in election years", "Mayor's State of the City luncheon"],
-    community: ["The Halloween yard-haunt streets (California St, N. Clybourn, N. Valley, Beachwood) — community Haunt Map, 125 stops in 2026", "City Halloween carnival"],
+    community: ["The Halloween yard-haunt streets (California St, N. Clybourn, N. Valley — plus the famous 702 N. Beachwood Dr.) — community Haunt Map, 125 stops in 2026", "City Halloween carnival"],
   },
   {
     month: "November",

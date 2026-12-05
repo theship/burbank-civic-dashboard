@@ -12,7 +12,7 @@
   --color-surface-2: #222222; /* raised wells */
   --color-ink: #efefef; /* primary ink */
   --color-ink-2: #9c9c9c; /* secondary ink */
-  --color-ink-3: #6e6e6e; /* tertiary / de-emphasized */
+  --color-ink-3: #8a8a8a; /* tertiary / de-emphasized (≥4.5:1 on #191919 — used at small sizes) */
   --color-grid: #303030; /* hairline gridline */
   --color-axis: #474747; /* baseline / axis */
   --color-edge: rgba(255, 255, 255, 0.1); /* hairline ring */

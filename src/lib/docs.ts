@@ -22,7 +22,7 @@ export const DOCS: DocMeta[] = [
     file: "government.md",
     title: "Who Runs Burbank and How",
     blurb:
-      "The charter, the council (including the Nov 2026 results and the Dec 14 transition), every department head, all 23 boards and commissions, what's unique, and exactly how decisions get made.",
+      "The charter, the council (including the certified Nov 2026 results and the Dec 14 transition), every department head, the boards and commissions, what's unique, and exactly how decisions get made.",
   },
   {
     slug: "finances",
@@ -58,6 +58,55 @@ export const DOCS: DocMeta[] = [
     title: "Community Life & Third Spaces",
     blurb:
       "The real event calendar, the Halloween yard-haunt streets, farmers market, community gardens, a very active library system, lodges, theatres, congregations, queer community anchors, and the parks.",
+  },
+  {
+    slug: "demographics",
+    file: "demographics.md",
+    title: "Who Lives Here",
+    blurb:
+      "The base layer: population flat since 2020, a 56.7% renter city, median rent ~$2,100 with 59% of renters rent-burdened, $97k median income — the demographics underneath the tenant politics — plus the homeless-count series and its measurement discrepancy.",
+  },
+  {
+    slug: "economic-power",
+    file: "economic-power.md",
+    title: "Who Holds Economic Power",
+    blurb:
+      "The principal employers table (WBD 8,230 jobs; Disney; the airport; Providence Saint Joseph), top property-tax producers, the Worthe and Cusumano real-estate positions, office vacancy ~21%, the WBD→Paramount Skydance close, and the 2026-28 mega-events exposure.",
+  },
+  {
+    slug: "busd",
+    file: "busd.md",
+    title: "BUSD: The Schools Crisis",
+    blurb:
+      "A separate government in fiscal distress: FCMAT 'high risk', LACOE going-concern designation, $6M ongoing cuts, enrollment down to ~13,800 and falling, the Tabet felony case, and the Nov 2026 board election.",
+  },
+  {
+    slug: "outcomes-risk",
+    file: "outcomes-risk.md",
+    title: "Outcomes & Risk",
+    blurb:
+      "Quantified: crime time series 2019-2025 (violent peaked 2024, property now below 2019), RHNA delivery at 20.6% of target, Very High Fire Hazard Severity Zone acreage, the soft-story retrofit ordinance, and FAIR Plan insurance growth +236%.",
+  },
+  {
+    slug: "records-texture",
+    file: "records-texture.md",
+    title: "The Adversarial Record & Civic Texture",
+    blurb:
+      "What oversight documents and the community's own voice say: audit finding 2024-001 read in full (~$9M grant misbooking), the litigation docket, the biggest public-comment nights, r/Burbank's real themes, ANCA-Burbank and Armenian civic life, Burbank Housing Corporation, and the no-neighborhood-associations finding.",
+  },
+  {
+    slug: "money-politics",
+    file: "money-politics.md",
+    title: "Money in Politics",
+    blurb:
+      "Who funded the 2026 election, from the actual filings: the $500 local limit, the landlord committee's $163.6k, union independent expenditures that all backed losers, the DSA winners' ~$1.10-per-vote campaigns, self-loans, and the 2024 record $630k PAC cycle.",
+  },
+  {
+    slug: "benchmarks",
+    file: "benchmarks.md",
+    title: "Burbank vs Its Peers",
+    blurb:
+      "Per-capita benchmarking against Glendale, Pasadena, Santa Monica, and Torrance from State Controller data: spending, police, debt (Burbank has $0 governmental bonded debt), pension funding ~75%, staffing ratios, turnout, and every tax rate — with the arithmetic shown.",
   },
   {
     slug: "data-feeds",

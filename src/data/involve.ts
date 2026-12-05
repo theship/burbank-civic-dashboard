@@ -27,7 +27,7 @@ export const LADDER = [
     step: "3 · Plug into your issue (this quarter)",
     items: [
       { text: "Housing/renters: Burbank Tenants Union — the most consequential grassroots force of 2024–26 (drove the tenant-protection ordinance and the rent-cap push)", url: "https://actionnetwork.org/groups/burbank-tenants-union" },
-      { text: "National politics: Indivisible CA27 (there is no 'Indivisible Burbank') — ran the Stop Avelo airport campaign; big rallies at Lincoln Park and City Hall", url: "https://sites.google.com/view/indivisibleca27/about-us" },
+      { text: "National politics: Indivisible CA27 (there is no 'Indivisible Burbank') — ran the Stop Avelo airport campaign; big rallies at Lincoln Park and City Hall (chapter attribution for the rallies per coverage, partially unverified)", url: "https://sites.google.com/view/indivisibleca27/about-us" },
       { text: "Elections/forums: League of Women Voters Greater LA, Glendale/Burbank Unit", url: "https://my.lwv.org/california/los-angeles" },
       { text: "Environment: Sierra Club Verdugo Hills Group; city Earth Day partners", url: "https://www.sierraclub.org/angeles/verdugo-hills" },
       { text: "Women/girls: Zonta Club of Burbank Area (won a 2025 anti-trafficking ordinance); Burbank BPW (2nd Thursdays)", url: "https://myburbank.com/category/clubs/zonta/" },

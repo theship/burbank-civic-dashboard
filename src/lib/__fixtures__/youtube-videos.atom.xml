@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCNDlWLv3ZR1YlYRBxemNF3A"/>
+ <id>yt:channel:NDlWLv3ZR1YlYRBxemNF3A</id>
+ <yt:channelId>NDlWLv3ZR1YlYRBxemNF3A</yt:channelId>
+ <title>TheBurbankChannel</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UCNDlWLv3ZR1YlYRBxemNF3A"/>
+ <author>
+  <name>TheBurbankChannel</name>
+  <uri>https://www.youtube.com/channel/UCNDlWLv3ZR1YlYRBxemNF3A</uri>
+ </author>
+ <published>2012-09-07T07:05:04+00:00</published>
+ <entry>
+  <id>yt:video:jP2An05kD8A</id>
+  <yt:videoId>jP2An05kD8A</yt:videoId>
+  <yt:channelId>UCNDlWLv3ZR1YlYRBxemNF3A</yt:channelId>
+  <title>Veterans Day Ceremony 2026</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=jP2An05kD8A"/>
+  <author>
+   <name>TheBurbankChannel</name>
+   <uri>https://www.youtube.com/channel/UCNDlWLv3ZR1YlYRBxemNF3A</uri>
+  </author>
+  <published>2026-11-24T17:44:39+00:00</published>
+  <updated>2026-11-28T21:55:49+00:00</updated>
+  <media:group>
+   <media:title>Veterans Day Ceremony 2026</media:title>
+   <media:content url="https://www.youtube.com/v/jP2An05kD8A?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/jP2An05kD8A/hqdefault.jpg" width="480" height="360"/>
+   <media:description>City of Burbank Veterans Day Ceremony, Honoring All Who Served - November 11, 2026</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="74"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:5cCjHVqbOEc</id>
+  <yt:videoId>5cCjHVqbOEc</yt:videoId>
+  <yt:channelId>UCNDlWLv3ZR1YlYRBxemNF3A</yt:channelId>
+  <title>Burbank Police Commission Meeting - November 18, 2026</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=5cCjHVqbOEc"/>
+  <author>
+   <name>TheBurbankChannel</name>
+   <uri>https://www.youtube.com/channel/UCNDlWLv3ZR1YlYRBxemNF3A</uri>
+  </author>
+  <published>2026-11-19T18:39:34+00:00</published>
+  <updated>2026-11-22T21:28:31+00:00</updated>
+  <media:group>
+   <media:title>Burbank Police Commission Meeting - November 18, 2026</media:title>
+   <media:content url="https://www.youtube.com/v/5cCjHVqbOEc?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/5cCjHVqbOEc/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Burbank Police Commission Meeting - November 18, 2026</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="208"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:KJX7rrv0Nm8</id>
+  <yt:videoId>KJX7rrv0Nm8</yt:videoId>
+  <yt:channelId>UCNDlWLv3ZR1YlYRBxemNF3A</yt:channelId>
+  <title>Burbank City Council Study Session Meeting - November 17, 2026</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=KJX7rrv0Nm8"/>
+  <author>
+   <name>TheBurbankChannel</name>
+   <uri>https://www.youtube.com/channel/UCNDlWLv3ZR1YlYRBxemNF3A</uri>
+  </author>
+  <published>2026-11-18T15:55:40+00:00</published>
+  <updated>2026-11-19T18:24:19+00:00</updated>
+  <media:group>
+   <media:title>Burbank City Council Study Session Meeting - November 17, 2026</media:title>
+   <media:content url="https://www.youtube.com/v/KJX7rrv0Nm8?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/KJX7rrv0Nm8/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Burbank City Council Study Session Meeting - November 17, 2026</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="220"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:By8Mm90dJCo</id>
+  <yt:videoId>By8Mm90dJCo</yt:videoId>
+  <yt:channelId>UCNDlWLv3ZR1YlYRBxemNF3A</yt:channelId>
+  <title>Burbank City Council Meeting - November 17, 2026</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=By8Mm90dJCo"/>
+  <author>
+   <name>TheBurbankChannel</name>
+   <uri>https://www.youtube.com/channel/UCNDlWLv3ZR1YlYRBxemNF3A</uri>
+  </author>
+  <published>2026-11-18T08:51:44+00:00</published>
+  <updated>2026-12-04T09:34:55+00:00</updated>
+  <media:group>
+   <media:title>Burbank City Council Meeting - November 17, 2026</media:title>
+   <media:content url="https://www.youtube.com/v/By8Mm90dJCo?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/By8Mm90dJCo/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Burbank City Council Meeting - November 17, 2026</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="1693"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:J0lcPeHgqy0</id>
+  <yt:videoId>J0lcPeHgqy0</yt:videoId>
+  <yt:channelId>UCNDlWLv3ZR1YlYRBxemNF3A</yt:channelId>
+  <title>Burbank City Council Closed Session Meeting - November 17, 2026</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=J0lcPeHgqy0"/>
+  <author>
+   <name>TheBurbankChannel</name>
+   <uri>https://www.youtube.com/channel/UCNDlWLv3ZR1YlYRBxemNF3A</uri>
+  </author>
+  <published>2026-11-18T00:16:22+00:00</published>
+  <updated>2026-11-20T22:02:03+00:00</updated>
+  <media:group>
+   <media:title>Burbank City Council Closed Session Meeting - November 17, 2026</media:title>
+   <media:content url="https://www.youtube.com/v/J0lcPeHgqy0?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/J0lcPeHgqy0/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Burbank City Council Closed Session Meeting - November 17, 2026</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="88"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:v9Y5VLb5Q8g</id>
+  <yt:videoId>v9Y5VLb5Q8g</yt:videoId>
+  <yt:channelId>UCNDlWLv3ZR1YlYRBxemNF3A</yt:channelId>
+  <title>Burbank Parks and Recreation Board Meeting - November 12, 2026</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=v9Y5VLb5Q8g"/>
+  <author>
+   <name>TheBurbankChannel</name>
+   <uri>https://www.youtube.com/channel/UCNDlWLv3ZR1YlYRBxemNF3A</uri>
+  </author>
+  <published>2026-11-13T17:40:50+00:00</published>
+  <updated>2026-11-18T17:03:22+00:00</updated>
+  <media:group>
+   <media:title>Burbank Parks and Recreation Board Meeting - November 12, 2026</media:title>
+   <media:content url="https://www.youtube.com/v/v9Y5VLb5Q8g?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/v9Y5VLb5Q8g/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Burbank Parks and Recreation Board Meeting - November 12, 2026</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="150"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:4sKkiexuMRU</id>
+  <yt:videoId>4sKkiexuMRU</yt:videoId>
+  <yt:channelId>UCNDlWLv3ZR1YlYRBxemNF3A</yt:channelId>
+  <title>Burbank City Council Meeting - November 10, 2026</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=4sKkiexuMRU"/>
+  <author>
+   <name>TheBurbankChannel</name>
+   <uri>https://www.youtube.com/channel/UCNDlWLv3ZR1YlYRBxemNF3A</uri>
+  </author>
+  <published>2026-11-11T16:34:45+00:00</published>
+  <updated>2026-11-18T17:03:03+00:00</updated>
+  <media:group>
+   <media:title>Burbank City Council Meeting - November 10, 2026</media:title>
+   <media:content url="https://www.youtube.com/v/4sKkiexuMRU?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/4sKkiexuMRU/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Burbank City Council Meeting - November 10, 2026</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="750"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:1u8PG2w4SYY</id>
+  <yt:videoId>1u8PG2w4SYY</yt:videoId>
+  <yt:channelId>UCNDlWLv3ZR1YlYRBxemNF3A</yt:channelId>
+  <title>Burbank City Council Closed Session Meeting - November 10, 2026</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=1u8PG2w4SYY"/>
+  <author>
+   <name>TheBurbankChannel</name>
+   <uri>https://www.youtube.com/channel/UCNDlWLv3ZR1YlYRBxemNF3A</uri>
+  </author>
+  <published>2026-11-11T00:42:10+00:00</published>
+  <updated>2026-11-14T00:03:13+00:00</updated>
+  <media:group>
+   <media:title>Burbank City Council Closed Session Meeting - November 10, 2026</media:title>
+   <media:content url="https://www.youtube.com/v/1u8PG2w4SYY?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/1u8PG2w4SYY/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Burbank City Council Closed Session Meeting - November 10, 2026</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="95"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:jQRg6oE95Fw</id>
+  <yt:videoId>jQRg6oE95Fw</yt:videoId>
+  <yt:channelId>UCNDlWLv3ZR1YlYRBxemNF3A</yt:channelId>
+  <title>Burbank Planning Commission Meeting - November 9, 2026</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=jQRg6oE95Fw"/>
+  <author>
+   <name>TheBurbankChannel</name>
+   <uri>https://www.youtube.com/channel/UCNDlWLv3ZR1YlYRBxemNF3A</uri>
+  </author>
+  <published>2026-11-10T15:44:09+00:00</published>
+  <updated>2026-11-27T15:57:26+00:00</updated>
+  <media:group>
+   <media:title>Burbank Planning Commission Meeting - November 9, 2026</media:title>
+   <media:content url="https://www.youtube.com/v/jQRg6oE95Fw?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/jQRg6oE95Fw/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Burbank Planning Commission Meeting - November 9, 2026</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="228"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:p3jbBl_1KGk</id>
+  <yt:videoId>p3jbBl_1KGk</yt:videoId>
+  <yt:channelId>UCNDlWLv3ZR1YlYRBxemNF3A</yt:channelId>
+  <title>Mayor’s Show with Mayor Tamala Takahashi - touring the new Hollywood Burbank Airport</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/p3jbBl_1KGk"/>
+  <author>
+   <name>TheBurbankChannel</name>
+   <uri>https://www.youtube.com/channel/UCNDlWLv3ZR1YlYRBxemNF3A</uri>
+  </author>
+  <published>2026-10-29T23:27:11+00:00</published>
+  <updated>2026-12-01T07:33:51+00:00</updated>
+  <media:group>
+   <media:title>Mayor’s Show with Mayor Tamala Takahashi - touring the new Hollywood Burbank Airport</media:title>
+   <media:content url="https://www.youtube.com/v/p3jbBl_1KGk?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/p3jbBl_1KGk/hqdefault.jpg" width="480" height="360"/>
+   <media:description>✈️ On this episode of the Mayor’s Show, Mayor Tamala Takahashi takes you inside the NEW Hollywood Burbank Airport passenger terminal!
+ 
+A new era of travel has officially arrived in Burbank! After years of planning, the new terminal is officially open, combining everything travelers love about Hollywood Burbank Airport with modern amenities, a fresh new design, and a 100% all-electric facility.
+ 
+Join Mayor Takahashi for a sneak peek at the new terminal and all it has to offer. We can’t wait for you to experience it for yourself! ✈️</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="929"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:kAivXgEfUfs</id>
+  <yt:videoId>kAivXgEfUfs</yt:videoId>
+  <yt:channelId>UCNDlWLv3ZR1YlYRBxemNF3A</yt:channelId>
+  <title>Burbank City Council Meeting - October 27, 2026</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=kAivXgEfUfs"/>
+  <author>
+   <name>TheBurbankChannel</name>
+   <uri>https://www.youtube.com/channel/UCNDlWLv3ZR1YlYRBxemNF3A</uri>
+  </author>
+  <published>2026-10-28T03:32:51+00:00</published>
+  <updated>2026-11-27T15:57:02+00:00</updated>
+  <media:group>
+   <media:title>Burbank City Council Meeting - October 27, 2026</media:title>
+   <media:content url="https://www.youtube.com/v/kAivXgEfUfs?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/kAivXgEfUfs/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Burbank City Council Meeting - October 27, 2026</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="756"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:NU1WHqO9Uhg</id>
+  <yt:videoId>NU1WHqO9Uhg</yt:videoId>
+  <yt:channelId>UCNDlWLv3ZR1YlYRBxemNF3A</yt:channelId>
+  <title>Burbank Planning Commission Meeting - October 26, 2026</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=NU1WHqO9Uhg"/>
+  <author>
+   <name>TheBurbankChannel</name>
+   <uri>https://www.youtube.com/channel/UCNDlWLv3ZR1YlYRBxemNF3A</uri>
+  </author>
+  <published>2026-10-27T17:18:27+00:00</published>
+  <updated>2026-11-22T14:25:08+00:00</updated>
+  <media:group>
+   <media:title>Burbank Planning Commission Meeting - October 26, 2026</media:title>
+   <media:content url="https://www.youtube.com/v/NU1WHqO9Uhg?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/NU1WHqO9Uhg/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Burbank Planning Commission Meeting - October 26, 2026</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="234"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:duqJOSLBymA</id>
+  <yt:videoId>duqJOSLBymA</yt:videoId>
+  <yt:channelId>UCNDlWLv3ZR1YlYRBxemNF3A</yt:channelId>
+  <title>Mayor’s Minute - October 27, 2026</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/duqJOSLBymA"/>
+  <author>
+   <name>TheBurbankChannel</name>
+   <uri>https://www.youtube.com/channel/UCNDlWLv3ZR1YlYRBxemNF3A</uri>
+  </author>
+  <published>2026-10-26T23:47:03+00:00</published>
+  <updated>2026-11-30T04:19:38+00:00</updated>
+  <media:group>
+   <media:title>Mayor’s Minute - October 27, 2026</media:title>
+   <media:content url="https://www.youtube.com/v/duqJOSLBymA?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/duqJOSLBymA/hqdefault.jpg" width="480" height="360"/>
+   <media:description>📽️ Check out this week's Mayor's Minute with Mayor Tamala Takahashi to learn about what items will be discussed at the October 27, 2026 City Council Meeting. 
+
+🔗 Full Agenda Available Here: https://bit.ly/4ildt2u</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="237"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:OF06bujP6h4</id>
+  <yt:videoId>OF06bujP6h4</yt:videoId>
+  <yt:channelId>UCNDlWLv3ZR1YlYRBxemNF3A</yt:channelId>
+  <title>Burbank Infrastructure Oversight Board Meeting - October 22, 2026</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=OF06bujP6h4"/>
+  <author>
+   <name>TheBurbankChannel</name>
+   <uri>https://www.youtube.com/channel/UCNDlWLv3ZR1YlYRBxemNF3A</uri>
+  </author>
+  <published>2026-10-23T15:45:20+00:00</published>
+  <updated>2026-11-21T15:16:35+00:00</updated>
+  <media:group>
+   <media:title>Burbank Infrastructure Oversight Board Meeting - October 22, 2026</media:title>
+   <media:content url="https://www.youtube.com/v/OF06bujP6h4?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/OF06bujP6h4/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Burbank Infrastructure Oversight Board Meeting - October 22, 2026</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="251"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:hvRYYG4zrvY</id>
+  <yt:videoId>hvRYYG4zrvY</yt:videoId>
+  <yt:channelId>UCNDlWLv3ZR1YlYRBxemNF3A</yt:channelId>
+  <title>2026 State of the City Address and Luncheon</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=hvRYYG4zrvY"/>
+  <author>
+   <name>TheBurbankChannel</name>
+   <uri>https://www.youtube.com/channel/UCNDlWLv3ZR1YlYRBxemNF3A</uri>
+  </author>
+  <published>2026-10-22T17:21:51+00:00</published>
+  <updated>2026-12-02T19:43:27+00:00</updated>
+  <media:group>
+   <media:title>2026 State of the City Address and Luncheon</media:title>
+   <media:content url="https://www.youtube.com/v/hvRYYG4zrvY?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/hvRYYG4zrvY/hqdefault.jpg" width="480" height="360"/>
+   <media:description>On October 15, 2026, The Burbank Chamber of Commerce hosted the 2026 State of the City Address and Luncheon with Mayor Tamala Takahashi. Watch now to learn about all that is happening in the City of Burbank.</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="205"/>
+   </media:community>
+  </media:group>
+ </entry>
+</feed>

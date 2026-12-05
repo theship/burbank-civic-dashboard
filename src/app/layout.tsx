@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 
 const nav = [
   { href: "/", label: "State of the Government" },
+  { href: "/who", label: "Who's Who" },
   { href: "/get-involved", label: "Get Involved" },
   { href: "/history", label: "History" },
   { href: "/research", label: "Research Library" },
@@ -25,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="text-[15px] font-bold tracking-tight">
                 BURBANK<span className="text-s1">/CIVIC</span>
               </span>
-              <span className="text-[11px] text-ink-3 uppercase tracking-widest hidden sm:inline">
+              <span className="text-[11px] text-ink-3 uppercase tracking-widest">
                 unofficial · citation-first
               </span>
             </Link>
@@ -52,7 +53,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               City of Burbank. Live tiles pull public feeds; everything else is
               a researched snapshot <strong className="text-ink-2">as of December 4, 2026</strong>,
               with sources linked in place. Flagged items the research could not
-              verify are marked.
+              verify are marked. Spot an error? Every fact links its source —
+              corrections are welcome and will be dated in place.
             </p>
             <p>
               Primary sources:{" "}

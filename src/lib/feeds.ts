@@ -14,17 +14,23 @@ const UA = {
   Accept: "*/*",
 };
 
-const parser = new XMLParser({
+export const parser = new XMLParser({
   ignoreAttributes: false,
   attributeNamePrefix: "@_",
+  processEntities: true,
+  htmlEntities: true,
 });
 
 async function get(url: string, revalidate: number): Promise<string | null> {
   try {
     const res = await fetch(url, { headers: UA, next: { revalidate } });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.warn(`[feeds] ${res.status} from ${new URL(url).host}`);
+      return null;
+    }
     return await res.text();
-  } catch {
+  } catch (e) {
+    console.warn(`[feeds] fetch failed for ${new URL(url).host}: ${String(e)}`);
     return null;
   }
 }
@@ -34,9 +40,23 @@ function toArray<T>(x: T | T[] | undefined): T[] {
   return Array.isArray(x) ? x : [x];
 }
 
+/** Feeds are external input: only ever emit http(s) hrefs into the page. */
+function safeUrl(raw: unknown, fallback: string): string {
+  const s = String(raw ?? "");
+  if (/^https?:\/\//i.test(s)) return s;
+  return fallback;
+}
+
+/** Today's calendar date in Burbank (America/Los_Angeles), as "YYYY-MM-DD". */
+export function todayPacificYmd(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Los_Angeles",
+  }).format(new Date());
+}
+
 /* ---------------- Meetings (Granicus agendas RSS) ---------------- */
 
-export type Meeting = { title: string; body: string; date: Date | null; link: string };
+export type Meeting = { title: string; body: string; date: Date | null; ymd: string | null; link: string };
 
 const MONTHS: Record<string, number> = {
   Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
@@ -44,13 +64,22 @@ const MONTHS: Record<string, number> = {
 };
 
 /** Granicus titles look like "City Council Meeting - Dec 08, 2026". */
-function parseGranicusTitle(title: string): { body: string; date: Date | null } {
+export function parseGranicusTitle(title: string): {
+  body: string;
+  date: Date | null;
+  ymd: string | null;
+} {
   const m = title.match(/^(.*?)\s*-\s*([A-Z][a-z]{2})\s+(\d{1,2}),\s*(\d{4})\s*$/);
-  if (!m) return { body: title, date: null };
+  if (!m) return { body: title, date: null, ymd: null };
   const [, body, mon, day, year] = m;
   const mi = MONTHS[mon];
-  if (mi === undefined) return { body: title, date: null };
-  return { body: body.trim(), date: new Date(Number(year), mi, Number(day)) };
+  if (mi === undefined) return { body: title, date: null, ymd: null };
+  // Granicus dates are Burbank-local calendar dates. Compare them as Y-M-D
+  // strings against the Pacific "today" — never via Date objects, whose
+  // midnight is the *server's* timezone (UTC on Vercel would drop a meeting
+  // from the list from 4 p.m. Pacific on the meeting day).
+  const ymd = `${year}-${String(mi + 1).padStart(2, "0")}-${String(Number(day)).padStart(2, "0")}`;
+  return { body: body.trim(), date: new Date(Number(year), mi, Number(day)), ymd };
 }
 
 export async function getUpcomingMeetings(): Promise<Meeting[] | null> {
@@ -62,16 +91,21 @@ export async function getUpcomingMeetings(): Promise<Meeting[] | null> {
   try {
     const doc = parser.parse(xml);
     const items = toArray<Record<string, unknown>>(doc?.rss?.channel?.item);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const today = todayPacificYmd();
     const meetings = items
       .map((it) => {
         const title = String(it.title ?? "");
-        const { body, date } = parseGranicusTitle(title);
-        return { title, body, date, link: String(it.link ?? "") };
+        const { body, date, ymd } = parseGranicusTitle(title);
+        return {
+          title,
+          body,
+          date,
+          ymd,
+          link: safeUrl(it.link, "https://burbank.granicus.com/ViewPublisher.php?view_id=6"),
+        };
       })
-      .filter((m) => m.date !== null && m.date >= today)
-      .sort((a, b) => (a.date as Date).getTime() - (b.date as Date).getTime());
+      .filter((m) => m.ymd !== null && m.ymd >= today)
+      .sort((a, b) => (a.ymd as string).localeCompare(b.ymd as string));
     return meetings.slice(0, 8);
   } catch {
     return null;
@@ -97,7 +131,7 @@ export async function getLatestVideos(): Promise<Video[] | null> {
       )[0];
       return {
         title: String(e.title ?? ""),
-        link: String((link?.["@_href"] as string) ?? "https://www.youtube.com/@TheBurbankChannel"),
+        link: safeUrl(link?.["@_href"], "https://www.youtube.com/@TheBurbankChannel"),
         published: String(e.published ?? ""),
       };
     });
@@ -117,7 +151,7 @@ function parseRssItems(xml: string, source: string): NewsItem[] {
     const d = it.pubDate ? new Date(String(it.pubDate)) : null;
     return {
       title: String(it.title ?? "").trim(),
-      link: String(it.link ?? ""),
+      link: safeUrl(it.link, "https://myburbank.com/"),
       date: d && !isNaN(d.getTime()) ? d : null,
       source,
     };
@@ -226,7 +260,7 @@ type Candidate = { Name?: unknown; Votes?: unknown; Percentage?: unknown; Winner
  * tree generically: any object with a Title mentioning CITY OF BURBANK whose
  * first array-valued property holds {Name, Votes} rows is a contest.
  */
-function findBurbankContests(node: unknown, out: LiveContest[], depth = 0): void {
+export function findBurbankContests(node: unknown, out: LiveContest[], depth = 0): void {
   if (depth > 8 || out.length > 12 || node === null || typeof node !== "object") return;
   if (Array.isArray(node)) {
     for (const child of node) findBurbankContests(child, out, depth + 1);
@@ -262,7 +296,15 @@ function findBurbankContests(node: unknown, out: LiveContest[], depth = 0): void
   for (const v of Object.values(obj)) findBurbankContests(v, out, depth + 1);
 }
 
+/**
+ * The county feed is specific to the Nov 3, 2026 election (electionID 4348).
+ * After the canvass is certified and the snapshot updated, live polling adds
+ * nothing — and in 2028 it would silently show 2026 data. Hard sunset.
+ */
+const LIVE_ELECTION_SUNSET = "2027-02-01";
+
 export async function getLiveElection(): Promise<LiveContest[] | null> {
+  if (todayPacificYmd() >= LIVE_ELECTION_SUNSET) return null;
   const text = await get(
     "https://results.lavote.gov/ElectionResults/GetElectionData?electionID=4348",
     3600,

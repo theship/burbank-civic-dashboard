@@ -11,7 +11,7 @@ export default function ResearchIndex() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Research Library</h1>
         <p className="text-[13px] text-ink-2 max-w-3xl mt-1">
-          The eight documents behind this dashboard — researched December 4,
+          The fifteen documents behind this dashboard — researched December 4,
           2026, cited inline (primary sources preferred), with anything
           unverifiable flagged in place rather than invented.
         </p>
