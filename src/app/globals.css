@@ -1,49 +1,115 @@
 @import "tailwindcss";
 
 /*
- * Dark-only "operations room" theme.
- * Colors are the dark-mode steps of the validated reference dataviz palette
- * (see research/data-feeds.md + the dataviz method): categorical slots stepped
- * for a #191919 surface, status colors fixed, chrome inks as specified.
+ * Warm-paper light theme — Towndraft surfaces × Primer structure.
+ * Tokens from design/tokens-warm.css (design-system.md + addendum):
+ * series s1–s4 machine-validated on BOTH the white card and the cream
+ * page (ALL CHECKS PASS; s4 ochre under the direct-labels relief rule).
+ * Type scale r2: body unchanged, subheads/ledes raised, 11px = metadata only.
  */
 @theme {
-  --color-page: #0b0b0b; /* page plane */
-  --color-surface: #191919; /* card / chart surface */
-  --color-surface-2: #222222; /* raised wells */
-  --color-ink: #efefef; /* primary ink */
-  --color-ink-2: #9c9c9c; /* secondary ink */
-  --color-ink-3: #8a8a8a; /* tertiary / de-emphasized (≥4.5:1 on #191919 — used at small sizes) */
-  --color-grid: #303030; /* hairline gridline */
-  --color-axis: #474747; /* baseline / axis */
-  --color-edge: rgba(255, 255, 255, 0.1); /* hairline ring */
+  /* ---- surfaces (Towndraft paper + white cards) ---- */
+  --color-page: #faf7f0; /* warm paper page plane */
+  --color-surface: #ffffff; /* white card / chart surface */
+  --color-surface-2: #f7f3ea; /* paper-tinted wells & tiles on the white card */
 
-  /* categorical (dark steps, fixed order) */
-  --color-s1: #338ced; /* blue */
-  --color-s2: #e76624; /* orange */
-  --color-s3: #00a888; /* aqua */
-  --color-s4: #d28e05; /* yellow */
-  --color-s5: #e24d8b; /* magenta */
-  --color-s6: #0aac23; /* green */
-  --color-s7: #9887ef; /* violet */
-  --color-s8: #eb6263; /* red */
+  /* ---- ink ramp — every step ≥4.5:1 on page, surface, and washes ---- */
+  --color-ink: #26251f;
+  --color-ink-2: #4f4d44;
+  --color-ink-3: #6a665b;
 
-  /* sequential blue steps (bars) */
+  /* ---- chrome ---- */
+  --color-grid: #e9e4d9; /* warm hairline gridline / row dividers */
+  --color-axis: #94908a; /* baseline / axis (charts sit on white, never bare paper) */
+  --color-edge: rgba(38, 37, 31, 0.14); /* hairline ring */
+
+  /* ---- categorical series (validated, fixed order) ---- */
+  --color-s1: #0969da; /* blue — series 1 AND the interactive accent */
+  --color-s2: #e05d0e; /* orange */
+  --color-s3: #009178; /* teal */
+  --color-s4: #d99000; /* ochre — direct labels required */
+  --color-s5: #ee7fac;
+  --color-s6: #008a17;
+  --color-s7: #6a4ce2;
+  --color-s8: #ec4647;
+
+  /* ---- sequential blue steps ---- */
   --color-seq-300: #6aabf1;
-  --color-seq-450: #257de0;
+  --color-seq-450: #257de0; /* data only — button hover is accent-hover */
   --color-seq-600: #1757ac;
 
-  /* status (fixed, icon+label always) */
-  --color-good: #0aac23;
-  --color-warning: #fbb315;
-  --color-serious: #f18a59;
-  --color-critical: #dc3c3d;
-  --color-delta-good: #53c556; /* success text on dark */
+  /* ---- neutral series ---- */
+  --color-dim: #8a8f98; /* "the status quo is gray" — non-winner bars */
+
+  /* ---- status / honesty semantics ---- */
+  --color-good: #256e46; /* verified green TEXT */
+  --color-good-fill: #2e8a57; /* verified glyph/fill only, never text */
+  --color-warning: #9a5b06; /* pending amber — never an alarm */
+  --color-serious: #bc4c00;
+  --color-critical: #d1242f;
+  --color-delta-good: #256e46;
+
+  /* ---- washes (chips, pills, banners) ---- */
+  --color-good-muted: #e6f2ea;
+  --color-warning-muted: #fdf3d7;
+  --color-warning-edge: #e5c568;
+  --color-serious-muted: #fff1e5;
+  --color-serious-text: #953800; /* separate-agency chip text on serious-muted */
+  --color-critical-muted: #ffebe9;
+  --color-accent-muted: #e9edf8;
+
+  /* ---- interaction (one blue: citations + nav only) ---- */
+  --color-link: #0969da;
+  --color-accent-fg: #ffffff;
+  --color-accent-hover: #0a5bb5;
+  --color-focus: #0969da;
+
+  /* ---- elevation ---- */
+  --shadow-card: 0 1px 3px rgba(38, 37, 31, 0.08);
+  --shadow-sticky: 0 1px 3px rgba(38, 37, 31, 0.1);
+
+  /* ---- type scale r2 (11px strictly metadata; meaning ≥13px) ---- */
+  --text-2xs: 0.6875rem; /* 11px — datelines, chips, pills, axis labels ONLY */
+  --text-2xs--line-height: 1.45;
+  --text-xs: 0.75rem; /* 12px — kickers, chart section labels, status chips */
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.8125rem; /* 13px — body/p (unchanged), bar labels */
+  --text-sm--line-height: 1.55;
+  --text-base: 0.875rem; /* 14px — emphasized rows, card titles */
+  --text-base--line-height: 1.5;
+  --text-md: 1rem; /* 16px — section heads inside panels */
+  --text-md--line-height: 1.45;
+  --text-lede: 1.0625rem; /* 17px — page/panel intro paragraphs, ≤62ch */
+  --text-lede--line-height: 1.65;
+  --text-lg: 1.125rem; /* 18px — panel titles */
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.3125rem; /* 21px — tile values */
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.75rem; /* 28px — page H1 */
+  --text-2xl--line-height: 1.2;
+  --breakpoint-2xs: 23.4375rem; /* 375px */
 
   --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+/* Large-print reading mode — whole-scale remap (design-system r2) */
+[data-print="lg"] {
+  --text-2xs: 0.9375rem;
+  --text-xs: 1rem;
+  --text-sm: 1.125rem;
+  --text-base: 1.1875rem;
+  --text-md: 1.3125rem;
+  --text-lede: 1.375rem;
+  --text-lg: 1.4375rem;
+  --text-xl: 1.6875rem;
+  --text-2xl: 2.125rem;
+  --text-sm--line-height: 1.6;
+  --text-base--line-height: 1.6;
+  line-height: 1.55;
+}
+
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -53,52 +119,92 @@ body {
 }
 
 ::selection {
-  background: #1757ac;
-  color: #ffffff;
+  background: #e9edf8;
+  color: #26251f;
 }
 
-/* rendered research documents */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Anchor targets land below the sticky mobile bar */
+[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/* ---- honesty-token states (design-system addendum §4) ---- */
+/* PENDING: recessive italic + amber glyph; the glyph alone may pulse. */
+.pending {
+  color: var(--color-ink-3);
+  font-style: italic;
+}
+.pending .glyph {
+  color: var(--color-warning);
+  font-style: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pending .glyph {
+    animation: pending-pulse 2s ease-in-out infinite;
+  }
+  @keyframes pending-pulse {
+    50% {
+      opacity: 0.6;
+    }
+  }
+}
+/* FAILED: faded but present — fade fills/containers, never the words. */
+.failed {
+  opacity: 0.55;
+}
+.failed .label {
+  opacity: 1;
+  color: var(--color-ink-3);
+}
+
+/* ---- rendered research documents (light) ---- */
 .doc {
   max-width: 72ch;
   line-height: 1.65;
   font-size: 0.9375rem;
 }
 .doc h1 {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   margin: 0 0 1rem;
 }
 .doc h2 {
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   font-weight: 650;
   margin: 2rem 0 0.75rem;
   padding-top: 1rem;
   border-top: 1px solid var(--color-grid);
 }
 .doc h3 {
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 650;
   margin: 1.5rem 0 0.5rem;
 }
 .doc p {
   margin: 0.75rem 0;
-  color: #d6d6d6;
+  color: var(--color-ink-2);
 }
 .doc a {
-  color: var(--color-s1);
+  color: var(--color-link);
   text-decoration: underline;
-  text-decoration-color: rgba(51, 140, 237, 0.4);
+  text-decoration-color: rgba(9, 105, 218, 0.4);
   text-underline-offset: 2px;
+  overflow-wrap: anywhere;
 }
 .doc a:hover {
-  text-decoration-color: var(--color-s1);
+  text-decoration-color: var(--color-link);
 }
 .doc ul,
 .doc ol {
   margin: 0.75rem 0;
   padding-left: 1.5rem;
-  color: #d6d6d6;
+  color: var(--color-ink-2);
 }
 .doc ul {
   list-style: disc;
@@ -135,7 +241,7 @@ body {
   border-bottom: 1px solid var(--color-grid);
   padding: 0.4rem 0.75rem 0.4rem 0;
   vertical-align: top;
-  color: #d6d6d6;
+  color: var(--color-ink-2);
 }
 .doc code {
   background: var(--color-surface-2);

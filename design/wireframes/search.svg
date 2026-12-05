@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif">
+  <style>
+    .page { fill:#ffffff; stroke:#d0d7de; }
+    .box  { fill:#f6f8fa; stroke:#d0d7de; rx:6; }
+    .box2 { fill:#ffffff; stroke:#d0d7de; rx:6; }
+    .t    { fill:#1f2328; font-size:13px; font-weight:600; }
+    .s    { fill:#656d76; font-size:10.5px; }
+    .tiny { fill:#8c959f; font-size:9px; letter-spacing:.06em; }
+    .chip { fill:#ffffff; stroke:#8c959f; rx:8; }
+    .hl   { fill:#1f2328; font-size:10.5px; font-weight:700; }
+  </style>
+  <rect class="page" x="8" y="8" width="984" height="744"/>
+  <text class="tiny" x="20" y="26">SEARCH — /search?q=don't+la (server-rendered GET form, works with zero JS) · ⌘K / "/" opens same thing as an overlay palette (progressive enhancement)</text>
+
+  <rect class="box2" x="20" y="38" width="960" height="46"/>
+  <rect class="chip" x="32" y="48" width="560" height="26"/>
+  <text class="t" x="44" y="66">don't la my burbank▌</text>
+  <text class="s" x="610" y="66">[ Search ]  — plain &lt;form method=GET&gt;</text>
+
+  <!-- type filters -->
+  <rect class="chip" x="20" y="94" width="54" height="18"/><text class="s" x="30" y="107">All 14</text>
+  <rect class="chip" x="82" y="94" width="78" height="18"/><text class="s" x="92" y="107">People/Orgs 2</text>
+  <rect class="chip" x="168" y="94" width="58" height="18"/><text class="s" x="178" y="107">Claims 6</text>
+  <rect class="chip" x="234" y="94" width="92" height="18"/><text class="s" x="244" y="107">Research docs 4</text>
+  <rect class="chip" x="334" y="94" width="62" height="18"/><text class="s" x="344" y="107">Events 1</text>
+  <rect class="chip" x="404" y="94" width="68" height="18"/><text class="s" x="414" y="107">Datasets 1</text>
+  <text class="tiny" x="490" y="107">FILTERS = QUERY PARAMS (&amp;type=org) — SHAREABLE URLS</text>
+
+  <!-- result 1: entity -->
+  <rect class="box2" x="20" y="122" width="960" height="92"/>
+  <rect class="chip" x="32" y="132" width="40" height="16"/><text class="tiny" x="40" y="143">ORG</text>
+  <text class="t" x="80" y="146">"Don't L.A. My Burbank" (ex-Burbank Fair Housing PAC) → /who/dont-la-my-burbank</text>
+  <text class="s" x="80" y="164">Landlord committee · ≈$163.6k in, $68.7k out, cycle's biggest war chest · tags: Real estate, Tenants(opp)</text>
+  <rect class="chip" x="80" y="176" width="140" height="16"/><text class="tiny" x="88" y="187">■ FILINGS THRU NOV 6</text>
+  <rect class="chip" x="228" y="176" width="150" height="16"/><text class="tiny" x="236" y="187">NEXT: JAN 2027 FORM 460</text>
+  <rect class="chip" x="386" y="176" width="110" height="16"/><text class="tiny" x="394" y="187">＋ ADD TO TRAY</text>
+  <text class="tiny" x="32" y="206">TOP RESULT IS A DOSSIER CARD: ROLE LINE + 2 KEY FIGURES + TAG CHIPS, NOT JUST A LINK</text>
+
+  <!-- result 2: claim -->
+  <rect class="box2" x="20" y="222" width="960" height="78"/>
+  <rect class="chip" x="32" y="232" width="48" height="16"/><text class="tiny" x="40" y="243">CLAIM</text>
+  <text class="s" x="92" y="245">CAA PAC's <tspan class="hl">$10,000</tspan> to <tspan class="hl">"Don't L.A. My Burbank"</tspan> was the cycle's largest single gift — from money-politics snapshot</text>
+  <rect class="chip" x="92" y="256" width="152" height="16"/><text class="tiny" x="100" y="267">DOC § money→committees</text>
+  <rect class="chip" x="252" y="256" width="86" height="16"/><text class="tiny" x="260" y="267">ORIGINAL ↗</text>
+  <rect class="chip" x="346" y="256" width="86" height="16"/><text class="tiny" x="354" y="267">❝ COPY CITE</text>
+  <rect class="chip" x="440" y="256" width="86" height="16"/><text class="tiny" x="448" y="267">＋ TRAY</text>
+  <text class="tiny" x="32" y="292">CLAIM RESULT = THE SENTENCE + FULL PROVENANCE CHAIN INLINE (SEE provenance.svg)</text>
+
+  <!-- result 3: research section -->
+  <rect class="box2" x="20" y="308" width="960" height="66"/>
+  <rect class="chip" x="32" y="318" width="48" height="16"/><text class="tiny" x="38" y="329">DOC §</text>
+  <text class="s" x="92" y="331">money-politics.md § "The landlord committee" — …renamed from <tspan class="hl">Burbank Fair Housing PAC</tspan>, co-founded by candidate Donahue…</text>
+  <text class="tiny" x="92" y="349">→ /research/money-politics#the-landlord-committee (stable heading anchors) · snippet = first match ±120 chars, term bolded</text>
+
+  <!-- result 4: event -->
+  <rect class="box2" x="20" y="382" width="960" height="56"/>
+  <rect class="chip" x="32" y="392" width="48" height="16"/><text class="tiny" x="38" y="403">EVENT</text>
+  <text class="s" x="92" y="405">Nov 3, 2026 — Election day; committee's IEs disclosed via 496 filings · lane: money · → timeline</text>
+
+  <!-- result 5: dataset -->
+  <rect class="box2" x="20" y="446" width="960" height="56"/>
+  <rect class="chip" x="32" y="456" width="56" height="16"/><text class="tiny" x="38" y="467">DATASET</text>
+  <text class="s" x="100" y="469">money-politics — committees, candidate totals, IEs · /data/money-politics (.json · .csv)</text>
+
+  <!-- index spec -->
+  <rect class="box" x="20" y="516" width="470" height="220"/>
+  <text class="tiny" x="32" y="536">WHAT'S INDEXED (BUILT AT BUILD TIME, ~100–300KB JSON)</text>
+  <text class="s" x="32" y="556">1. ENTITIES — PEOPLE + ORGS (name, role, tags, moved)</text>
+  <text class="s" x="32" y="572">2. CLAIMS — every tile/note/matter/measure record in src/data/*</text>
+  <text class="s" x="32" y="588">   (they are already typed sentences with src URLs)</text>
+  <text class="s" x="32" y="604">3. RESEARCH SECTIONS — research/*.md split by heading,</text>
+  <text class="s" x="32" y="620">   each section = slug + anchor + plain text</text>
+  <text class="s" x="32" y="636">4. TIMELINE EVENTS · 5. DATASETS · 6. PAGES/PANELS by title</text>
+  <text class="s" x="32" y="660">NOT indexed: live feeds (they're on the Desk already),</text>
+  <text class="s" x="32" y="676">raw numbers without their sentence (un-citable hits).</text>
+  <text class="s" x="32" y="700">Ranking: type weight (entity &gt; claim &gt; doc §) × term proximity;</text>
+  <text class="s" x="32" y="716">exact name match always first. No external search service.</text>
+
+  <rect class="box" x="510" y="516" width="470" height="220"/>
+  <text class="tiny" x="522" y="536">TWO FRONT ENDS, ONE INDEX</text>
+  <text class="s" x="522" y="556">A. /search PAGE — server route reads the same index JSON,</text>
+  <text class="s" x="522" y="572">   renders results as HTML. Works at 344px, no JS, shareable.</text>
+  <text class="s" x="522" y="588">B. ⌘K PALETTE — small client island lazy-loads the index on</text>
+  <text class="s" x="522" y="604">   first open; same result anatomy in a dialog; Enter on</text>
+  <text class="s" x="522" y="620">   "see all" goes to /search?q=. "/" focuses it. Esc closes.</text>
+  <text class="s" x="522" y="644">EMPTY STATE: "No matches. Try a person, committee, measure,</text>
+  <text class="s" x="522" y="660">or dollar amount." + 6 example queries (seeded by tag list).</text>
+  <text class="s" x="522" y="684">MOBILE: search icon in header → /search page directly</text>
+  <text class="s" x="522" y="700">(no palette); recent queries NOT stored (public-safe, no</text>
+  <text class="s" x="522" y="716">tracking); the form is the only state.</text>
+</svg>

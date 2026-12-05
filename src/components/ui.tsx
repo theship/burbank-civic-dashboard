@@ -1,26 +1,132 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
+import { AS_OF } from "@/data/government";
+import { ClipButton } from "@/components/clip";
 
-/** Citation link — every sourced fact gets one. */
+/* ------------------------------------------------------------------ */
+/* Citation link — every sourced fact gets one.                        */
+/* ------------------------------------------------------------------ */
 export function Src({ href, label = "source" }: { href: string; label?: string }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-[10px] uppercase tracking-wider text-ink-3 hover:text-s1 whitespace-nowrap"
+      className="text-2xs uppercase tracking-wider text-link/80 hover:text-accent-hover underline decoration-link/30 hover:decoration-accent-hover underline-offset-2 whitespace-nowrap"
     >
       {label} ↗
     </a>
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* Freshness vocabulary (design-system addendum §4): one labeled pill  */
+/* per panel header — glyph + word + dateline, never color alone.      */
+/* ------------------------------------------------------------------ */
+export type Freshness =
+  | { state: "live"; detail: string } // "county feed"
+  | { state: "auto"; detail: string } // "15 min"
+  | { state: "snapshot"; asOf?: string }
+  | { state: "awaiting"; detail: string } // "Dec 14 reorganization"
+  | { state: "check"; detail?: string }
+  | { state: "off"; detail: string }; // feed down — linking out
+
+export function FreshPill({ f }: { f: Freshness }) {
+  const base =
+    "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs uppercase tracking-wider whitespace-nowrap";
+  switch (f.state) {
+    case "live":
+      return (
+        <span className={`${base} bg-good-muted text-good`} title="Fetched from the source feed on every view (cached ≤15 min).">
+          <span className="w-1.5 h-1.5 rounded-full bg-good-fill" aria-hidden />
+          live · {f.detail}
+        </span>
+      );
+    case "auto":
+      return (
+        <span className={`${base} bg-accent-muted text-accent-hover`} title="Refreshed automatically on a schedule.">
+          <span aria-hidden>↻</span> auto · {f.detail}
+        </span>
+      );
+    case "snapshot":
+      return (
+        <span className={`${base} bg-surface-2 text-ink-2`} title="Researched by hand and dated; changes only when re-verified.">
+          snapshot · {f.asOf ?? AS_OF}
+        </span>
+      );
+    case "awaiting":
+      return (
+        <span className={`${base} bg-warning-muted text-warning`} title="Correct today; a known upcoming event will change it.">
+          <span className="glyph" aria-hidden>◔</span> awaiting · {f.detail}
+        </span>
+      );
+    case "check":
+      return (
+        <span className={`${base} bg-warning-muted text-warning border border-dashed border-warning-edge`} title="Could not be verified against a primary source yet.">
+          <span className="glyph" aria-hidden>⚠</span> needs check{f.detail ? ` · ${f.detail}` : ""}
+        </span>
+      );
+    case "off":
+      return (
+        <span className={`${base} bg-surface-2 text-ink-3`} title="The live feed is unreachable right now; links go to the official source.">
+          offline · {f.detail}
+        </span>
+      );
+  }
+}
+
+/** The legend strip that teaches the pills (rendered on the Desk + footer). */
+export function FreshnessLegend() {
+  const items: { f: Freshness; what: string }[] = [
+    { f: { state: "live", detail: "feed" }, what: "pulled from the source on view" },
+    { f: { state: "auto", detail: "hourly" }, what: "refreshed on a schedule" },
+    { f: { state: "snapshot" }, what: "hand-researched, dated in place" },
+    { f: { state: "awaiting", detail: "a known date" }, what: "will change on a known date" },
+    { f: { state: "check" }, what: "not yet verified at a primary source" },
+  ];
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+      {items.map((i, n) => (
+        <span key={n} className="inline-flex items-center gap-1.5 text-2xs text-ink-3">
+          <FreshPill f={i.f} /> {i.what}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/* Back-compat shims (old call sites migrate during the page rework). */
+export function LiveBadge({ ok = true }: { ok?: boolean }) {
+  return <FreshPill f={ok ? { state: "live", detail: "feed" } : { state: "off", detail: "linking out" }} />;
+}
+export function SnapshotBadge({ asOf = AS_OF }: { asOf?: string }) {
+  return <FreshPill f={{ state: "snapshot", asOf }} />;
+}
+
+/* ------------------------------------------------------------------ */
+/* Panel — r2 spacing (20px padding), 18px titles, anchorable.         */
+/* ------------------------------------------------------------------ */
+/** Panel ids with a large-print route at /panel/[id]. */
+const LARGE_PANELS = new Set([
+  "brief",
+  "orbit",
+  "scoreboard",
+  "in-charge",
+  "election",
+  "money",
+  "accountability",
+  "timeline",
+]);
+
 export function Panel({
+  id,
   title,
   kicker,
   right,
   children,
   className = "",
 }: {
+  id?: string;
   title: string;
   kicker?: string;
   right?: ReactNode;
@@ -29,46 +135,38 @@ export function Panel({
 }) {
   return (
     <section
-      className={`bg-surface border border-edge rounded-lg p-4 flex flex-col gap-3 ${className}`}
+      id={id}
+      className={`bg-surface border border-edge rounded-lg p-5 flex flex-col gap-4 shadow-[var(--shadow-card)] min-w-0 ${className}`}
     >
-      <header className="flex items-baseline justify-between gap-3">
-        <div>
+      <header className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1.5">
+        <div className="min-w-0">
           {kicker && (
-            <div className="text-[10px] uppercase tracking-[0.15em] text-ink-3">
-              {kicker}
-            </div>
+            <div className="text-xs uppercase tracking-[0.15em] text-ink-3">{kicker}</div>
           )}
-          <h2 className="text-[15px] font-semibold tracking-tight">{title}</h2>
+          <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
         </div>
-        {right}
+        <span className="flex items-center gap-2.5">
+          {right}
+          {id && <ClipButton title={title} fragment={id} compact />}
+          {id && LARGE_PANELS.has(id) && (
+            <Link
+              href={`/panel/${id}`}
+              className="text-2xs uppercase tracking-wider text-ink-3 hover:text-accent-hover whitespace-nowrap"
+              title="Open this panel as a large-print card"
+            >
+              ⤢ large
+            </Link>
+          )}
+        </span>
       </header>
       {children}
     </section>
   );
 }
 
-export function LiveBadge({ ok = true }: { ok?: boolean }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-ink-2">
-      <span
-        className={`inline-block w-1.5 h-1.5 rounded-full ${ok ? "bg-good" : "bg-axis"}`}
-        aria-hidden
-      />
-      {ok ? "live" : "offline · linking out"}
-    </span>
-  );
-}
-
-import { AS_OF } from "@/data/government";
-
-export function SnapshotBadge({ asOf = AS_OF }: { asOf?: string }) {
-  return (
-    <span className="text-[10px] uppercase tracking-wider text-ink-3">
-      snapshot · {asOf}
-    </span>
-  );
-}
-
+/* ------------------------------------------------------------------ */
+/* Tile — 21px values; values never truncate (step down via CSS).      */
+/* ------------------------------------------------------------------ */
 export function Tile({
   label,
   value,
@@ -83,38 +181,38 @@ export function Tile({
   src?: string;
 }) {
   return (
-    <div className="bg-surface-2 border border-edge rounded-md px-3 py-2.5 flex flex-col gap-0.5 min-w-0">
-      <div className="text-[11px] text-ink-2 leading-tight">{label}</div>
+    <div className="bg-surface-2 border border-edge rounded-md px-3 py-2.5 flex flex-col gap-1 min-w-0">
+      <div className="text-xs text-ink-2 leading-tight">{label}</div>
       <div
-        className={`text-xl font-semibold tracking-tight ${bad ? "text-serious" : "text-ink"}`}
+        className={`text-xl max-2xs:text-lg font-semibold tracking-tight tabular-nums ${bad ? "text-serious" : "text-ink"}`}
       >
         {value}
       </div>
-      {note && <div className="text-[11px] text-ink-3 leading-snug">{note}</div>}
+      {note && <div className="text-2xs text-ink-3 leading-snug">{note}</div>}
       {src && <Src href={src} />}
     </div>
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* Bars — containment-safe: grid [label] minmax(0,1fr) max-content;    */
+/* notes move UNDER the row (metadata line), never widen the value     */
+/* cell; dim = solid gray fill (--color-dim), label ink-3; stacks      */
+/* label-over-track below sm.                                          */
+/* ------------------------------------------------------------------ */
 export type BarRow = {
   label: string;
   value: number;
-  /** prior-period value: drawn as a hairline tick on the track */
+  /** prior-period value: hairline tick on the track */
   prev?: number;
-  /** de-emphasize (e.g. non-elected candidates) */
+  /** de-emphasize (non-winners — "the status quo is gray") */
   dim?: boolean;
-  /** emphasize (e.g. the entity the chart is about) */
+  /** emphasize (the entity the chart is about) */
   mark?: boolean;
-  /** small annotation after the value */
+  /** annotation, rendered under the row as metadata */
   note?: string;
 };
 
-/**
- * Single-series horizontal bar list (magnitude → bars, one hue, direct labels).
- * Thin marks, rounded data-end, hairline baseline, value labels in text ink.
- * Plain text semantics (a list of labeled values) so screen readers get
- * every row; `ruleAfter` draws a labeled hairline cutoff below row N (1-based).
- */
 export function Bars({
   data,
   unit = "$M",
@@ -134,25 +232,25 @@ export function Bars({
 }) {
   const max = Math.max(1, ...data.map((d) => Math.max(d.value, d.prev ?? 0)));
   return (
-    <ul className="flex flex-col gap-1.5 list-none m-0 p-0">
+    <ul className="flex flex-col gap-2 list-none m-0 p-0">
       {data.map((d, i) => (
-        <li key={d.label} className="m-0 p-0">
+        <li key={d.label} className="m-0 p-0 min-w-0">
           <div
-            className="grid items-center gap-2 group"
-            style={{ gridTemplateColumns: `${labelWidth} 1fr 4.5rem` }}
+            className="sm:grid flex flex-col items-start sm:items-center gap-x-2 gap-y-0.5 group"
+            style={{ gridTemplateColumns: `${labelWidth} minmax(0,1fr) max-content` }}
             title={`${d.label}: ${valueFmt(d.value)}${unit}${d.prev !== undefined ? ` (prior: ${valueFmt(d.prev)}${unit})` : ""}`}
           >
             <div
-              className={`text-[12px] text-right leading-tight ${d.dim ? "text-ink-3" : d.mark ? "text-ink font-medium" : "text-ink-2"}`}
+              className={`text-sm sm:text-right leading-tight min-w-0 ${d.dim ? "text-ink-3" : d.mark ? "text-ink font-medium" : "text-ink-2"}`}
             >
               {d.label}
             </div>
-            <div className="h-[14px] border-l border-axis relative">
+            <div className="h-[14px] border-l border-axis relative w-full self-stretch sm:self-auto">
               <div
-                className={`h-full rounded-r-[4px] transition-opacity ${d.dim ? "opacity-40" : "opacity-90 group-hover:opacity-100"}`}
+                className="h-full rounded-r-[4px] transition-opacity opacity-90 group-hover:opacity-100"
                 style={{
                   width: `${Math.max((d.value / max) * 100, 1.5)}%`,
-                  background: accent,
+                  background: d.dim ? "var(--color-dim)" : accent,
                 }}
               />
               {d.prev !== undefined && (
@@ -163,24 +261,33 @@ export function Bars({
                 />
               )}
             </div>
-            <div className={`text-[11px] tabular-nums ${d.dim ? "text-ink-3" : "text-ink-2"}`}>
+            <div className={`text-xs tabular-nums whitespace-nowrap ${d.dim ? "text-ink-3" : "text-ink-2"}`}>
               {valueFmt(d.value)}
               <span className="text-ink-3">{unit}</span>
-              {d.note && <span className="text-ink-3"> {d.note}</span>}
             </div>
           </div>
-          {ruleAfter === i + 1 && (
+          {d.note && (
             <div
-              className="grid items-center gap-2 mt-1.5"
-              style={{ gridTemplateColumns: `${labelWidth} 1fr 4.5rem` }}
+              className="sm:grid hidden"
+              style={{ gridTemplateColumns: `${labelWidth} minmax(0,1fr)` }}
             >
               <span />
-              <div className="border-t border-dashed border-axis relative">
-                <span className="absolute -top-[0.05rem] left-1 -translate-y-full text-[9.5px] uppercase tracking-wider text-ink-3 bg-transparent">
+              <span className="text-2xs text-ink-3">{d.note}</span>
+            </div>
+          )}
+          {d.note && <div className="sm:hidden text-2xs text-ink-3">{d.note}</div>}
+          {ruleAfter === i + 1 && (
+            <div
+              className="sm:grid flex items-center gap-2 mt-2"
+              style={{ gridTemplateColumns: `${labelWidth} minmax(0,1fr) max-content` }}
+            >
+              <span className="hidden sm:block" />
+              <div className="border-t border-dashed border-axis relative w-full pt-0.5">
+                <span className="text-2xs uppercase tracking-wider text-ink-3 bg-transparent">
                   {ruleLabel}
                 </span>
               </div>
-              <span />
+              <span className="hidden sm:block" />
             </div>
           )}
         </li>
@@ -189,22 +296,20 @@ export function Bars({
   );
 }
 
-/**
- * A 100% yes/no bar for a ballot measure, against a 50% gridline.
- * Outcome is data, not a hazard: neutral encoding (yes = series blue,
- * no = axis gray), pass/fail stated in text.
- */
+/* ------------------------------------------------------------------ */
+/* MeasureBar — yes/no against the 50% line; neutral encoding.         */
+/* ------------------------------------------------------------------ */
 export function MeasureBar({ yesPct }: { yesPct: number }) {
   return (
     <div className="mt-1.5">
-      <div className="relative h-[10px] rounded-[3px] overflow-hidden bg-axis/60">
+      <div className="relative h-[10px] rounded-[3px] overflow-hidden bg-grid">
         <div
           className="absolute inset-y-0 left-0 rounded-l-[3px]"
           style={{ width: `${yesPct}%`, background: "var(--color-s1)" }}
         />
-        <div className="absolute inset-y-0 left-1/2 w-px bg-ink/70" aria-hidden />
+        <div className="absolute inset-y-0 left-1/2 w-px bg-ink/50" aria-hidden />
       </div>
-      <div className="flex justify-between text-[10px] text-ink-3 mt-0.5">
+      <div className="flex justify-between text-2xs text-ink-3 mt-0.5">
         <span>yes {yesPct.toFixed(1)}%</span>
         <span aria-hidden>50%</span>
         <span>no {(100 - yesPct).toFixed(1)}%</span>
@@ -213,6 +318,9 @@ export function MeasureBar({ yesPct }: { yesPct: number }) {
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* Timeline — merged vertical timeline, four lanes, today rule.        */
+/* ------------------------------------------------------------------ */
 import { TIMELINE, LANES, type TimelineEvent } from "@/data/timeline";
 
 function fmtTimelineDate(e: TimelineEvent): string {
@@ -221,10 +329,6 @@ function fmtTimelineDate(e: TimelineEvent): string {
   return e.approx ? `~${mon} ${y}` : `${mon} ${d}, ${y}`;
 }
 
-/**
- * Merged vertical timeline: past above the "today" rule, future below,
- * four lanes encoded by a colored dot + text label (never color alone).
- */
 export function Timeline({ todayYmd }: { todayYmd: string }) {
   const events = [...TIMELINE].sort((a, b) => a.date.localeCompare(b.date));
   const firstFuture = events.findIndex((e) => e.date >= todayYmd);
@@ -234,22 +338,22 @@ export function Timeline({ todayYmd }: { todayYmd: string }) {
     return Math.round(ms / 86400000);
   };
   return (
-    <div>
+    <div className="min-w-0">
       <div className="flex flex-wrap gap-2 mb-3">
         {nextKeys.map((e) => (
           <span
             key={e.date + e.title}
-            className="inline-flex items-center gap-1.5 text-[11px] bg-surface-2 border border-edge rounded px-2 py-1"
+            className="inline-flex items-center gap-1.5 text-xs bg-surface-2 border border-edge rounded px-2 py-1 min-w-0"
           >
-            <span className="w-1.5 h-1.5 rounded-full" style={{ background: LANES[e.lane].color }} aria-hidden />
-            <span className="font-medium">{e.approx ? "~" : ""}{daysUntil(e.date)} days</span>
-            <span className="text-ink-2">· {e.title}</span>
+            <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: LANES[e.lane].color }} aria-hidden />
+            <span className="font-medium whitespace-nowrap">{e.approx ? "~" : ""}{daysUntil(e.date)} days</span>
+            <span className="text-ink-2 min-w-0">· {e.title}</span>
           </span>
         ))}
       </div>
       <div className="flex flex-wrap gap-x-4 gap-y-1 mb-2">
         {Object.values(LANES).map((l) => (
-          <span key={l.label} className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-ink-3">
+          <span key={l.label} className="inline-flex items-center gap-1.5 text-2xs uppercase tracking-wider text-ink-3">
             <span className="w-1.5 h-1.5 rounded-full" style={{ background: l.color }} aria-hidden />
             {l.label}
           </span>
@@ -261,23 +365,23 @@ export function Timeline({ todayYmd }: { todayYmd: string }) {
             {i === (firstFuture === -1 ? events.length : firstFuture) && (
               <div className="flex items-center gap-2 my-2 -ml-1.5">
                 <span className="w-3 h-px bg-ink" aria-hidden />
-                <span className="text-[10px] uppercase tracking-[0.15em] text-ink font-semibold">today</span>
-                <span className="flex-1 h-px bg-ink/40" aria-hidden />
+                <span className="text-2xs uppercase tracking-[0.15em] text-ink font-semibold">today</span>
+                <span className="flex-1 h-px bg-ink/30" aria-hidden />
               </div>
             )}
-            <div className="relative pl-4 pb-2.5">
+            <div className="relative pl-4 pb-3">
               <span
                 className="absolute left-[-3.5px] top-[5px] w-[7px] h-[7px] rounded-full"
                 style={{ background: LANES[e.lane].color }}
                 aria-hidden
               />
-              <div className="text-[12.5px] leading-snug">
+              <div className="text-sm leading-snug">
                 <span className="text-ink-3 tabular-nums">{fmtTimelineDate(e)}</span>{" "}
                 <span className={e.date >= todayYmd ? "font-medium" : ""}>{e.title}</span>{" "}
-                <span className="text-[10px] uppercase tracking-wider text-ink-3">{LANES[e.lane].label}</span>{" "}
+                <span className="text-2xs uppercase tracking-wider text-ink-3">{LANES[e.lane].label}</span>{" "}
                 {e.src && <Src href={e.src} />}
               </div>
-              {e.detail && <div className="text-[11.5px] text-ink-3 leading-snug">{e.detail}</div>}
+              {e.detail && <div className="text-xs text-ink-3 leading-snug">{e.detail}</div>}
             </div>
           </li>
         ))}
@@ -286,6 +390,9 @@ export function Timeline({ todayYmd }: { todayYmd: string }) {
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* Status chips — reserved status colors, icon + label always.         */
+/* ------------------------------------------------------------------ */
 const STATUS_STYLES: Record<string, { color: string; icon: string }> = {
   done: { color: "var(--color-good)", icon: "✓" },
   active: { color: "var(--color-s1)", icon: "●" },
@@ -297,11 +404,41 @@ export function StatusChip({ status, label }: { status: string; label: string })
   const s = STATUS_STYLES[status] ?? STATUS_STYLES.active;
   return (
     <span
-      className="inline-flex items-center gap-1 text-[11px] font-medium whitespace-nowrap"
+      className="inline-flex items-center gap-1 text-xs font-medium whitespace-nowrap"
       style={{ color: s.color }}
     >
       <span aria-hidden>{s.icon}</span>
       {label}
     </span>
+  );
+}
+
+/** "Separate agency" — a muted chip, not a series-color fill (AA fix). */
+export function SeparateAgency() {
+  return (
+    <span
+      className="inline-flex items-center rounded px-1.5 py-0.5 text-2xs uppercase tracking-wider bg-serious-muted align-middle"
+      style={{ color: "var(--color-serious-text)" }}
+      title="A different government with its own elected board — not the City of Burbank."
+    >
+      separate agency
+    </span>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Retrieving state — skeleton in the shape of content + status line.  */
+/* (The honesty voice: says what it is doing; fails soft to links.)    */
+/* ------------------------------------------------------------------ */
+export function Retrieving({ label, rows = 3 }: { label: string; rows?: number }) {
+  return (
+    <div aria-live="polite" className="flex flex-col gap-2">
+      <span className="pending text-xs">
+        <span className="glyph" aria-hidden>⋯</span> {label}
+      </span>
+      {Array.from({ length: rows }).map((_, i) => (
+        <div key={i} className="h-3.5 rounded bg-surface-2 animate-pulse" style={{ width: `${88 - i * 14}%` }} aria-hidden />
+      ))}
+    </div>
   );
 }

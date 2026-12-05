@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif">
+  <style>
+    .page { fill:#ffffff; stroke:#d0d7de; }
+    .box  { fill:#f6f8fa; stroke:#d0d7de; rx:6; }
+    .box2 { fill:#ffffff; stroke:#d0d7de; rx:6; }
+    .t    { fill:#1f2328; font-size:12.5px; font-weight:600; }
+    .s    { fill:#656d76; font-size:10.5px; }
+    .tiny { fill:#8c959f; font-size:9px; letter-spacing:.06em; }
+    .chip { fill:#ffffff; stroke:#8c959f; rx:8; }
+    .arr  { stroke:#8c959f; stroke-width:1.5; marker-end:url(#a); }
+  </style>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#8c959f"/></marker></defs>
+  <rect class="page" x="8" y="8" width="984" height="544"/>
+  <text class="tiny" x="20" y="26">PROVENANCE CHAIN + ACTION RAIL — THE ANATOMY OF EVERY CLAIM, EVERYWHERE (DASHBOARD, BRIEF, DOSSIER, SEARCH RESULT)</text>
+
+  <!-- the claim -->
+  <rect class="box2" x="20" y="40" width="960" height="70"/>
+  <text class="t" x="32" y="64">"CAA PAC's $10,000 to 'Don't L.A. My Burbank' was the cycle's largest single gift."</text>
+  <rect class="chip" x="32" y="76" width="118" height="18"/><text class="tiny" x="40" y="88">§ DOC ANCHOR</text>
+  <rect class="chip" x="158" y="76" width="96" height="18"/><text class="tiny" x="166" y="88">ORIGINAL ↗</text>
+  <rect class="chip" x="262" y="76" width="96" height="18"/><text class="tiny" x="270" y="88">ARCHIVED ⧉</text>
+  <rect class="chip" x="366" y="76" width="92" height="18"/><text class="tiny" x="374" y="88">❝ COPY CITE</text>
+  <rect class="chip" x="486" y="76" width="56" height="18"/><text class="tiny" x="494" y="88">☏ WHO</text>
+  <rect class="chip" x="550" y="76" width="76" height="18"/><text class="tiny" x="558" y="88">📍 ATTEND</text>
+  <rect class="chip" x="634" y="76" width="66" height="18"/><text class="tiny" x="642" y="88">＋ TRAY</text>
+  <text class="tiny" x="716" y="82">← ACTION RAIL: CONTACT · ATTEND · READ ·</text>
+  <text class="tiny" x="716" y="94">TAKE ("USER AS CEO OF THE GOVERNMENT")</text>
+
+  <!-- chain -->
+  <rect class="box" x="20" y="140" width="212" height="90"/>
+  <text class="t" x="32" y="162">1 · Claim</text>
+  <text class="s" x="32" y="180">A typed record in src/data/*.ts</text>
+  <text class="s" x="32" y="194">or a sentence in a dashboard</text>
+  <text class="s" x="32" y="208">panel. Carries src + docRef.</text>
+  <line class="arr" x1="232" y1="185" x2="268" y2="185"/>
+  <rect class="box" x="270" y="140" width="212" height="90"/>
+  <text class="t" x="282" y="162">2 · Research doc §</text>
+  <text class="s" x="282" y="180">/research/money-politics</text>
+  <text class="s" x="282" y="194">#the-landlord-committee —</text>
+  <text class="s" x="282" y="208">context, caveats, method.</text>
+  <line class="arr" x1="482" y1="185" x2="518" y2="185"/>
+  <rect class="box" x="520" y="140" width="212" height="90"/>
+  <text class="t" x="532" y="162">3 · Original document</text>
+  <text class="s" x="532" y="180">eFile filing / ACFR / county</text>
+  <text class="s" x="532" y="194">results page — the live URL a</text>
+  <text class="s" x="532" y="208">citizen should open.</text>
+  <line class="arr" x1="732" y1="185" x2="768" y2="185"/>
+  <rect class="box" x="770" y="140" width="210" height="90"/>
+  <text class="t" x="782" y="162">4 · Archived capture</text>
+  <text class="s" x="782" y="180">Wayback snapshot actually</text>
+  <text class="s" x="782" y="194">read (README table) — for</text>
+  <text class="s" x="782" y="208">when the city 403s or moves.</text>
+
+  <text class="s" x="32" y="256">Rule: a chip is never bare "source ↗" — it opens a popover (no-JS: a footer list) showing the whole chain. Steps 3–4 shown together; 4 exists only where a capture was recorded.</text>
+
+  <!-- copy citation -->
+  <rect class="box2" x="20" y="276" width="470" height="130"/>
+  <text class="tiny" x="32" y="296">❝ COPY CITATION — ONE CLICK, THREE FORMATS (TABS)</text>
+  <rect class="box" x="32" y="306" width="446" height="90"/>
+  <text class="s" x="42" y="324">Plain: CAA PAC's $10,000 … [Burbank eFile, Form 497, via</text>
+  <text class="s" x="42" y="338">Civic Tracker; accessed Dec 5, 2026. Burbank Civic Dashboard,</text>
+  <text class="s" x="42" y="352">research/money-politics §landlord-committee.]</text>
+  <text class="s" x="42" y="370">Markdown: claim + [doc §](url) + [original](url) + [archive](url)</text>
+  <text class="s" x="42" y="384">CSV row: claim,value,unit,asOf,docAnchor,originalUrl,archiveUrl</text>
+
+  <!-- tray -->
+  <rect class="box2" x="510" y="276" width="470" height="130"/>
+  <text class="tiny" x="522" y="296">＋ EVIDENCE TRAY (DOSSIER BUILDER) — SMALL CLIENT ISLAND</text>
+  <text class="s" x="522" y="316">Pin claims, panels, entities while browsing. Lives in localStorage</text>
+  <text class="s" x="522" y="330">only (no accounts, nothing leaves the device — public-safe).</text>
+  <text class="s" x="522" y="346">Tray drawer: reorder, annotate (one note field per item),</text>
+  <text class="s" x="522" y="360">then EXPORT: evidence.md (claims + full citations), .csv, .json —</text>
+  <text class="s" x="522" y="374">generated client-side. "Copy as brief" = markdown memo layout.</text>
+  <text class="s" x="522" y="390">No-JS fallback: per-item ❝ copy-cite still works everywhere.</text>
+
+  <!-- freshness contract -->
+  <rect class="box" x="20" y="420" width="960" height="118"/>
+  <text class="tiny" x="32" y="440">THE TEMPORAL CONTRACT — ONE TYPE EVERY PANEL/DATASET DECLARES (RENDERED AS THE FRESHNESS CHIP + POPOVER)</text>
+  <text class="s" x="32" y="460">Freshness = { basis: live | snapshot | event-bound · asOf: date (or "render-time, 15-min revalidate") · nextChange: { date? event? label } · trigger: human sentence }</text>
+  <text class="s" x="32" y="480">Examples — election panel: { snapshot, Nov 27 2026, next: "none — certified final", trigger: "county certification" } · money: { snapshot, Nov 6 filings, next: Jan 31 2027,</text>
+  <text class="s" x="32" y="496">trigger: "post-election Form 460 supplements" } · roster: { event-bound, Dec 4, next: Dec 14, trigger: "swearing-in; mayor vote recorded by maintainer after" }</text>
+  <text class="s" x="32" y="516">Chip states: ● LIVE · 15 MIN → ■ SNAPSHOT · [date] → ◔ AWAITING [event] → ⚠ NEEDS UPDATE (event passed, data older). The ⚠ state is automatic: asOf &lt; nextChange &lt; today.</text>
+  <text class="s" x="32" y="532">Aggregated on /freshness (the honesty ledger): every dataset, its asOf, next expected change, and current state — the maintainer's to-do list doubles as public honesty.</text>
+</svg>

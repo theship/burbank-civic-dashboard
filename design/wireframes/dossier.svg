@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1020" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif">
+  <style>
+    .page { fill:#ffffff; stroke:#d0d7de; }
+    .box  { fill:#f6f8fa; stroke:#d0d7de; rx:6; }
+    .box2 { fill:#ffffff; stroke:#d0d7de; rx:6; }
+    .t    { fill:#1f2328; font-size:13px; font-weight:600; }
+    .h    { fill:#1f2328; font-size:18px; font-weight:700; }
+    .s    { fill:#656d76; font-size:10.5px; }
+    .tiny { fill:#8c959f; font-size:9px; letter-spacing:.06em; }
+    .chip { fill:#ffffff; stroke:#8c959f; rx:8; }
+    .bar  { fill:#afb8c1; }
+    .edge { stroke:#8c959f; stroke-width:1; }
+  </style>
+  <rect class="page" x="8" y="8" width="984" height="1004"/>
+  <text class="tiny" x="20" y="26">ENTITY DOSSIER — /who/[slug] (36 pages, all server-rendered at build from existing data; works for PEOPLE and ORGS alike)</text>
+
+  <!-- header -->
+  <rect class="box2" x="20" y="38" width="960" height="96"/>
+  <rect class="chip" x="32" y="48" width="56" height="16"/><text class="tiny" x="40" y="59">PERSON</text>
+  <text class="h" x="32" y="86">Nolan Southerland</text>
+  <text class="s" x="32" y="104">Council member-elect — sworn in Dec 14, 2026 · won 3rd seat by 2,670 votes</text>
+  <rect class="chip" x="32" y="112" width="74" height="16"/><text class="tiny" x="40" y="123">City Council</text>
+  <rect class="chip" x="112" y="112" width="52" height="16"/><text class="tiny" x="120" y="123">DSA-LA</text>
+  <rect class="chip" x="170" y="112" width="52" height="16"/><text class="tiny" x="178" y="123">Tenants</text>
+  <rect class="chip" x="228" y="112" width="44" height="16"/><text class="tiny" x="236" y="123">Labor</text>
+  <rect class="chip" x="700" y="48" width="130" height="18"/><text class="tiny" x="708" y="60">■ SNAPSHOT · DEC 4</text>
+  <rect class="chip" x="838" y="48" width="130" height="18"/><text class="tiny" x="846" y="60">◔ ROLE FLIPS DEC 14</text>
+  <text class="tiny" x="700" y="90">EXPORT DOSSIER: { } JSON · ⬇ CSV (CLAIMS)</text>
+  <text class="tiny" x="700" y="102">❝ CITE · ⎙ PRINT VIEW · ＋ ADD ALL TO TRAY</text>
+  <text class="tiny" x="32" y="146">INCLUSION FOOTNOTE ON EVERY DOSSIER: "Public-role individuals only; compiled from cited public records — inclusion standard ↗" (public-safe)</text>
+
+  <!-- left: relationships -->
+  <rect class="box2" x="20" y="160" width="470" height="300"/>
+  <text class="t" x="32" y="182">Connections — shared public affiliations</text>
+  <text class="tiny" x="32" y="196">EDGES = SHARED TAGS + EXPLICIT RECORDS; NEVER INFERRED.</text>
+  <!-- ego list, grouped by via-tag -->
+  <text class="s" x="32" y="218">via DSA-LA (3):</text>
+  <rect class="chip" x="130" y="206" width="72" height="16"/><text class="tiny" x="138" y="217">Anthony →</text>
+  <rect class="chip" x="208" y="206" width="84" height="16"/><text class="tiny" x="216" y="217">Van Gorder →</text>
+  <rect class="chip" x="298" y="206" width="66" height="16"/><text class="tiny" x="306" y="217">DSA-LA →</text>
+  <text class="s" x="32" y="242">via Tenants (3):</text>
+  <rect class="chip" x="130" y="230" width="60" height="16"/><text class="tiny" x="138" y="241">BTU →</text>
+  <rect class="chip" x="196" y="230" width="72" height="16"/><text class="tiny" x="204" y="241">Valdez →</text>
+  <rect class="chip" x="274" y="230" width="104" height="16"/><text class="tiny" x="282" y="241">AAGLA (opp) →</text>
+  <text class="s" x="32" y="266">via Labor (2):</text>
+  <rect class="chip" x="130" y="254" width="96" height="16"/><text class="tiny" x="138" y="265">IATSE locals →</text>
+  <rect class="chip" x="232" y="254" width="72" height="16"/><text class="tiny" x="240" y="265">Anthony →</text>
+  <text class="s" x="32" y="290">via City Council (6): …all current+incoming members</text>
+  <!-- tiny ego map -->
+  <rect class="box" x="32" y="304" width="426" height="140"/>
+  <text class="tiny" x="42" y="320">OPTIONAL EGO MAP (SMALL STATIC SVG, NOT A FORCE GRAPH)</text>
+  <circle cx="240" cy="384" r="14" fill="#656d76"/>
+  <circle cx="120" cy="350" r="9" fill="#afb8c1"/><line class="edge" x1="229" y1="377" x2="129" y2="354"/>
+  <circle cx="130" cy="414" r="9" fill="#afb8c1"/><line class="edge" x1="227" y1="390" x2="139" y2="411"/>
+  <circle cx="350" cy="348" r="9" fill="#afb8c1"/><line class="edge" x1="252" y1="376" x2="342" y2="352"/>
+  <circle cx="362" cy="408" r="9" fill="#afb8c1"/><line class="edge" x1="253" y1="389" x2="353" y2="405"/>
+  <text class="tiny" x="100" y="340">Anthony</text><text class="tiny" x="104" y="436">BTU</text>
+  <text class="tiny" x="332" y="338">Van Gorder</text><text class="tiny" x="344" y="430">IATSE</text>
+  <text class="tiny" x="42" y="456">GROUPED LIST = PRIMARY UI (SR + 344PX SAFE); MAP IS GARNISH</text>
+
+  <!-- right: money -->
+  <rect class="box2" x="510" y="160" width="470" height="300"/>
+  <text class="t" x="522" y="182">Money around this entity — 2026 cycle</text>
+  <rect class="chip" x="790" y="170" width="140" height="16"/><text class="tiny" x="798" y="181">■ FILINGS THRU NOV 6</text>
+  <text class="s" x="522" y="206">Raised $19,731 · spent ≈$1.10 per vote (won)</text>
+  <rect class="bar" x="522" y="216" width="90" height="8"/><text class="tiny" x="620" y="223">SOUTHERLAND $19.7k</text>
+  <rect x="522" y="230" width="240" height="8" fill="#d0d7de"/><text class="tiny" x="770" y="237">PEREZ $53.3k (CONTEXT)</text>
+  <text class="s" x="522" y="260">Independent spending FOR him: none disclosed</text>
+  <text class="s" x="522" y="276">Union IEs went to other candidates (fire ~$31k, police ~$20k)</text>
+  <text class="s" x="522" y="292">Opposing-side committee: "Don't L.A. My Burbank" ≈$163.6k →</text>
+  <rect class="box" x="522" y="306" width="446" height="70"/>
+  <text class="tiny" x="532" y="322">FLOW STRIP (donor → committee → candidate), STATIC SVG:</text>
+  <text class="s" x="532" y="340">CAA PAC ─$10k→ Don't L.A. My Burbank ─IEs→ (lost slate)</text>
+  <text class="s" x="532" y="356">self-loans / small donors ─$→ Southerland (≤$500 limit each)</text>
+  <text class="tiny" x="532" y="368">EVERY EDGE CLICKS THROUGH TO THE FILING (CIVIC TRACKER → EFILE PDF)</text>
+  <text class="tiny" x="522" y="396">EMPTY STATE (e.g. /who/justin-hess): "No campaign-finance records</text>
+  <text class="tiny" x="522" y="408">involve this entity — appointed role." Absence stated, not hidden.</text>
+  <text class="tiny" x="522" y="440">FOOTER: ⬇ CSV OF THESE ROWS · SRC: EFILE VIA CIVIC TRACKER ↗</text>
+
+  <!-- timeline -->
+  <rect class="box2" x="20" y="476" width="960" height="130"/>
+  <text class="t" x="32" y="498">This entity's timeline — filtered from the master 4-lane timeline</text>
+  <line x1="40" y1="540" x2="950" y2="540" stroke="#d0d7de" stroke-width="2"/>
+  <circle cx="200" cy="540" r="5" fill="#656d76"/><text class="tiny" x="150" y="560">2024 BTU ORGANIZING</text>
+  <circle cx="470" cy="540" r="5" fill="#656d76"/><text class="tiny" x="430" y="524">NOV 3 · ELECTED</text>
+  <circle cx="620" cy="540" r="5" fill="#656d76"/><text class="tiny" x="580" y="560">NOV 27 · CERTIFIED</text>
+  <line x1="700" y1="526" x2="700" y2="554" stroke="#1f2328"/><text class="tiny" x="688" y="520">TODAY</text>
+  <circle cx="790" cy="540" r="5" fill="#8c959f"/><text class="tiny" x="748" y="560">DEC 14 · SWORN IN ◔</text>
+  <text class="tiny" x="32" y="592">MATCH RULE: TIMELINE EVENTS + MATTERS MENTIONING THE ENTITY (BUILD-TIME NAME/ALIAS INDEX) · FUTURE EVENTS HOLLOW · SAME LANE COLORS AS MASTER</text>
+
+  <!-- claims ledger -->
+  <rect class="box2" x="20" y="622" width="960" height="250"/>
+  <text class="t" x="32" y="644">The record — every cited claim mentioning this entity (the dossier's spine)</text>
+  <text class="tiny" x="32" y="658">SOURCES: src/data/* RECORDS + research/*.md SECTIONS, VIA THE SAME MENTION INDEX AS SEARCH · GROUPED BY THEME, DATED WHERE DATES EXIST</text>
+  <rect class="box" x="32" y="672" width="936" height="54"/>
+  <text class="s" x="44" y="690">"Burbank Tenants Union member and 15-year IATSE Local 700 member; won the third seat by 2,670 votes…"</text>
+  <rect class="chip" x="44" y="700" width="172" height="16"/><text class="tiny" x="52" y="711">§ people · civic-ecosystem</text>
+  <rect class="chip" x="224" y="700" width="116" height="16"/><text class="tiny" x="232" y="711">ORIGINAL: CLERK ↗</text>
+  <rect class="chip" x="348" y="700" width="80" height="16"/><text class="tiny" x="356" y="711">❝ COPY CITE</text>
+  <rect class="chip" x="436" y="700" width="64" height="16"/><text class="tiny" x="444" y="711">＋ TRAY</text>
+  <rect class="box" x="32" y="734" width="936" height="54"/>
+  <text class="s" x="44" y="752">"The DSA-backed newcomers won on ~$1.09–$1.21 per vote…" — money-politics</text>
+  <rect class="chip" x="44" y="762" width="128" height="16"/><text class="tiny" x="52" y="773">§ money-politics.md</text>
+  <rect class="chip" x="180" y="762" width="116" height="16"/><text class="tiny" x="188" y="773">ORIGINAL: EFILE ↗</text>
+  <rect class="chip" x="304" y="762" width="80" height="16"/><text class="tiny" x="312" y="773">❝ COPY CITE</text>
+  <rect class="chip" x="392" y="762" width="64" height="16"/><text class="tiny" x="400" y="773">＋ TRAY</text>
+  <rect class="box" x="32" y="796" width="936" height="40"/>
+  <text class="s" x="44" y="814">…more claims; each row identical anatomy: sentence → doc § anchor → original URL → copy-cite → tray</text>
+  <text class="tiny" x="32" y="856">SORT: THEME (DEFAULT) ⇄ DATE · "SHOW ONLY CLAIMS WITH PRIMARY SOURCES" TOGGLE · COUNT SHOWN ("14 claims, 11 primary-sourced")</text>
+
+  <!-- where to meet + footer -->
+  <rect class="box2" x="20" y="888" width="470" height="100"/>
+  <text class="t" x="32" y="910">Where you'd encounter them · ☏ reach this office</text>
+  <text class="s" x="32" y="930">Council meetings from Dec 14; BTU events (Action Network ↗)</text>
+  <text class="s" x="32" y="946">☏ From Dec 14: council office email + public-comment window</text>
+  <text class="s" x="32" y="962">→ /get-involved shows the next dated opportunity</text>
+  <rect class="box2" x="510" y="888" width="470" height="100"/>
+  <text class="t" x="522" y="910">Dossier provenance</text>
+  <text class="s" x="522" y="930">Compiled from: people.ts, election.ts, money-politics.ts,</text>
+  <text class="s" x="522" y="946">timeline.ts + 3 research docs. Snapshot Dec 4, 2026.</text>
+  <text class="s" x="522" y="962">Next expected change: Dec 14 role flip (automatic) · Jan 2027 filings.</text>
+</svg>

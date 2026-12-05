@@ -18,6 +18,7 @@ import * as people from "@/data/people";
 import * as moneyPolitics from "@/data/money-politics";
 import * as benchmarks from "@/data/benchmarks";
 import { AS_OF } from "@/data/government";
+import { CONTRACTS } from "@/lib/temporal";
 
 const DATASETS: Record<string, unknown> = {
   government,
@@ -56,6 +57,7 @@ export async function GET(
     {
       dataset: name,
       asOf: AS_OF,
+      temporal: CONTRACTS[name] ?? null,
       license: "Compiled from cited public sources; see each item's src URL.",
       project: "Burbank Civic Dashboard (independent, unofficial)",
       data,

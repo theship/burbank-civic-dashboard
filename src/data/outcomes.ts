@@ -36,6 +36,15 @@ export const CRIME_NOTES = [
   "BPD switched to NIBRS reporting in Dec 2021, so these counts don't compare to the older series (violent crimes: 189 in 2019).",
 ];
 
+/** RHNA pace, used by the Civic Orbit instruments and the scoreboard. */
+export const RHNA = {
+  deliveredPct: 20.6,
+  cycleElapsedPct: 64,
+  target: 8772,
+  permitted: 1806,
+  src: "https://data.ca.gov/dataset/rhna-progress-report",
+};
+
 export const RISK_TILES = [
   {
     label: "Very High fire zone",

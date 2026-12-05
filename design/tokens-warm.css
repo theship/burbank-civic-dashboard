@@ -1,0 +1,152 @@
+/*
+ * Burbank Civic Dashboard — WARM PAPER variant (Towndraft reconciliation).
+ * Design draft, Dec 5 2026. Alternative to design/tokens.css: same token
+ * names, Towndraft-warm surfaces/inks/semantics, identical validated series.
+ * Series s1–s4 re-validated on BOTH the white card and the cream page
+ * (#faf7f0): ALL CHECKS PASS on each; s4 keeps the relief rule.
+ * See design/design-system-addendum.md for contrast tables and rationale.
+ */
+@theme {
+  /* ---- surfaces (Towndraft paper + white cards) ---- */
+  --color-page: #faf7f0; /* warm paper page plane (Towndraft, verbatim) */
+  --color-surface: #ffffff; /* white card / chart surface */
+  --color-surface-2: #f7f3ea; /* paper-tinted wells & tiles on the white card */
+
+  /* ---- ink ramp — warm; every step ≥4.5:1 on page, surface, and washes ---- */
+  --color-ink: #26251f; /* primary ink (Towndraft) — 15.4:1 white / 14.4:1 cream */
+  --color-ink-2: #4f4d44; /* secondary ink — 8.5:1 white / 7.9:1 cream */
+  --color-ink-3: #6a665b; /* tertiary ink — 5.7 white / 5.4 cream / ≥4.9 on washes; Towndraft #6f6b60 nudged darker to hold the 4.5 floor everywhere */
+
+  /* ---- chrome ---- */
+  --color-grid: #e9e4d9; /* warm hairline gridline / row dividers */
+  --color-axis: #94908a; /* baseline / axis — 3.2:1 on the white chart surface (charts never sit on bare paper) */
+  --color-edge: rgba(38, 37, 31, 0.14); /* hairline ring ≈ Towndraft line #e5e0d4 over white */
+
+  /* ---- categorical series (UNCHANGED validated order) ---- */
+  --color-s1: #0969da; /* blue — series 1 AND the interactive accent (green stays semantic; see addendum pushback) */
+  --color-s2: #e05d0e; /* orange */
+  --color-s3: #009178; /* teal */
+  --color-s4: #d99000; /* ochre — relief rule: only with direct labels (2.64 white / 2.47 cream) */
+  --color-s5: #ee7fac; /* reserved */
+  --color-s6: #008a17; /* reserved */
+  --color-s7: #6a4ce2; /* reserved */
+  --color-s8: #ec4647; /* reserved */
+
+  /* ---- sequential blue steps (unchanged) ---- */
+  --color-seq-300: #6aabf1;
+  --color-seq-450: #257de0; /* DATA ONLY — button hover is accent-hover */
+  --color-seq-600: #1757ac;
+
+  /* ---- neutral series ---- */
+  --color-dim: #8a8f98; /* "status quo is gray" — dim/non-winner bars (Towndraft series gray, 3.25:1 on white) */
+
+  /* ---- status / honesty semantics ---- */
+  --color-good: #256e46; /* VERIFIED green text (Towndraft dark step) — 6.2 white / 5.8 cream */
+  --color-good-fill: #2e8a57; /* verified glyph/fill ONLY (4.0:1 — graphical, never text) */
+  --color-warning: #9a5b06; /* PENDING amber — "never an alarm" — 5.4 white / 5.1 cream / 4.9 on own wash */
+  --color-serious: #bc4c00; /* elevated concern — 5.0 white / 4.7 cream */
+  --color-critical: #d1242f; /* failure / emergency — 5.2 white / 4.9 cream */
+  --color-delta-good: #256e46; /* success text = verified green */
+
+  /* ---- washes (chips, pills, banners) ---- */
+  --color-good-muted: #e6f2ea; /* LIVE / verified wash (good text on it: 5.4:1) */
+  --color-warning-muted: #fdf3d7; /* PENDING / CHECK wash (amber text on it: 4.9:1) */
+  --color-warning-edge: #e5c568; /* the pending chip's border (Towndraft) */
+  --color-serious-muted: #fff1e5; /* separate-agency chip wash */
+  --color-critical-muted: #ffebe9; /* critical banner wash */
+  --color-accent-muted: #e9edf8; /* AUTO pill / transition banner wash — accent TEXT on washes uses accent-hover (0969da lands 4.43 here) */
+
+  /* ---- interaction (one blue, reserved for sources/nav — see addendum) ---- */
+  --color-link: #0969da; /* 5.2 white / 4.85 cream */
+  --color-accent-fg: #ffffff; /* text on accent fills (5.2:1 on s1) */
+  --color-accent-hover: #0a5bb5; /* hover + accent text on tinted washes (≥5.3 everywhere) */
+  --color-focus: #0969da; /* 2px focus-visible outline, offset 2px */
+
+  /* ---- elevation (soft, warm) ---- */
+  --shadow-card: 0 1px 3px rgba(38, 37, 31, 0.08); /* white card on paper */
+  --shadow-sticky: 0 1px 3px rgba(38, 37, 31, 0.1); /* scrolled header */
+
+  /* ---- type scale & breakpoints: identical to tokens.css (base spec §2) ---- */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1.45;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.8125rem; /* body/p unchanged (r2) */
+  --text-sm--line-height: 1.55;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.5;
+  --text-md: 1rem; /* 16px section heads (r2) */
+  --text-md--line-height: 1.45;
+  --text-lede: 1.0625rem; /* 17px ledes/intros (r2, new) */
+  --text-lede--line-height: 1.65;
+  --text-lg: 1.125rem; /* 18px panel titles (r2) */
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.3125rem; /* 21px tile values (r2) */
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.75rem; /* 28px page H1 (r2) */
+  --text-2xl--line-height: 1.2;
+  --breakpoint-2xs: 23.4375rem;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Towndraft's Architects Daughter / Varela Round intentionally NOT adopted
+     (playful register — wrong for a civic instrument; see addendum §5). */
+}
+
+/* Large-print reading mode — same remap as tokens.css */
+[data-print="lg"] {
+  --text-2xs: 0.9375rem;
+  --text-xs: 1rem;
+  --text-sm: 1.125rem;
+  --text-base: 1.1875rem;
+  --text-md: 1.3125rem;
+  --text-lede: 1.375rem;
+  --text-lg: 1.4375rem;
+  --text-xl: 1.6875rem;
+  --text-2xl: 2.125rem;
+  --text-sm--line-height: 1.6;
+  --text-base--line-height: 1.6;
+  line-height: 1.55;
+}
+
+/* ---- honesty-token states (addendum §4) ---- */
+/* PENDING: recessive italic + amber glyph; the glyph alone may pulse. */
+.pending {
+  color: var(--color-ink-3);
+  font-style: italic;
+}
+.pending .glyph {
+  color: var(--color-warning);
+  font-style: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pending .glyph {
+    animation: pending-pulse 2s ease-in-out infinite;
+  }
+  @keyframes pending-pulse {
+    50% {
+      opacity: 0.6;
+    }
+  }
+}
+/* FAILED: faded but present — fade fills/containers, NEVER the words. */
+.failed {
+  opacity: 0.55;
+}
+.failed .label {
+  opacity: 1; /* text stays ink-3 at full opacity: the state is honest AND readable */
+  color: var(--color-ink-3);
+}
+
+/* ---- companion base styles ---- */
+html {
+  color-scheme: light;
+}
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+::selection {
+  background: #e9edf8; /* accent-muted; ink on it 13.1:1 */
+  color: #26251f;
+}

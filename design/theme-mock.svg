@@ -1,0 +1,157 @@
+<svg viewBox="0 0 940 620" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- Burbank Civic Dashboard · light "city desk" theme mock · design draft Dec 5 2026 -->
+  <rect width="940" height="620" fill="#f6f8fa"/>
+
+  <!-- ================= header ================= -->
+  <rect x="0" y="0" width="940" height="48" fill="#ffffff"/>
+  <rect x="0" y="47.5" width="940" height="1" fill="#e3e8ee"/>
+  <text x="24" y="30" font-size="15" font-weight="700" letter-spacing="-0.2" fill="#1f2328">BURBANK<tspan fill="#0969da">/CIVIC</tspan></text>
+  <text x="160" y="29" font-size="9.5" letter-spacing="1.5" fill="#59636e">UNOFFICIAL · CITATION-FIRST</text>
+  <text x="916" y="29" font-size="12.5" fill="#424a53" text-anchor="end">State of the Government&#160;&#160;&#160;Who&#8217;s Who&#160;&#160;&#160;Get Involved&#160;&#160;&#160;Research</text>
+  <rect x="741" y="38" width="128" height="2" fill="#0969da"/>
+
+  <!-- ================= freshness legend strip ================= -->
+  <text x="24" y="76" font-size="10" letter-spacing="1.2" fill="#59636e" font-weight="600">HOW FRESH?</text>
+  <!-- LIVE pill -->
+  <rect x="112" y="63" width="56" height="19" rx="9.5" fill="#dafbe1"/>
+  <circle cx="125" cy="72.5" r="3" fill="#1a7f37"/>
+  <text x="133" y="76" font-size="9.5" letter-spacing="0.8" font-weight="600" fill="#1a7f37">LIVE</text>
+  <text x="176" y="76" font-size="10.5" fill="#424a53">on page load  ·</text>
+  <!-- AUTO pill -->
+  <rect x="268" y="63" width="62" height="19" rx="9.5" fill="#ddf4ff"/>
+  <text x="279" y="76.5" font-size="11" font-weight="700" fill="#0969da">&#8635;</text>
+  <text x="291" y="76" font-size="9.5" letter-spacing="0.8" font-weight="600" fill="#0969da">AUTO</text>
+  <text x="338" y="76" font-size="10.5" fill="#424a53">on a schedule  ·</text>
+  <!-- SNAPSHOT pill -->
+  <rect x="438" y="63" width="92" height="19" rx="9.5" fill="#f6f8fa" stroke="#d1d9e0"/>
+  <rect x="449" y="69" width="6" height="6" fill="#59636e"/>
+  <text x="461" y="76" font-size="9.5" letter-spacing="0.8" font-weight="600" fill="#59636e">SNAPSHOT</text>
+  <text x="538" y="76" font-size="10.5" fill="#424a53">as-of date  ·</text>
+  <!-- CHECK pill -->
+  <rect x="616" y="63" width="66" height="19" rx="9.5" fill="#fff8c5"/>
+  <text x="626" y="76.5" font-size="9.5" font-weight="700" fill="#9a6700">&#9670;</text>
+  <text x="638" y="76" font-size="9.5" letter-spacing="0.8" font-weight="600" fill="#9a6700">CHECK</text>
+  <text x="690" y="76" font-size="10.5" fill="#424a53">unverified</text>
+  <text x="916" y="76" font-size="10" fill="#59636e" text-anchor="end">— never color alone</text>
+
+  <!-- ================= Panel A: election bars ================= -->
+  <g>
+    <rect x="24" y="96" width="560" height="402" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
+    <rect x="24" y="498.6" width="560" height="1.4" rx="0.7" fill="#1f2328" opacity="0.045"/>
+    <!-- header -->
+    <text x="44" y="124" font-size="10" letter-spacing="1.6" fill="#59636e">ELECTION · VOTE FOR THREE</text>
+    <text x="44" y="144" font-size="15" font-weight="650" letter-spacing="-0.1" fill="#1f2328">November 3, 2026 — who just got elected</text>
+    <!-- AUTO pill + large-print trigger -->
+    <rect x="414" y="112" width="118" height="19" rx="9.5" fill="#ddf4ff"/>
+    <text x="424" y="125.5" font-size="11" font-weight="700" fill="#0969da">&#8635;</text>
+    <text x="436" y="125" font-size="9.5" letter-spacing="0.8" font-weight="600" fill="#0969da">AUTO · HOURLY</text>
+    <rect x="540" y="109" width="26" height="24" rx="6" fill="#ffffff" stroke="#d1d9e0"/>
+    <text x="553" y="126" font-size="12" fill="#424a53" text-anchor="middle">Aa</text>
+
+    <!-- bars: label col right-aligned at 196, track 204..532, value col at 540 -->
+    <!-- baseline -->
+    <rect x="204" y="166" width="1" height="222" fill="#8c959f"/>
+    <!-- row 1 (winner, mark) -->
+    <text x="196" y="181" font-size="12" font-weight="600" fill="#1f2328" text-anchor="end">Nikki Perez · mayor-select</text>
+    <rect x="205" y="170" width="328" height="14" rx="3" fill="#0969da"/>
+    <rect x="497" y="168" width="1.5" height="18" fill="#424a53"/>
+    <text x="540" y="181" font-size="11" fill="#424a53" font-variant="tabular-nums">24.1<tspan fill="#59636e">%</tspan></text>
+    <!-- row 2 (winner) -->
+    <text x="196" y="215" font-size="12" fill="#424a53" text-anchor="end">Hovanes Tonoyan</text>
+    <rect x="205" y="204" width="269" height="14" rx="3" fill="#0969da"/>
+    <rect x="455" y="202" width="1.5" height="18" fill="#424a53"/>
+    <text x="540" y="215" font-size="11" fill="#424a53" font-variant="tabular-nums">19.8<tspan fill="#59636e">%</tspan></text>
+    <!-- row 3 (winner) -->
+    <text x="196" y="249" font-size="12" fill="#424a53" text-anchor="end">Bob Frutos</text>
+    <rect x="205" y="238" width="257" height="14" rx="3" fill="#0969da"/>
+    <text x="540" y="249" font-size="11" fill="#424a53" font-variant="tabular-nums">18.9<tspan fill="#59636e">%</tspan></text>
+    <!-- cutoff rule -->
+    <text x="208" y="268" font-size="10" letter-spacing="1.2" fill="#59636e">ELECTED ABOVE THIS LINE</text>
+    <line x1="205" y1="273" x2="532" y2="273" stroke="#8c959f" stroke-width="1" stroke-dasharray="4 3"/>
+    <!-- row 4 (dim) -->
+    <text x="196" y="295" font-size="12" fill="#59636e" text-anchor="end">Candidate four</text>
+    <rect x="205" y="284" width="234" height="14" rx="3" fill="#afbcc9"/>
+    <text x="540" y="295" font-size="11" fill="#59636e" font-variant="tabular-nums">17.2<tspan>%</tspan></text>
+    <!-- row 5 (dim) -->
+    <text x="196" y="329" font-size="12" fill="#59636e" text-anchor="end">Candidate five</text>
+    <rect x="205" y="318" width="169" height="14" rx="3" fill="#afbcc9"/>
+    <text x="540" y="329" font-size="11" fill="#59636e" font-variant="tabular-nums">12.4<tspan>%</tspan></text>
+    <!-- row 6 (dim) -->
+    <text x="196" y="363" font-size="12" fill="#59636e" text-anchor="end">Candidate six</text>
+    <rect x="205" y="352" width="104" height="14" rx="3" fill="#afbcc9"/>
+    <text x="540" y="363" font-size="11" fill="#59636e" font-variant="tabular-nums">7.6<tspan>%</tspan></text>
+
+    <!-- chart footnotes -->
+    <text x="44" y="412" font-size="11" fill="#59636e">| = prior period · county feed merged into the curated list; certified Nov 27, 2026</text>
+    <text x="44" y="434" font-size="12" fill="#424a53">The third seat: Frutos beat the runner-up by <tspan font-weight="600" fill="#1f2328" font-variant="tabular-nums">1,284 votes</tspan>. Terms run to Dec 2030.</text>
+    <!-- src citation -->
+    <text x="44" y="474" font-size="10" letter-spacing="1.2" fill="#59636e">LA COUNTY OFFICIAL RESULTS &#8599;</text>
+    <rect x="44" y="479" width="166" height="1" fill="#0969da" opacity="0.35"/>
+  </g>
+
+  <!-- ================= Panel B: money tiles + measure bar ================= -->
+  <g>
+    <rect x="600" y="96" width="316" height="402" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
+    <rect x="600" y="498.6" width="316" height="1.4" rx="0.7" fill="#1f2328" opacity="0.045"/>
+    <text x="620" y="124" font-size="10" letter-spacing="1.6" fill="#59636e">FY 2026-27 BUDGET · AUDIT</text>
+    <text x="620" y="144" font-size="15" font-weight="650" letter-spacing="-0.1" fill="#1f2328">The money</text>
+    <!-- SNAPSHOT pill -->
+    <rect x="762" y="112" width="134" height="19" rx="9.5" fill="#f6f8fa" stroke="#d1d9e0"/>
+    <rect x="772" y="118" width="6" height="6" fill="#59636e"/>
+    <text x="784" y="125" font-size="9.5" letter-spacing="0.8" font-weight="600" fill="#59636e">SNAPSHOT · DEC 4</text>
+
+    <!-- tile row (2 x 2) -->
+    <!-- tile 1 -->
+    <rect x="620" y="162" width="134" height="88" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
+    <text x="632" y="182" font-size="10.5" fill="#424a53">GF spending</text>
+    <text x="632" y="206" font-size="19" font-weight="650" fill="#1f2328" font-variant="tabular-nums">$282.1M</text>
+    <text x="632" y="224" font-size="10.5" fill="#59636e">total appropriations</text>
+    <text x="632" y="240" font-size="9" letter-spacing="1" fill="#59636e">SOURCE &#8599;</text>
+    <!-- tile 2 (bad value: serious + glyph, not color alone) -->
+    <rect x="762" y="162" width="134" height="88" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
+    <text x="774" y="182" font-size="10.5" fill="#424a53">Recurring balance</text>
+    <text x="774" y="206" font-size="19" font-weight="650" fill="#bc4c00" font-variant="tabular-nums">&#9650; &#8722;$2.7M</text>
+    <text x="774" y="224" font-size="10.5" fill="#59636e">deficit "through 2031"</text>
+    <text x="774" y="240" font-size="9" letter-spacing="1" fill="#59636e">SOURCE &#8599;</text>
+    <!-- tile 3 -->
+    <rect x="620" y="258" width="134" height="88" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
+    <text x="632" y="278" font-size="10.5" fill="#424a53">Pension UAL</text>
+    <text x="632" y="302" font-size="19" font-weight="650" fill="#1f2328" font-variant="tabular-nums">$439M</text>
+    <text x="632" y="320" font-size="10.5" fill="#59636e">&#8776; $4,091 per resident</text>
+    <text x="632" y="336" font-size="9" letter-spacing="1" fill="#59636e">SOURCE &#8599;</text>
+    <!-- tile 4 -->
+    <rect x="762" y="258" width="134" height="88" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
+    <text x="774" y="278" font-size="10.5" fill="#424a53">Hotel tax (TOT)</text>
+    <text x="774" y="302" font-size="19" font-weight="650" fill="#1f2328" font-variant="tabular-nums">12%</text>
+    <text x="774" y="320" font-size="10.5" fill="#59636e">after Measure C</text>
+    <text x="774" y="336" font-size="9" letter-spacing="1" fill="#59636e">SOURCE &#8599;</text>
+
+    <!-- measure bar -->
+    <text x="620" y="384" font-size="12.5" font-weight="600" fill="#1f2328">Measure C — hotel tax</text>
+    <rect x="782" y="373" width="114" height="19" rx="9.5" fill="#dafbe1"/>
+    <text x="792" y="386" font-size="9.5" font-weight="700" fill="#1a7f37">&#10003;</text>
+    <text x="802" y="386" font-size="9.5" letter-spacing="0.8" font-weight="600" fill="#1a7f37">PASSED · 79%</text>
+    <rect x="620" y="398" width="276" height="10" rx="3" fill="#d8dee4"/>
+    <rect x="620" y="398" width="218" height="10" rx="3" fill="#0969da"/>
+    <rect x="757.5" y="396" width="1.5" height="14" fill="#424a53"/>
+    <text x="620" y="426" font-size="10.5" fill="#59636e" font-variant="tabular-nums">yes 79.0%</text>
+    <text x="758" y="426" font-size="10.5" fill="#59636e" text-anchor="middle">50%</text>
+    <text x="896" y="426" font-size="10.5" fill="#59636e" text-anchor="end" font-variant="tabular-nums">no 21.0%</text>
+
+    <!-- status chips sample -->
+    <text x="620" y="460" font-size="11" font-weight="600" fill="#1a7f37">&#10003; adopted</text>
+    <text x="700" y="460" font-size="11" font-weight="600" fill="#0969da">&#9679; active</text>
+    <text x="764" y="460" font-size="11" font-weight="600" fill="#9a6700">&#9681; draft</text>
+    <text x="820" y="460" font-size="11" font-weight="600" fill="#bc4c00">&#9888; contested</text>
+    <text x="620" y="480" font-size="10" fill="#59636e">status = reserved colors, always icon + word</text>
+  </g>
+
+  <!-- ================= footer strip: dateline + accent button ================= -->
+  <rect x="24" y="514" width="560" height="68" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-opacity="0.3"/>
+  <text x="44" y="540" font-size="10" letter-spacing="1.6" font-weight="650" fill="#0969da">POWER IS CHANGING HANDS — DEC 14, 2026</text>
+  <text x="44" y="560" font-size="12.5" fill="#1f2328">New council sworn in; mayor chosen. Datelines are first-class: <tspan font-variant="tabular-nums" font-weight="600">9 days</tspan> from today.</text>
+  <rect x="600" y="514" width="316" height="68" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
+  <rect x="620" y="530" width="168" height="34" rx="6" fill="#0969da"/>
+  <text x="704" y="551" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">How to get involved &#8594;</text>
+  <text x="800" y="551" font-size="11" fill="#59636e">hover &#8594; #0a5bb5</text>
+</svg>

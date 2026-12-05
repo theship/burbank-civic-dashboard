@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 860" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif">
+  <style>
+    .page { fill:#ffffff; stroke:#d0d7de; }
+    .box  { fill:#f6f8fa; stroke:#d0d7de; rx:6; }
+    .box2 { fill:#ffffff; stroke:#d0d7de; rx:6; }
+    .slot { fill:#eef1f4; stroke:#8c959f; stroke-dasharray:5 4; rx:6; }
+    .t    { fill:#1f2328; font-size:13px; font-weight:600; }
+    .h    { fill:#1f2328; font-size:19px; font-weight:700; }
+    .s    { fill:#656d76; font-size:10.5px; }
+    .tiny { fill:#8c959f; font-size:9px; letter-spacing:.06em; }
+    .chip { fill:#ffffff; stroke:#8c959f; rx:8; }
+    .bar  { fill:#afb8c1; }
+  </style>
+  <rect class="page" x="8" y="8" width="984" height="844"/>
+  <text class="tiny" x="20" y="26">RESEARCH DOC — /research/[slug], e.g. money-politics · today: raw markdown wall · redesign: a REPORT with masthead, TOC rail, figures, pull-stats</text>
+
+  <!-- masthead -->
+  <rect class="box2" x="20" y="38" width="960" height="110"/>
+  <rect class="chip" x="32" y="48" width="108" height="16"/><text class="tiny" x="40" y="59">RESEARCH REPORT</text>
+  <text class="h" x="32" y="92">Who funded the 2026 election</text>
+  <text class="s" x="32" y="112">From the actual eFile filings: 12 candidates, one landlord committee, union IEs, and a $500 limit shaping it all.</text>
+  <text class="tiny" x="32" y="132">DEK = HAND-WRITTEN ONE-LINER PER DOC (15 TOTAL, STORED IN docs.ts) — THE ONLY NEW EDITORIAL WRITING THIS REDESIGN ASKS FOR</text>
+  <rect class="chip" x="700" y="48" width="130" height="18"/><text class="tiny" x="708" y="60">■ RESEARCHED DEC 4</text>
+  <rect class="chip" x="838" y="48" width="130" height="18"/><text class="tiny" x="846" y="60">NEXT: JAN 2027 460s</text>
+  <text class="tiny" x="700" y="90">❝ CITE THIS DOC · { } RELATED DATASET · ⎙ PRINT</text>
+  <text class="tiny" x="700" y="104">READING TIME · 14 SECTIONS · 41 CITATIONS</text>
+
+  <!-- key numbers strip (auto from data module) -->
+  <rect class="box" x="20" y="158" width="960" height="64"/>
+  <text class="tiny" x="32" y="176">KEY NUMBERS STRIP — PULLED FROM THE DOC'S SIBLING DATA MODULE (MP_TILES), NOT RETYPED</text>
+  <text class="t" x="32" y="200">$500 limit</text><text class="t" x="180" y="200">≈$271k raised (12 cand.)</text><text class="t" x="420" y="200">$10,000 largest gift</text><text class="t" x="640" y="200">$0 measure campaigns</text>
+  <text class="tiny" x="32" y="214">EACH NUMBER → SRC CHIP + JUMPS TO ITS SECTION BELOW</text>
+
+  <!-- body with TOC rail -->
+  <rect class="box2" x="20" y="232" width="230" height="430"/>
+  <text class="tiny" x="32" y="252">STICKY TOC RAIL (≥1024 ONLY)</text>
+  <text class="s" x="32" y="272">The $500 limit</text>
+  <text class="s" x="32" y="290">▸ Candidate money</text>
+  <text class="t" x="32" y="308">▸ The landlord committee ●</text>
+  <text class="s" x="32" y="326">▸ Union IEs</text>
+  <text class="s" x="32" y="344">▸ Self-loans</text>
+  <text class="s" x="32" y="362">▸ The 2024 record cycle</text>
+  <text class="s" x="32" y="380">▸ Sources &amp; method</text>
+  <text class="tiny" x="32" y="410">HEADINGS GET STABLE SLUG</text>
+  <text class="tiny" x="32" y="422">ANCHORS — THE TARGET OF</text>
+  <text class="tiny" x="32" y="434">EVERY "DOC §" CHIP SITEWIDE</text>
+  <text class="tiny" x="32" y="458">ON MOBILE: COLLAPSED</text>
+  <text class="tiny" x="32" y="470">"CONTENTS ▾" DISCLOSURE</text>
+  <rect class="box" x="32" y="490" width="206" height="150"/>
+  <text class="tiny" x="42" y="508">ENTITIES IN THIS DOC</text>
+  <text class="s" x="42" y="526">Don't L.A. My Burbank →</text>
+  <text class="s" x="42" y="542">Perez → · Southerland →</text>
+  <text class="s" x="42" y="558">Fire Local 778 → · CAA →</text>
+  <text class="tiny" x="42" y="580">AUTO FROM MENTION INDEX;</text>
+  <text class="tiny" x="42" y="592">LINKS INTO /who/[slug] —</text>
+  <text class="tiny" x="42" y="604">THE DOC ⇄ DOSSIER LOOP</text>
+
+  <rect class="box2" x="262" y="232" width="718" height="430"/>
+  <text class="t" x="278" y="258">The landlord committee</text>
+  <rect class="chip" x="278" y="266" width="40" height="14"/><text class="tiny" x="285" y="276">#¶ 🔗</text>
+  <text class="s" x="278" y="296">Prose set at 16px/1.7, measure ~68ch — reading typography, not dashboard type. Inline citations</text>
+  <text class="s" x="278" y="312">render as numbered superscripts¹ that expand on tap (footer popover: live URL + archived capture).</text>
+  <!-- figure -->
+  <rect class="slot" x="278" y="328" width="430" height="120"/>
+  <text class="tiny" x="290" y="346">AUTO-FIGURE: WHERE A SECTION'S TOPIC MATCHES A DATA MODULE</text>
+  <text class="tiny" x="290" y="358">SERIES, THE PAGE INSERTS THE SITE'S OWN CHART COMPONENT</text>
+  <rect class="bar" x="290" y="372" width="300" height="9"/><text class="tiny" x="600" y="380">DON'T L.A. $163.6k</text>
+  <rect class="bar" x="290" y="388" width="60" height="9"/><text class="tiny" x="360" y="396">FIRE 778 $31k</text>
+  <rect class="bar" x="290" y="404" width="38" height="9"/><text class="tiny" x="338" y="412">BPOA $20k</text>
+  <text class="tiny" x="290" y="436">MAPPING IS A SMALL CURATED TABLE (slug+anchor → component), NOT MAGIC</text>
+  <!-- pull stat -->
+  <rect class="box" x="724" y="328" width="240" height="120"/>
+  <text class="tiny" x="736" y="346">PULL-STAT (FROM BLOCKQUOTE</text>
+  <text class="tiny" x="736" y="358">OR **BOLD** MARKER IN MD)</text>
+  <text class="h" x="736" y="392">$1.10</text>
+  <text class="s" x="736" y="410">per vote — what a winning</text>
+  <text class="s" x="736" y="424">DSA campaign cost</text>
+  <rect class="chip" x="736" y="432" width="60" height="14"/><text class="tiny" x="744" y="442">SRC ↗</text>
+  <text class="s" x="278" y="472">More prose… every paragraph gets a hover/focus ¶-anchor copy-link, so any sentence is linkable —</text>
+  <text class="s" x="278" y="488">this is what claim chips across the dashboard point AT.</text>
+  <!-- historical image slot -->
+  <rect class="slot" x="278" y="504" width="320" height="100"/>
+  <text class="tiny" x="290" y="522">HISTORICAL IMAGE SLOT (history.md etc.)</text>
+  <text class="s" x="290" y="540">Public-domain/city archives only; caption +</text>
+  <text class="s" x="290" y="556">source + license line required; lazy-loaded;</text>
+  <text class="s" x="290" y="572">absent image = no slot (no stock photos, ever).</text>
+  <rect class="box" x="614" y="504" width="350" height="100"/>
+  <text class="tiny" x="626" y="522">MARGIN NOTE / "(unverified)" CALLOUT STYLE</text>
+  <text class="s" x="626" y="540">(unverified) flags in the corpus render as a visible</text>
+  <text class="s" x="626" y="556">amber-edged margin note — the honesty is typographic,</text>
+  <text class="s" x="626" y="572">not buried in parentheses. Same for "superseded by</text>
+  <text class="s" x="626" y="588">benchmarks.md" correction notes (sales-tax case).</text>
+
+  <!-- footer -->
+  <rect class="box" x="20" y="672" width="960" height="76"/>
+  <text class="tiny" x="32" y="692">DOC FOOTER — THE CHAIN OF CUSTODY</text>
+  <text class="s" x="32" y="710">Researched Dec 4, 2026 · reads via Wayback captures (table ↗ README) because burbankca.gov blocks bots — both live + archived links shown</text>
+  <text class="s" x="32" y="728">Related: dataset /data/money-politics (.json .csv) · dossiers: 6 entities · prev/next doc nav · "corrections policy: discrepancies listed in README"</text>
+
+  <rect class="box2" x="20" y="758" width="960" height="80"/>
+  <text class="tiny" x="32" y="778">IMPLEMENTATION STANCE (KEEPS IT SOLO-MAINTAINABLE)</text>
+  <text class="s" x="32" y="796">The .md files stay the single source of truth — no rewriting into CMS blocks. The redesign is a smarter renderer: heading anchors, ¶ anchors, citation</text>
+  <text class="s" x="32" y="812">popovers, pull-stat + figure insertion via one curated mapping table, 15 hand-written deks. A new research doc drops in and gets the treatment free.</text>
+</svg>

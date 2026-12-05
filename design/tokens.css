@@ -1,0 +1,126 @@
+/*
+ * Burbank Civic Dashboard — LIGHT theme tokens (design draft, Dec 5 2026).
+ * Drop-in replacement for the @theme block in src/app/globals.css.
+ * Primer-adjacent: gray page, white panels, #f6f8fa wells ("inset" pattern).
+ * Series s1–s4 machine-validated (dataviz validate_palette.js, --mode light):
+ * ALL CHECKS PASS; s4 carries the relief rule (always direct-labeled).
+ * See design/design-system.md for contrast tables and component notes.
+ */
+@theme {
+  /* ---- surfaces ---- */
+  --color-page: #f6f8fa; /* page plane (Primer canvas-subtle); panels sit white on it */
+  --color-surface: #ffffff; /* panel / chart surface */
+  --color-surface-2: #f6f8fa; /* raised wells & tiles ON white surface (inset) */
+
+  /* ---- ink ramp — every step ≥4.5:1 on BOTH page and surface ---- */
+  --color-ink: #1f2328; /* primary ink (Primer fg-default) — 15.8:1 on white */
+  --color-ink-2: #424a53; /* secondary ink — 9.0:1 white / 8.4:1 page */
+  --color-ink-3: #59636e; /* tertiary ink (Primer fg-muted) — 6.1:1 white / 5.7:1 page; the floor: nothing lighter carries text (keeps the dark theme's WCAG fix) */
+
+  /* ---- chrome ---- */
+  --color-grid: #e3e8ee; /* hairline gridline / row dividers (recessive) */
+  --color-axis: #8c959f; /* baseline / axis / neutral marks — 3.0:1 graphical on white */
+  --color-edge: rgba(31, 35, 40, 0.14); /* hairline ring ≈ #d1d9e0 over white (Primer border-default) */
+
+  /* ---- categorical series (FIXED order, never cycled; validated set) ---- */
+  --color-s1: #0969da; /* slot 1 blue — doubles as the interactive accent (Primer accent) */
+  --color-s2: #e05d0e; /* slot 2 orange — never a UI chip color (use serious-muted chip instead) */
+  --color-s3: #009178; /* slot 3 teal */
+  --color-s4: #d99000; /* slot 4 ochre — 2.6:1 on white: RELIEF RULE, only with direct labels */
+  --color-s5: #ee7fac; /* slot 5 pink — reserved (unused today); 8-slot order validates */
+  --color-s6: #008a17; /* slot 6 green — reserved */
+  --color-s7: #6a4ce2; /* slot 7 violet — reserved */
+  --color-s8: #ec4647; /* slot 8 red — reserved */
+
+  /* ---- sequential blue steps (single-hue magnitude ramps) ---- */
+  --color-seq-300: #6aabf1; /* light step */
+  --color-seq-450: #257de0; /* mid step — DATA ONLY: stop using as button hover (see accent-hover) */
+  --color-seq-600: #1757ac; /* dark step */
+
+  /* ---- status (reserved — never series fills; always icon + label) ---- */
+  --color-good: #1a7f37; /* ok / live / passed — 5.1:1 white (Primer success) */
+  --color-warning: #9a6700; /* caution / unverified — 4.9:1 white (Primer attention) */
+  --color-serious: #bc4c00; /* elevated concern — 5.0:1 white (Primer severe) */
+  --color-critical: #d1242f; /* failure / emergency — 5.2:1 white (Primer danger) */
+  --color-delta-good: #1a7f37; /* success text: in light mode same step as good */
+
+  /* ---- status & accent muted washes (chips, banners, freshness pills) ---- */
+  --color-good-muted: #dafbe1; /* LIVE pill bg (good text on it: 5.1:1) */
+  --color-warning-muted: #fff8c5; /* NEEDS-VERIFICATION pill bg (warning text ≈4.5:1) */
+  --color-serious-muted: #fff1e5; /* "separate agency" chip bg (pair with #953800, 6.7:1) */
+  --color-critical-muted: #ffebe9; /* critical banner wash */
+  --color-accent-muted: #ddf4ff; /* AUTO pill bg, transition banner (link text on it: 4.6:1) */
+
+  /* ---- interaction ---- */
+  --color-link: #0969da; /* link text — 5.2:1 white / 4.9:1 page */
+  --color-accent-fg: #ffffff; /* text ON accent fills (5.2:1 on s1) — replaces text-page there */
+  --color-accent-hover: #0a5bb5; /* accent button/link hover — darkens; white on it 6.6:1 */
+  --color-focus: #0969da; /* 2px focus-visible outline, offset 2px */
+
+  /* ---- elevation (the light theme's one quiet step) ---- */
+  --shadow-card: 0 1px 2px rgba(31, 35, 40, 0.06); /* panels */
+  --shadow-sticky: 0 1px 2px rgba(31, 35, 40, 0.08); /* scrolled header */
+
+  /* ---- type scale (migrate text-[Npx] literals to these; 11px is the floor) ---- */
+  --text-2xs: 0.6875rem; /* 11px — pills, kickers, src links */
+  --text-2xs--line-height: 1.45;
+  --text-xs: 0.75rem; /* 12px — notes, footnotes, bar value column */
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.8125rem; /* 13px — body/p (unchanged per owner), list items, bar labels */
+  --text-sm--line-height: 1.55;
+  --text-base: 0.875rem; /* 14px — emphasized body, names */
+  --text-base--line-height: 1.5;
+  --text-md: 1rem; /* 16px — section heads inside panels, chart block titles (r2: up from 15) */
+  --text-md--line-height: 1.45;
+  --text-lede: 1.0625rem; /* 17px — ledes & intro paragraphs, measure ≤62ch (r2: new) */
+  --text-lede--line-height: 1.65;
+  --text-lg: 1.125rem; /* 18px — panel titles (r2: up from 15px role) */
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.3125rem; /* 21px — tile values (tabular-nums) */
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.75rem; /* 28px — page H1 (r2: up from 24) */
+  --text-2xl--line-height: 1.2;
+
+  /* ---- breakpoints ---- */
+  --breakpoint-2xs: 23.4375rem; /* 375px — rules BELOW this target 344px folds (max-2xs:) */
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Optional city-desk display face (masthead/H1/panel titles only; see spec §2):
+     --font-display: "Source Serif 4", "Iowan Old Style", Palatino, Georgia, serif; */
+}
+
+/*
+ * Large-print reading mode — wrap a panel's modal content in
+ * <div data-print="lg">: the whole token scale remaps at runtime
+ * (Tailwind v4 utilities emit var() refs). Line-heights open to 1.5–1.6.
+ */
+[data-print="lg"] {
+  --text-2xs: 0.9375rem; /* 11 → 15px */
+  --text-xs: 1rem; /* 12 → 16px */
+  --text-sm: 1.125rem; /* 13 → 18px */
+  --text-base: 1.1875rem; /* 14 → 19px */
+  --text-md: 1.3125rem; /* 16 → 21px */
+  --text-lede: 1.375rem; /* 17 → 22px */
+  --text-lg: 1.4375rem; /* 18 → 23px */
+  --text-xl: 1.6875rem; /* 21 → 27px */
+  --text-2xl: 2.125rem; /* 28 → 34px */
+  --text-sm--line-height: 1.6;
+  --text-base--line-height: 1.6;
+  line-height: 1.55;
+}
+
+/* ---- companion base styles (replace the dark-theme equivalents) ---- */
+html {
+  color-scheme: light;
+}
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+::selection {
+  background: #ddf4ff; /* accent-muted; ink on it 13.9:1 */
+  color: #1f2328;
+}
+/* .doc prose: replace hardcoded dark hexes — body/td/ul → var(--color-ink-2),
+   strong → var(--color-ink), link underline rgba(9,105,218,0.35). */

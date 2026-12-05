@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 760" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif">
+  <style>
+    .paper{ fill:#faf7f0; stroke:#d0cdc2; }
+    .card { fill:#ffffff; stroke:#d0cdc2; rx:6; }
+    .well { fill:#f7f3ea; stroke:#d0cdc2; rx:6; }
+    .t    { fill:#26251f; font-size:12px; font-weight:600; }
+    .s    { fill:#4f4d44; font-size:10.5px; }
+    .tiny { fill:#6a665b; font-size:8.5px; letter-spacing:.06em; }
+    .grp  { fill:#6a665b; font-size:8.5px; letter-spacing:.12em; font-weight:600; }
+    .cur  { fill:#26251f; font-size:10.5px; font-weight:700; }
+    .mark { fill:#26251f; }
+  </style>
+  <text class="tiny" x="16" y="20">NAV SIDEBAR — "GROUNDING + SELF-SERVE MOVEMENT" · warm-paper system (sidebar sits ON the paper; content cards stay white)</text>
+
+  <!-- ===== desktop expanded ===== -->
+  <rect class="paper" x="16" y="30" width="520" height="470"/>
+  <text class="tiny" x="28" y="48">A · DESKTOP ≥1024 — PERSISTENT 232PX · COLLAPSIBLE ⟨ · NO-JS = EXPANDED</text>
+  <!-- sidebar -->
+  <rect x="28" y="58" width="200" height="430" fill="#faf7f0" stroke="#d0cdc2"/>
+  <text class="t" x="40" y="80">Burbank Civic</text>
+  <text class="s" x="40" y="96">Fri, Dec 5 · transition season</text>
+  <text class="tiny" x="40" y="108">TODAY-LINE = SAME</text>
+  <text class="tiny" x="40" y="119">MASTHEAD DATA (ONE CLOCK)</text>
+
+  <text class="grp" x="40" y="132">THE DESK</text>
+  <rect class="mark" x="32" y="140" width="3" height="16"/>
+  <text class="cur" x="44" y="152">● Today</text>
+  <rect class="well" x="146" y="140" width="78" height="15"/><text class="tiny" x="152" y="151">2 ON DOCKET</text>
+
+  <text class="grp" x="40" y="178">THE FILES</text>
+  <text class="s" x="44" y="196">Numbers</text>
+  <text class="s" x="44" y="214">Research</text>
+  <text class="s" x="44" y="232">History</text>
+
+  <text class="grp" x="40" y="258">PEOPLE &amp; POWER</text>
+  <text class="s" x="44" y="276">Who's who</text>
+
+  <text class="grp" x="40" y="302">ACT</text>
+  <text class="s" x="44" y="320">Get involved</text>
+  <rect class="well" x="138" y="308" width="88" height="15"/><text class="tiny" x="143" y="319">☏ WHO TO CALL</text>
+
+  <text class="grp" x="40" y="346">TRUST</text>
+  <text class="s" x="44" y="364">Freshness ledger</text>
+  <rect class="well" x="160" y="352" width="30" height="15"/><text class="tiny" x="166" y="363">⚠ 2</text>
+  <text class="s" x="44" y="382">Data &amp; exports</text>
+  <text class="s" x="44" y="400">Method &amp; sources</text>
+
+  <rect class="well" x="36" y="412" width="184" height="24"/>
+  <text class="s" x="44" y="428">⌕ Search… ⌘K</text>
+  <rect class="well" x="36" y="442" width="184" height="32"/>
+  <text class="grp" x="44" y="455">YOUR WORK</text>
+  <text class="s" x="44" y="469">Your clippings (3)</text>
+  <text class="tiny" x="40" y="486">FOOT: ⟨ COLLAPSE · ? HELP</text>
+
+  <!-- content area -->
+  <rect class="card" x="240" y="58" width="284" height="430"/>
+  <text class="s" x="252" y="80">Content column (Desk shown)</text>
+  <text class="tiny" x="252" y="96">TOP BAR GOES AWAY ON DESKTOP — THE</text>
+  <text class="tiny" x="252" y="107">SIDEBAR ABSORBS WORDMARK, NAV, SEARCH,</text>
+  <text class="tiny" x="252" y="118">TRAY. ONE CHROME, NOT TWO.</text>
+  <text class="tiny" x="252" y="140">BADGES ARE DATA THE LAYOUT ALREADY</text>
+  <text class="tiny" x="252" y="151">COMPUTES (DOCKET COUNT, ⚠ COUNT) —</text>
+  <text class="tiny" x="252" y="162">NO NEW FETCHES, NOTHING DECORATIVE.</text>
+
+  <!-- ===== collapsed rail ===== -->
+  <rect class="paper" x="552" y="30" width="200" height="470"/>
+  <text class="tiny" x="564" y="48">B · COLLAPSED RAIL — 56PX</text>
+  <rect x="564" y="58" width="44" height="430" fill="#faf7f0" stroke="#d0cdc2"/>
+  <text class="t" x="574" y="82">B</text>
+  <rect class="mark" x="564" y="100" width="3" height="20"/>
+  <text class="s" x="576" y="114">◉</text>
+  <text class="s" x="576" y="146">№</text>
+  <text class="s" x="576" y="172">§</text>
+  <text class="s" x="576" y="198">⌛</text>
+  <text class="s" x="576" y="230">👥</text>
+  <text class="s" x="576" y="262">✋</text>
+  <text class="s" x="576" y="294">✓</text>
+  <circle cx="598" cy="289" r="4" fill="#faf7f0" stroke="#6a665b"/>
+  <text class="s" x="576" y="330">⌕</text>
+  <text class="s" x="576" y="470">⟩</text>
+  <rect class="card" x="620" y="58" width="120" height="430"/>
+  <text class="tiny" x="628" y="80">CONTENT GAINS</text>
+  <text class="tiny" x="628" y="92">176PX. ICONS GET</text>
+  <text class="tiny" x="628" y="104">TOOLTIP + ARIA</text>
+  <text class="tiny" x="628" y="116">LABELS; GROUPS</text>
+  <text class="tiny" x="628" y="128">BECOME DIVIDERS.</text>
+  <text class="tiny" x="628" y="150">⚠ BADGE SURVIVES</text>
+  <text class="tiny" x="628" y="162">AS A DOT (NEVER</text>
+  <text class="tiny" x="628" y="174">COLOR-ONLY: ✓/⚠</text>
+  <text class="tiny" x="628" y="186">GLYPH IN TOOLTIP).</text>
+  <text class="tiny" x="628" y="208">COLLAPSE IS A JS</text>
+  <text class="tiny" x="628" y="220">ENHANCEMENT ONLY.</text>
+
+  <!-- ===== contextual second level ===== -->
+  <rect class="paper" x="768" y="30" width="276" height="470"/>
+  <text class="tiny" x="780" y="48">C · "WHERE AM I" — CONTEXTUAL 2ND LEVEL</text>
+  <rect x="780" y="58" width="150" height="430" fill="#faf7f0" stroke="#d0cdc2"/>
+  <text class="grp" x="790" y="80">THE FILES</text>
+  <text class="s" x="794" y="98">Numbers</text>
+  <rect class="mark" x="782" y="106" width="3" height="16"/>
+  <text class="cur" x="794" y="118">● Research</text>
+  <text class="tiny" x="802" y="136">15 DOCS ▾ (SECTION</text>
+  <text class="tiny" x="802" y="147">EXPANDS, SSR)</text>
+  <text class="s" x="806" y="164">finances</text>
+  <rect class="mark" x="798" y="172" width="2" height="13"/>
+  <text class="cur" x="806" y="182">money-politics</text>
+  <text class="s" x="806" y="200">benchmarks</text>
+  <text class="s" x="806" y="218">…12 more</text>
+  <text class="s" x="794" y="244">History</text>
+  <text class="tiny" x="790" y="280">CONTENT HEADER CARRIES</text>
+  <text class="tiny" x="790" y="291">THE CRUMB: RESEARCH ›</text>
+  <text class="tiny" x="790" y="302">MONEY-POLITICS — MARK</text>
+  <text class="tiny" x="790" y="313">+ CRUMB AGREE, ALWAYS.</text>
+  <text class="tiny" x="790" y="335">DOSSIERS GROUND UNDER</text>
+  <text class="tiny" x="790" y="346">WHO'S WHO; /panel/[id]</text>
+  <text class="tiny" x="790" y="357">UNDER ITS PARENT PAGE.</text>
+  <text class="tiny" x="790" y="379">ON "/", LEVEL 2 =</text>
+  <text class="tiny" x="790" y="390">THE DESK'S #ANCHOR MAP</text>
+  <text class="tiny" x="790" y="401">(BRIEF · SCOREBOARD…):</text>
+  <text class="tiny" x="790" y="412">OWNER WAIVED ABOVE-</text>
+  <text class="tiny" x="790" y="423">FOLD DENSITY — PAGE</text>
+  <text class="tiny" x="790" y="434">BREATHES; RAIL IS</text>
+  <text class="tiny" x="790" y="445">THE JUMP MAP.</text>
+  <rect class="card" x="938" y="58" width="98" height="430"/>
+  <text class="tiny" x="946" y="80">DOC PAGE'S OWN</text>
+  <text class="tiny" x="946" y="92">TOC RAIL STAYS</text>
+  <text class="tiny" x="946" y="104">IN CONTENT —</text>
+  <text class="tiny" x="946" y="116">SIDEBAR = SITE,</text>
+  <text class="tiny" x="946" y="128">TOC = PAGE.</text>
+
+  <!-- ===== tablet + mobile ===== -->
+  <rect class="paper" x="16" y="516" width="508" height="228"/>
+  <text class="tiny" x="28" y="534">D · 768–1023 — RAIL BY DEFAULT, TAP ⟩ → OVERLAY DRAWER (SCRIM, FOCUS-TRAPPED, ESC CLOSES)</text>
+  <rect x="28" y="544" width="36" height="188" fill="#faf7f0" stroke="#d0cdc2"/>
+  <text class="s" x="38" y="566">◉</text><text class="s" x="38" y="590">№</text><text class="s" x="38" y="614">§</text><text class="s" x="38" y="638">👥</text><text class="s" x="38" y="662">✋</text><text class="s" x="38" y="686">✓</text><text class="s" x="38" y="714">⟩</text>
+  <rect class="card" x="76" y="544" width="200" height="188"/>
+  <text class="tiny" x="86" y="566">CONTENT</text>
+  <rect x="290" y="544" width="150" height="188" fill="#faf7f0" stroke="#26251f"/>
+  <text class="tiny" x="300" y="560">OVERLAY = EXACT</text>
+  <text class="tiny" x="300" y="571">DESKTOP SIDEBAR —</text>
+  <text class="tiny" x="300" y="582">NOTHING RELEARNED</text>
+  <text class="grp" x="300" y="596">THE DESK</text>
+  <text class="s" x="304" y="612">Today</text>
+  <text class="grp" x="300" y="632">THE FILES</text>
+  <text class="s" x="304" y="648">Numbers · Research…</text>
+  <text class="tiny" x="300" y="700">NO-JS: ⟩ ANCHORS TO</text>
+  <text class="tiny" x="300" y="712">FOOTER NAV (#nav)</text>
+
+  <rect class="paper" x="540" y="516" width="504" height="228"/>
+  <text class="tiny" x="552" y="534">E · ≤767 (INCL. 344) — NO SIDEBAR; SLIM TOP BAR; ☰ → FULL-SCREEN NAV SHEET</text>
+  <rect x="552" y="544" width="150" height="188" fill="#ffffff" stroke="#26251f" rx="8"/>
+  <rect class="well" x="560" y="552" width="134" height="22"/>
+  <text class="s" x="568" y="567">Burbank ⌕ ▣ ☰</text>
+  <rect class="card" x="560" y="582" width="134" height="142"/>
+  <text class="tiny" x="568" y="600">CONTENT (DESK)</text>
+  <rect x="712" y="544" width="150" height="188" fill="#faf7f0" stroke="#26251f" rx="8"/>
+  <text class="tiny" x="722" y="560">☰ SHEET</text>
+  <text class="s" x="722" y="578">Fri, Dec 5 · 2 on docket</text>
+  <text class="grp" x="722" y="598">THE DESK</text><text class="s" x="726" y="614">Today ●</text>
+  <text class="grp" x="722" y="632">THE FILES</text><text class="s" x="726" y="648">Numbers / Research…</text>
+  <text class="grp" x="722" y="666">PEOPLE &amp; POWER</text><text class="s" x="726" y="682">Who's who</text>
+  <text class="grp" x="722" y="700">ACT · TRUST</text><text class="s" x="726" y="716">Get involved / ⚠ 2…</text>
+  <text class="tiny" x="876" y="560">SHEET = ROUTE-PRESERVING</text>
+  <text class="tiny" x="876" y="572">DETAILS/DIALOG; NO-JS ☰ IS</text>
+  <text class="tiny" x="876" y="584">AN ANCHOR TO FOOTER NAV.</text>
+  <text class="tiny" x="876" y="606">CURRENT PAGE ● + "YOU'RE</text>
+  <text class="tiny" x="876" y="618">HERE" FOR SCREEN READERS</text>
+  <text class="tiny" x="876" y="630">(aria-current="page").</text>
+  <text class="tiny" x="876" y="652">FOOTER NAV LIST REMAINS ON</text>
+  <text class="tiny" x="876" y="664">EVERY PAGE (EXISTS TODAY) —</text>
+  <text class="tiny" x="876" y="676">THE SHEET'S NO-JS TWIN.</text>
+  <text class="tiny" x="876" y="698">TAP TARGETS ≥44PX; SHEET</text>
+  <text class="tiny" x="876" y="710">SCROLLS, NEVER SQUEEZES.</text>
+</svg>

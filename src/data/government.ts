@@ -72,6 +72,66 @@ export const COUNCIL_INCOMING: Person[] = [
   },
 ];
 
+/** Effective dating: the roster flips itself at the Dec 14, 2026 reorganization. */
+export const REORG_YMD = "2026-12-14";
+
+/** The council from Dec 14, 2026 — mayor/vice mayor are chosen that day and
+ *  stay honestly unknown here until verified against the meeting record. */
+export const COUNCIL_AFTER: Person[] = [
+  {
+    name: "Konstantine Anthony",
+    role: "Council Member · term to 2028",
+    detail: "First elected 2020, mayor 2022–23, re-elected 2024. DSA member; tenant protections, labor, disability rights.",
+    email: "kanthony@burbankca.gov",
+    src: "https://www.burbankca.gov/konstantine-anthony",
+  },
+  {
+    name: "Nikki Perez",
+    role: "Council Member · re-elected to 2030",
+    detail: "Social worker (MSW, UCLA); first Indigenous (K'iche') and openly LGBTQ+ member, youngest mayor (2024–25); topped the 2026 field with 22.9%. On the California Film Commission.",
+    email: "nperez@burbankca.gov",
+    src: "https://www.burbankca.gov/nikki-perez",
+  },
+  {
+    name: "Christopher Rizzotti",
+    role: "Council Member · term to 2028",
+    detail: "Real-estate broker; former Planning Board member and Charter Review Committee chair; elected 2024. The council's business-oriented voice.",
+    email: "crizzotti@burbankca.gov",
+    src: "https://www.burbankca.gov/christopher-rizzotti",
+  },
+  {
+    name: "Mike Van Gorder",
+    role: "Council Member · term to 2030",
+    detail: "Sworn in Dec 14, 2026. State housing-policy specialist; former Burbank Planning Commission member; founded the Glendale Tenants Union.",
+    src: "https://www.burbankca.gov/documents/d/city-clerks-office/van-gorder_candidate-statement-2026",
+  },
+  {
+    name: "Nolan Southerland",
+    role: "Council Member · term to 2030",
+    detail: "Sworn in Dec 14, 2026. Community organizer; 15-year IATSE Local 700 member; Burbank Tenants Union member.",
+    src: "https://www.burbankca.gov/documents/d/city-clerks-office/southerland_candidate-statement-2026",
+  },
+];
+
+export const TRANSITION_NOTE_AFTER = {
+  headline: "A new council is seated",
+  body: "The council elected Nov 3, 2026 was sworn in on December 14: Nikki Perez (re-elected), Mike Van Gorder, and Nolan Southerland joined Konstantine Anthony and Christopher Rizzotti. The reorganization also chose a mayor and vice mayor for the coming year — this dashboard has not yet verified who, against the meeting record. With Anthony, Perez, Van Gorder, and Southerland, DSA members hold a majority.",
+  src: "https://burbank.granicus.com/ViewPublisher.php?view_id=6",
+};
+
+/** Which roster is true on a given Pacific date (YYYY-MM-DD). */
+export function councilFor(todayYmd: string): {
+  members: Person[];
+  incoming: Person[];
+  note: typeof TRANSITION_NOTE;
+  mayorUnverified: boolean;
+} {
+  if (todayYmd >= REORG_YMD) {
+    return { members: COUNCIL_AFTER, incoming: [], note: TRANSITION_NOTE_AFTER, mayorUnverified: true };
+  }
+  return { members: COUNCIL_NOW, incoming: COUNCIL_INCOMING, note: TRANSITION_NOTE, mayorUnverified: false };
+}
+
 export const OTHER_ELECTED: Person[] = [
   {
     name: "Kimberley Clark",
@@ -116,5 +176,5 @@ export const REPS = [
   { name: "Caroline Menjivar (D)", role: "State Senate, SD-20", src: "https://sd20.senate.ca.gov/" },
   { name: "Laura Friedman (D)", role: "U.S. House, CA-30", src: "https://friedman.house.gov/" },
   { name: "Kathryn Barger", role: "LA County Supervisor, District 5", src: "https://kathrynbarger.lacounty.gov/" },
-  { name: "Dr. Thomas McCoy", role: "BUSD Superintendent (separate government)", src: "https://www.burbankusd.org/" },
+  { name: "Dr. Thomas McCoy", role: "Superintendent, Burbank Unified — the city's own school district, a separate government (not LAUSD)", src: "https://www.burbankusd.org/" },
 ];

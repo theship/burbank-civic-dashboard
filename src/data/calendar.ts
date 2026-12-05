@@ -89,3 +89,27 @@ export const STANDING = [
   { what: "Kiwanis lunch", when: "Wednesdays noon", how: "Burbank Community YMCA — easiest walk-in service club", src: "https://www.burbankkiwanis.org/" },
   { what: "Burbank Democratic Club", when: "Last Thursdays, 7 p.m.", how: "150 E. Olive Ave. Ste. 208", src: "https://dpsfv.com/burbank-democratic-club/" },
 ];
+
+/**
+ * Dated recurring anchors of the civic year (the "rhythm ticks" of the
+ * Civic Orbit wheel and the daily brief's cycle rail). Month-day only;
+ * dates shift by a few days year to year — treat as ~approximate.
+ * Sources: research/finances.md §8 (budget calendar), government.md §6.
+ */
+export const RHYTHM: { md: string; label: string; approx?: boolean }[] = [
+  { md: "01-01", label: "New BWP rates take effect; council goal-setting month" },
+  { md: "02-15", label: "Mid-year budget review", approx: true },
+  { md: "04-30", label: "Proposed budget released", approx: true },
+  { md: "06-02", label: "Budget public hearing & adoption", approx: true },
+  { md: "07-01", label: "Fiscal year starts" },
+  { md: "08-10", label: "Candidate filing closes (election years)", approx: true },
+  { md: "11-03", label: "Election Day (even years)", approx: true },
+  { md: "12-14", label: "Council reorganization (mid-December)", approx: true },
+];
+
+/** YEAR_CYCLE entry for a Pacific YYYY-MM-DD (handles combined months). */
+export function cycleEntryFor(ymd: string): MonthEntry | null {
+  const names = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const name = names[Number(ymd.slice(5, 7)) - 1];
+  return YEAR_CYCLE.find((m) => m.month.includes(name)) ?? null;
+}

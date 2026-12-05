@@ -24,7 +24,7 @@ export const MATTERS: Matter[] = [
     statusLabel: "High risk",
     next: "First interim report due Dec 15, 2026",
     detail:
-      "The school district — a separate government — is FCMAT-rated HIGH fiscal risk with a county 'lack of going concern' designation (Jan 2026) and a county-appointed fiscal expert. $6.0M of ongoing cuts adopted March 2026; the Dec 15 interim is the first test of whether the plan holds.",
+      "Burbank Unified (BUSD) — Burbank's own school district, a separate government with its own elected board (not LAUSD) — is FCMAT-rated HIGH fiscal risk with a county 'lack of going concern' designation (Jan 2026) and a county-appointed fiscal expert. $6.0M of ongoing cuts adopted March 2026; the Dec 15 interim is the first test of whether the plan holds.",
     src: "https://www.fcmat.org/PublicationsReports/burbank-usd-fhra-final-report.pdf",
     separateAgency: true,
   },

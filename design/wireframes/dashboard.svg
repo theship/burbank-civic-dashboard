@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1380" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif">
+  <style>
+    .page { fill:#ffffff; stroke:#d0d7de; }
+    .box  { fill:#f6f8fa; stroke:#d0d7de; rx:6; }
+    .box2 { fill:#ffffff; stroke:#d0d7de; rx:6; }
+    .slot { fill:#eef1f4; stroke:#8c959f; stroke-dasharray:5 4; rx:6; }
+    .t    { fill:#1f2328; font-size:13px; font-weight:600; }
+    .s    { fill:#656d76; font-size:10.5px; }
+    .tiny { fill:#8c959f; font-size:9px; letter-spacing:.06em; }
+    .chip { fill:#ffffff; stroke:#8c959f; rx:8; }
+    .bar  { fill:#afb8c1; }
+  </style>
+  <rect class="page" x="8" y="8" width="984" height="1364"/>
+  <text class="tiny" x="20" y="26">DASHBOARD ( / ) — DESKTOP ≥1024 · light Primer-ish theme · top region = "THE DESK" (see desk-brief.svg) · every panel: kicker + title + FRESHNESS CHIP + expand ⤢</text>
+
+  <!-- top bar -->
+  <rect class="box2" x="20" y="36" width="960" height="40"/>
+  <text class="t" x="32" y="61">Burbank Civic Dashboard</text>
+  <text class="s" x="240" y="61">/ · Who · History · Research · Get involved</text>
+  <rect class="chip" x="600" y="44" width="250" height="24"/>
+  <text class="s" x="612" y="60">Search people, money, claims…   ⌘K  /</text>
+  <rect class="chip" x="862" y="44" width="108" height="24"/>
+  <text class="s" x="872" y="60">Evidence tray (3)</text>
+
+  <!-- hero slot -->
+  <rect class="slot" x="20" y="86" width="620" height="150"/>
+  <text class="t" x="32" y="110">HERO CYCLE VIZ — year wheel + rail (hero-time-viz.md)</text>
+  <text class="s" x="32" y="128">Bird's-eye of the gov/community cycle. Server-rendered, own freshness</text>
+  <text class="s" x="32" y="142">chip, anchors into #timeline + dossiers. The daily brief (right) docks</text>
+  <text class="s" x="32" y="156">into its rail slot; both read one clock (calendar.ts + timeline.ts).</text>
+  <rect class="box2" x="650" y="86" width="330" height="150"/>
+  <text class="tiny" x="662" y="104">THE DAILY BRIEF — MACHINE-COMPOSED (desk-brief.svg)</text>
+  <text class="t" x="662" y="122">Today at City Hall — Fri, Dec 5</text>
+  <text class="s" x="662" y="140">▸ Docket: 2 items · next key date in 3 days</text>
+  <text class="s" x="662" y="156">▸ Moved since yesterday: 3 news, 1 video</text>
+  <text class="s" x="662" y="172">▸ Cycle: transition season · day 32 of 41</text>
+  <text class="tiny" x="662" y="194">COMPOSED 06:00 PT BY RULES, NO EDITOR ↗ methodology</text>
+  <text class="tiny" x="662" y="210">QUIET DAY → "nothing dated today; next in N days" + reading</text>
+  <rect class="chip" x="492" y="94" width="138" height="20"/>
+  <text class="tiny" x="502" y="108">CHIP SUPPLIED BY HERO</text>
+
+  <!-- status strip -->
+  <rect class="box" x="20" y="246" width="232" height="64"/>
+  <text class="s" x="30" y="264">Next public meeting</text>
+  <text class="t" x="30" y="282">City Council · Dec 8</text>
+  <rect class="chip" x="150" y="252" width="94" height="16"/><text class="tiny" x="157" y="263">● LIVE · 15 MIN</text>
+  <rect class="box" x="262" y="246" width="232" height="64"/>
+  <text class="s" x="272" y="264">BWP outages</text>
+  <text class="t" x="272" y="282">0 active</text>
+  <rect class="chip" x="392" y="252" width="94" height="16"/><text class="tiny" x="399" y="263">● LIVE · 15 MIN</text>
+  <rect class="box" x="504" y="246" width="232" height="64"/>
+  <text class="s" x="514" y="264">Council reorg.</text>
+  <text class="t" x="514" y="282">in 9 days</text>
+  <rect class="chip" x="620" y="252" width="110" height="16"/><text class="tiny" x="627" y="263">◔ EVENT · DEC 14</text>
+  <rect class="box" x="746" y="246" width="234" height="64"/>
+  <text class="s" x="756" y="264">Weather · AQI</text>
+  <text class="t" x="756" y="282">61°F · AQI 42</text>
+  <rect class="chip" x="876" y="252" width="94" height="16"/><text class="tiny" x="883" y="263">● LIVE · 15 MIN</text>
+
+  <!-- ON TRACK scoreboard (new) -->
+  <rect class="box2" x="20" y="320" width="960" height="190"/>
+  <text class="tiny" x="32" y="340">IS BURBANK ON TRACK? · VS ITS OWN ADOPTED TARGETS</text>
+  <text class="t" x="32" y="358">The scoreboard</text>
+  <rect class="chip" x="790" y="330" width="120" height="16"/><text class="tiny" x="797" y="341">■ SNAPSHOT · DEC 4</text>
+  <rect class="chip" x="918" y="330" width="50" height="16"/><text class="tiny" x="930" y="341">⤢ A11Y</text>
+  <!-- six metric cards, each: value, target bullet-bar, verdict word, source chip -->
+  <g>
+    <rect class="box" x="32" y="368" width="148" height="128"/>
+    <text class="s" x="40" y="384">Housing (RHNA)</text>
+    <text class="t" x="40" y="402">20.6%</text>
+    <rect x="40" y="410" width="128" height="6" fill="#eaeef2"/><rect class="bar" x="40" y="410" width="26" height="6"/>
+    <line x1="140" y1="406" x2="140" y2="420" stroke="#1f2328"/>
+    <text class="tiny" x="40" y="430">TARGET 8,772 BY 2029</text>
+    <text class="s" x="40" y="446">◼ off track</text>
+    <text class="tiny" x="40" y="486">SRC → research §</text>
+  </g>
+  <g>
+    <rect class="box" x="188" y="368" width="148" height="128"/>
+    <text class="s" x="196" y="384">Recurring budget</text>
+    <text class="t" x="196" y="402">−$2.7M/yr</text>
+    <rect x="196" y="410" width="128" height="6" fill="#eaeef2"/><rect class="bar" x="196" y="410" width="80" height="6"/>
+    <line x1="296" y1="406" x2="296" y2="420" stroke="#1f2328"/>
+    <text class="tiny" x="196" y="430">TARGET: BALANCED</text>
+    <text class="s" x="196" y="446">◼ off · fix passed (C)</text>
+    <text class="tiny" x="196" y="486">SRC → research §</text>
+  </g>
+  <g>
+    <rect class="box" x="344" y="368" width="148" height="128"/>
+    <text class="s" x="352" y="384">Grid reliability</text>
+    <text class="t" x="352" y="402">99.997%</text>
+    <rect x="352" y="410" width="128" height="6" fill="#eaeef2"/><rect class="bar" x="352" y="410" width="126" height="6"/>
+    <text class="tiny" x="352" y="430">VS BWP OWN STANDARD</text>
+    <text class="s" x="352" y="446">◻ on track</text>
+    <text class="tiny" x="352" y="486">SRC → research §</text>
+  </g>
+  <g>
+    <rect class="box" x="500" y="368" width="148" height="128"/>
+    <text class="s" x="508" y="384">Streets (PCI)</text>
+    <text class="t" x="508" y="402">73 / 100</text>
+    <rect x="508" y="410" width="128" height="6" fill="#eaeef2"/><rect class="bar" x="508" y="410" width="93" height="6"/>
+    <text class="tiny" x="508" y="430">"GOOD" BAND ≥ 70</text>
+    <text class="s" x="508" y="446">◻ on track</text>
+    <text class="tiny" x="508" y="486">SRC → research §</text>
+  </g>
+  <g>
+    <rect class="box" x="656" y="368" width="148" height="128"/>
+    <text class="s" x="664" y="384">Violent crime</text>
+    <text class="t" x="664" y="402">↓ since '24 peak</text>
+    <rect x="664" y="410" width="128" height="6" fill="#eaeef2"/><rect class="bar" x="664" y="410" width="60" height="6"/>
+    <text class="tiny" x="664" y="430">NO CITY TARGET SET</text>
+    <text class="s" x="664" y="446">◇ no published target</text>
+    <text class="tiny" x="664" y="486">SRC → research §</text>
+  </g>
+  <g>
+    <rect class="box" x="812" y="368" width="156" height="128"/>
+    <text class="s" x="820" y="384">Zero-carbon BWP</text>
+    <text class="t" x="820" y="402">2040 goal</text>
+    <rect x="820" y="410" width="128" height="6" fill="#eaeef2"/><rect class="bar" x="820" y="410" width="40" height="6"/>
+    <text class="tiny" x="820" y="430">INTERIM MILESTONES TBD</text>
+    <text class="s" x="820" y="446">◇ tracking unclear</text>
+    <text class="tiny" x="820" y="486">SRC → research §</text>
+  </g>
+  <text class="s" x="32" y="506">Honest states: on track ◻ · off track ◼ · no published target ◇ — "the city doesn't measure this" is itself a finding (performance.md)</text>
+
+  <!-- two-col: who's in charge + election -->
+  <rect class="box2" x="20" y="520" width="632" height="170"/>
+  <text class="t" x="32" y="542">Who's in charge — time-aware roster</text>
+  <rect class="chip" x="440" y="528" width="190" height="16"/><text class="tiny" x="447" y="539">◔ FLIPS ON DEC 14 · SEE NOTE</text>
+  <rect class="box" x="32" y="552" width="190" height="56"/><text class="s" x="40" y="570">Perez · seated</text><text class="tiny" x="40" y="584">→ /who/nikki-perez</text>
+  <rect class="box" x="230" y="552" width="190" height="56"/><text class="s" x="238" y="570">Anthony · seated</text><text class="tiny" x="238" y="584">→ /who/konstantine-anthony</text>
+  <rect class="box" x="428" y="552" width="190" height="56"/><text class="s" x="436" y="570">Van Gorder · from Dec 14</text><text class="tiny" x="436" y="584">→ /who/mike-van-gorder</text>
+  <rect class="box" x="32" y="616" width="190" height="56"/><text class="s" x="40" y="634">Mayor after Dec 14</text><text class="tiny" x="40" y="648">AWAITING EVENT · UNKNOWN</text>
+  <rect class="box" x="230" y="616" width="388" height="56"/><text class="s" x="238" y="634">…every name links to its dossier page</text>
+
+  <rect class="box2" x="664" y="520" width="316" height="170"/>
+  <text class="t" x="676" y="542">Election results</text>
+  <rect class="chip" x="836" y="528" width="132" height="16"/><text class="tiny" x="843" y="539">■ CERTIFIED NOV 27</text>
+  <rect class="bar" x="676" y="556" width="240" height="8"/><rect class="bar" x="676" y="572" width="200" height="8"/>
+  <rect class="bar" x="676" y="588" width="150" height="8"/><rect x="676" y="604" width="120" height="8" fill="#d0d7de"/>
+  <text class="tiny" x="676" y="630">HOVER ROW → mini provenance: feed vs curated</text>
+  <text class="tiny" x="676" y="646">FOOTER: ⧉ CSV · ⧉ CITE · { } JSON</text>
+
+  <!-- money panel with export affordance -->
+  <rect class="box2" x="20" y="700" width="960" height="120"/>
+  <text class="t" x="32" y="722">Who funded the election — flows</text>
+  <rect class="chip" x="700" y="708" width="150" height="16"/><text class="tiny" x="707" y="719">■ FILINGS THRU NOV 6</text>
+  <rect class="chip" x="846" y="708" width="130" height="16"/><text class="tiny" x="853" y="719">NEXT: JAN 2027 460s</text>
+  <text class="s" x="32" y="744">donor → committee → candidate rows; every $ amount is a claim chip; names link to dossiers</text>
+  <text class="tiny" x="32" y="800">FOOTER (every chart/table panel): ⧉ COPY CSV · ⬇ CSV · { } JSON · ❝ COPY CITATION · ＋ ADD PANEL TO TRAY</text>
+
+  <!-- remaining panels indicated -->
+  <rect class="box2" x="20" y="830" width="470" height="100"/><text class="t" x="32" y="852">The money (budget)</text><rect class="chip" x="318" y="838" width="165" height="16"/><text class="tiny" x="325" y="849">■ SNAP · NEXT: APR BUDGET</text>
+  <rect class="box2" x="510" y="830" width="470" height="100"/><text class="t" x="522" y="852">Peer-city comparison table</text><rect class="chip" x="820" y="838" width="120" height="16"/><text class="tiny" x="827" y="849">■ FY 24-25 ACTUALS</text>
+  <text class="s" x="522" y="872">[Per-capita ▾] [Absolute] — toggle · Burbank col pinned at 344px</text>
+  <rect class="box2" x="20" y="940" width="470" height="90"/><text class="t" x="32" y="962">Outcomes &amp; risk · crime series</text><text class="s" x="32" y="980">[2019 baseline ⇄ 2022-25] time toggle · target rule</text>
+  <rect class="box2" x="510" y="940" width="470" height="90"/><text class="t" x="522" y="962">Accountability status board</text><rect class="chip" x="824" y="948" width="130" height="16"/><text class="tiny" x="831" y="959">◔ PER-ROW NEXT DATE</text>
+  <rect class="box2" x="20" y="1040" width="632" height="90"/><text class="t" x="32" y="1062">Civic pulse: meetings · news · video</text><rect class="chip" x="480" y="1048" width="94" height="16"/><text class="tiny" x="487" y="1059">● LIVE · 15 MIN</text>
+  <rect class="box2" x="664" y="1040" width="316" height="90"/><text class="t" x="676" y="1062">Timeline (4 lanes)</text><text class="s" x="676" y="1080">today-rule moves daily; filter by entity/lane</text>
+
+  <!-- freshness footer -->
+  <rect class="box" x="20" y="1140" width="960" height="100"/>
+  <text class="tiny" x="32" y="1160">DATA HEALTH FOOTER — THE HONESTY LEDGER (LINKS TO /FRESHNESS)</text>
+  <text class="s" x="32" y="1180">● live (6 feeds, last fetch 14:02) · ■ snapshot datasets as of Dec 4, 2026 · ◔ 2 panels awaiting Dec 14 event</text>
+  <text class="s" x="32" y="1198">⚠ Stale after Dec 14 until maintainer updates: government.ts (mayor), money-politics.ts (Jan 2027 filings)</text>
+  <text class="s" x="32" y="1216">Export everything: /data/{name}.json · /data/{name}.csv · cite this page</text>
+
+  <!-- legend -->
+  <rect class="box2" x="20" y="1252" width="960" height="108"/>
+  <text class="tiny" x="32" y="1272">FRESHNESS CHIP LEGEND (REPLACES UNEXPLAINED COLORED OUTLINES — ALWAYS WORD + GLYPH, NEVER COLOR ALONE)</text>
+  <text class="s" x="32" y="1292">● LIVE · 15 MIN — fetched from a public feed at render; shows last-fetch time; on failure: "offline · linking out" + official link</text>
+  <text class="s" x="32" y="1310">■ SNAPSHOT · DEC 4 2026 — curated, cited; chip click → popover: what changes it + next expected change</text>
+  <text class="s" x="32" y="1328">◔ AWAITING EVENT · DEC 14 — snapshot with a known expiry event; flips to ⚠ NEEDS UPDATE after the event passes</text>
+  <text class="s" x="32" y="1346">⚠ NEEDS UPDATE — event passed, data not yet refreshed; panel says exactly what is unknown. Honesty over polish.</text>
+</svg>

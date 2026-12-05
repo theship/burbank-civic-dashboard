@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 940" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif">
+  <style>
+    .page { fill:#ffffff; stroke:#1f2328; stroke-width:1.5; }
+    .box  { fill:#f6f8fa; stroke:#d0d7de; rx:6; }
+    .box2 { fill:#ffffff; stroke:#d0d7de; rx:6; }
+    .slot { fill:#eef1f4; stroke:#8c959f; stroke-dasharray:4 3; rx:6; }
+    .t    { fill:#1f2328; font-size:11px; font-weight:600; }
+    .s    { fill:#656d76; font-size:9px; }
+    .tiny { fill:#8c959f; font-size:8px; letter-spacing:.05em; }
+    .chip { fill:#ffffff; stroke:#8c959f; rx:7; }
+    .bar  { fill:#afb8c1; }
+    .note { fill:#656d76; font-size:10.5px; }
+    .nt   { fill:#1f2328; font-size:11px; font-weight:600; }
+  </style>
+  <text class="tiny" x="16" y="20">DASHBOARD AT 344PX (FOLD COVER) — THE DESK, ONE COLUMN</text>
+
+  <!-- phone frame -->
+  <rect class="page" x="16" y="30" width="344" height="880" rx="14"/>
+
+  <!-- header -->
+  <rect class="box2" x="24" y="40" width="328" height="34"/>
+  <text class="t" x="34" y="61">Burbank Civic</text>
+  <rect class="chip" x="238" y="47" width="22" height="20"/><text class="s" x="244" y="61">⌕</text>
+  <rect class="chip" x="266" y="47" width="22" height="20"/><text class="s" x="271" y="61">☰</text>
+  <rect class="chip" x="294" y="47" width="48" height="20"/><text class="tiny" x="299" y="60">TRAY 3</text>
+
+  <!-- masthead -->
+  <rect class="box2" x="24" y="80" width="328" height="56"/>
+  <text class="t" x="34" y="100">Fri, Dec 5, 2026</text>
+  <text class="s" x="34" y="114">Transition season · new council in 9 days</text>
+  <text class="tiny" x="34" y="128">COMPOSED 06:00 PT · RULES ↗</text>
+
+  <!-- season strip = birdseye on mobile -->
+  <rect class="slot" x="24" y="142" width="328" height="44"/>
+  <text class="tiny" x="34" y="156">HERO'S OWN 344PX FORM (WHEEL, FULL WIDTH) SITS HERE —</text>
+  <text class="tiny" x="34" y="166">DRAWN SHORT FOR SPACE. ABSENT HERO → SEASON STRIP:</text>
+  <text class="s" x="34" y="180">goals · budget · adopt · summer · election · ▮DEC◀</text>
+
+  <!-- docket -->
+  <rect class="box2" x="24" y="192" width="328" height="128"/>
+  <text class="t" x="34" y="210">① Today's docket</text>
+  <rect class="chip" x="270" y="198" width="72" height="14"/><text class="tiny" x="276" y="208">● LIVE+DATED</text>
+  <text class="s" x="34" y="228">▸ TODAY 18:00 Council + Housing Auth</text>
+  <text class="tiny" x="46" y="240">agenda ↗ · ☏ · ＋   (ROW = FULL-WIDTH ≥44PX TAP)</text>
+  <text class="s" x="34" y="256">▸ TODAY BUSD board · separate agency</text>
+  <text class="s" x="34" y="272">▸ Dec 14 · swearing-in (9 days)</text>
+  <rect class="chip" x="34" y="284" width="130" height="18"/><text class="tiny" x="42" y="296">MORE THIS WEEK (4) ▾</text>
+  <text class="tiny" x="34" y="312">CAP 3 VISIBLE; DISCLOSURE, NOT SCROLL-JACKING</text>
+
+  <!-- moved -->
+  <rect class="box2" x="24" y="326" width="328" height="104"/>
+  <text class="t" x="34" y="344">② Moved since yesterday</text>
+  <text class="s" x="34" y="362">▸ myBurbank: Providence names CEO · 7h</text>
+  <text class="s" x="34" y="378">▸ New video: Planning Board Dec 3 ▶</text>
+  <text class="s" x="34" y="394">▸ BWP: 1 active outage ☏</text>
+  <text class="tiny" x="34" y="420">QUIET DAY: "NO NEWS IN LAST 48H." — ONE HONEST LINE</text>
+
+  <!-- scoreboard -->
+  <rect class="box2" x="24" y="436" width="328" height="118"/>
+  <text class="t" x="34" y="454">Is Burbank on track?</text>
+  <rect class="chip" x="250" y="442" width="92" height="14"/><text class="tiny" x="256" y="452">■ SNAP · DEC 4</text>
+  <!-- 2x3 grid of mini tiles -->
+  <rect class="box" x="34" y="462" width="150" height="38"/><text class="s" x="42" y="476">RHNA 20.6%</text><text class="tiny" x="42" y="490">◼ OFF TRACK</text>
+  <rect class="box" x="194" y="462" width="148" height="38"/><text class="s" x="202" y="476">Budget −$2.7M</text><text class="tiny" x="202" y="490">◼ OFF · FIX PASSED</text>
+  <rect class="box" x="34" y="506" width="150" height="38"/><text class="s" x="42" y="520">Grid 99.997%</text><text class="tiny" x="42" y="534">◻ ON TRACK</text>
+  <rect class="box" x="194" y="506" width="148" height="38"/><text class="s" x="202" y="520">Crime ↓ '24 peak</text><text class="tiny" x="202" y="534">◇ NO TARGET</text>
+  <!-- large print hint -->
+  <text class="tiny" x="34" y="562">TAP TILE → FULL-SCREEN LARGE-PRINT CARD (SEE RIGHT)</text>
+
+  <!-- compact panels -->
+  <rect class="box2" x="24" y="572" width="328" height="64"/>
+  <text class="t" x="34" y="590">Who's in charge</text>
+  <text class="s" x="34" y="606">Perez · Anthony · Rizzotti · +2 from Dec 14</text>
+  <text class="tiny" x="34" y="622">NAMES → DOSSIERS · ROSTER FLIPS ITSELF DEC 14</text>
+
+  <rect class="box2" x="24" y="644" width="328" height="56"/>
+  <text class="t" x="34" y="662">Peer table → cards</text>
+  <text class="tiny" x="34" y="678">TABLES &gt;2 COLS BECOME PER-CITY CARDS; BURBANK</text>
+  <text class="tiny" x="34" y="690">ROW PINNED FIRST; "COMPARE ▾" PICKS ONE PEER</text>
+
+  <rect class="box2" x="24" y="708" width="328" height="56"/>
+  <text class="t" x="34" y="726">Deep sections → links</text>
+  <text class="tiny" x="34" y="742">REFERENCE PANELS (DEMOGRAPHICS, BENCHMARKS,</text>
+  <text class="tiny" x="34" y="754">SERIES) LIVE ON /numbers — LEDE + LINK ONLY HERE</text>
+
+  <!-- bottom nav -->
+  <rect class="box" x="24" y="772" width="328" height="44"/>
+  <text class="s" x="40" y="798">Desk · Numbers · Who · Involved · Research</text>
+  <text class="tiny" x="34" y="830">STICKY? NO — PLAIN FOOTER NAV. STICKY CHROME EATS</text>
+  <text class="tiny" x="34" y="842">VERTICAL SPACE AT 344×600; HEADER HAS ⌕ AND ☰.</text>
+  <text class="tiny" x="34" y="866">NO HORIZONTAL SCROLL ANYWHERE EXCEPT THE SEASON</text>
+  <text class="tiny" x="34" y="878">STRIP (LABELED). FONT FLOOR 14PX BODY / 12PX META.</text>
+  <text class="tiny" x="34" y="896">CHARTS: BARS COMPONENT ALREADY STACKS — LABEL COL</text>
+  <text class="tiny" x="34" y="906">DROPS TO 5.5REM, VALUES MOVE INTO THE BAR ROW.</text>
+
+  <!-- large print modal, beside phone -->
+  <rect class="page" x="400" y="30" width="344" height="500" rx="14"/>
+  <text class="tiny" x="410" y="22">LARGE-PRINT VIEW — EVERY TILE/PANEL/BRIEF LINE OPENS ONE (A11Y)</text>
+  <rect class="box2" x="408" y="40" width="328" height="480"/>
+  <rect class="chip" x="676" y="50" width="48" height="24"/><text class="t" x="686" y="66">✕</text>
+  <text class="s" x="418" y="70">HOUSING (RHNA)</text>
+  <text x="418" y="130" fill="#1f2328" font-size="52" font-weight="800">20.6%</text>
+  <text x="418" y="162" fill="#1f2328" font-size="18">of the 8,772-home target</text>
+  <text x="418" y="186" fill="#656d76" font-size="16">permitted so far (2021–2029 cycle)</text>
+  <rect x="418" y="204" width="300" height="14" fill="#eaeef2"/><rect class="bar" x="418" y="204" width="62" height="14"/>
+  <text x="418" y="246" fill="#1f2328" font-size="16" font-weight="700">◼ Off track vs the city's own</text>
+  <text x="418" y="268" fill="#1f2328" font-size="16" font-weight="700">certified Housing Element</text>
+  <text x="418" y="294" fill="#656d76" font-size="15">As of: Dec 4, 2026 snapshot</text>
+  <text x="418" y="316" fill="#656d76" font-size="15">Changes when: HCD annual report (~Apr)</text>
+  <rect class="chip" x="418" y="330" width="140" height="30"/><text x="428" y="350" fill="#656d76" font-size="14">Source: HCD APR ↗</text>
+  <rect class="chip" x="566" y="330" width="150" height="30"/><text x="576" y="350" fill="#656d76" font-size="14">Read the research §</text>
+  <rect class="chip" x="418" y="368" width="140" height="30"/><text x="428" y="388" fill="#656d76" font-size="14">☏ Who owns this</text>
+  <rect class="chip" x="566" y="368" width="150" height="30"/><text x="576" y="388" fill="#656d76" font-size="14">＋ Add to tray</text>
+  <text class="tiny" x="418" y="412">IMPLEMENTATION: ROUTE /panel/[id] (WORKS NO-JS);</text>
+  <text class="tiny" x="418" y="424">ENHANCED TO &lt;dialog&gt; · ESC/✕ · FOCUS TRAPPED ·</text>
+  <text class="tiny" x="418" y="436">TYPE ≥16PX, FIGURE ≥48PX · CITATIONS NEVER FEWER ·</text>
+  <text class="tiny" x="418" y="448">⤢ + "LARGER" LABEL ON EVERY PANEL HEADER · 44PX</text>
+
+  <!-- rationale -->
+  <text class="nt" x="400" y="570">Why this works at 344px</text>
+  <text class="note" x="400" y="592">1. The Desk is already a single-column, line-based instrument — it IS the mobile design.</text>
+  <text class="note" x="400" y="612">2. Reference density moved to /numbers, so the front page carries ~6 compact modules.</text>
+  <text class="note" x="400" y="632">3. Disclosure over truncation: "more this week (4) ▾" keeps counts honest.</text>
+  <text class="note" x="400" y="652">4. Tables become cards; the only wide artifact left is the labeled season strip.</text>
+  <text class="note" x="400" y="672">5. Large-print view doubles as the elder-accessibility mode and the share unit.</text>
+  <text class="note" x="400" y="692">6. Server HTML first: brief, search, dossiers all read with JS off on a $90 phone.</text>
+</svg>

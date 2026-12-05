@@ -1,71 +1,87 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { SiteNav } from "@/components/nav";
+import { FreshnessLegend } from "@/components/ui";
+import { DOCS } from "@/lib/docs";
+import { getUpcomingMeetings, todayPacificYmd } from "@/lib/feeds";
 
 export const metadata: Metadata = {
   title: "Burbank Civic Dashboard",
   description:
-    "An independent, citation-first dashboard on the City of Burbank, California: who's in charge, the money, the plans, and how to get involved.",
+    "An independent, citation-first civic desk for Burbank, California: a daily brief, the money, the people, the plans — every claim linked to its source.",
 };
 
-const nav = [
-  { href: "/", label: "State of the Government" },
-  { href: "/who", label: "Who's Who" },
-  { href: "/get-involved", label: "Get Involved" },
+export const revalidate = 900;
+
+function fmtDateline(ymd: string): string {
+  const [y, m, d] = ymd.split("-").map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d, 12));
+  const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][date.getUTCDay()];
+  const mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1];
+  return `${wd} · ${mon} ${d}, ${y} · Burbank`;
+}
+
+const FOOTER_NAV = [
+  { href: "/", label: "Today" },
+  { href: "/numbers", label: "Numbers" },
+  { href: "/research", label: "Research" },
   { href: "/history", label: "History" },
-  { href: "/research", label: "Research Library" },
+  { href: "/who", label: "Who's who" },
+  { href: "/get-involved", label: "Get involved" },
+  { href: "/trust", label: "Data & method" },
+  { href: "/clippings", label: "Your clippings" },
+  { href: "/help", label: "Help" },
 ];
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const todayYmd = todayPacificYmd();
+  const meetings = await getUpcomingMeetings().catch(() => null);
+  const docketCount = meetings?.filter((m) => m.ymd === todayYmd).length ?? 0;
+
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">
-        <header className="border-b border-edge bg-surface/80 backdrop-blur sticky top-0 z-40">
-          <div className="mx-auto max-w-7xl px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Link href="/" className="flex items-baseline gap-2">
-              <span className="text-[15px] font-bold tracking-tight">
-                BURBANK<span className="text-s1">/CIVIC</span>
-              </span>
-              <span className="text-[11px] text-ink-3 uppercase tracking-widest">
-                unofficial · citation-first
-              </span>
-            </Link>
-            <nav className="flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-ink-2 ml-auto">
-              {nav.map((n) => (
-                <Link
-                  key={n.href}
-                  href={n.href}
-                  className="hover:text-ink transition-colors"
-                >
-                  {n.label}
-                </Link>
-              ))}
-            </nav>
+      <body className="min-h-full">
+        <div className="lg:flex min-h-screen">
+          <SiteNav
+            docs={DOCS.map((d) => ({ slug: d.slug, title: d.title }))}
+            dateline={fmtDateline(todayYmd)}
+            docketCount={docketCount}
+          />
+          <div className="min-w-0 flex-1 flex flex-col">
+            <main className="flex-1 w-full mx-auto max-w-6xl px-4 sm:px-6 py-6">
+              {children}
+            </main>
+            <footer className="border-t border-grid mt-10 print:hidden">
+              <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 text-xs text-ink-3 flex flex-col gap-4">
+                <FreshnessLegend />
+                <p className="max-w-3xl">
+                  An independent civic research project — not affiliated with the
+                  City of Burbank or any government. Live tiles pull public feeds;
+                  everything else is a researched, dated snapshot with sources
+                  linked in place. Items the research could not verify are marked.
+                  Spot an error? Every fact links its source — corrections are
+                  welcome and dated in place.
+                </p>
+                <nav id="footer-nav" aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-1">
+                  {FOOTER_NAV.map((n) => (
+                    <Link key={n.href} href={n.href} className="underline hover:text-accent-hover">
+                      {n.label}
+                    </Link>
+                  ))}
+                </nav>
+                <p>
+                  Primary sources:{" "}
+                  <a className="underline hover:text-accent-hover" href="https://www.burbankca.gov/">burbankca.gov</a>{" · "}
+                  <a className="underline hover:text-accent-hover" href="https://burbank.granicus.com/ViewPublisher.php?view_id=6">meeting agendas &amp; video</a>{" · "}
+                  <a className="underline hover:text-accent-hover" href="https://results.lavote.gov/">LA County election results</a>{" · "}
+                  <a className="underline hover:text-accent-hover" href="https://www.burbankwaterandpower.com/">BWP</a>{" · "}
+                  <a className="underline hover:text-accent-hover" href="https://myburbank.com/">myBurbank</a>
+                </p>
+              </div>
+            </footer>
           </div>
-        </header>
-        <main className="flex-1 w-full mx-auto max-w-7xl px-4 py-6">
-          {children}
-        </main>
-        <footer className="border-t border-edge mt-10">
-          <div className="mx-auto max-w-7xl px-4 py-6 text-[12px] text-ink-3 space-y-2">
-            <p>
-              An independent civic research project — not affiliated with the
-              City of Burbank. Live tiles pull public feeds; everything else is
-              a researched snapshot <strong className="text-ink-2">as of December 4, 2026</strong>,
-              with sources linked in place. Flagged items the research could not
-              verify are marked. Spot an error? Every fact links its source —
-              corrections are welcome and will be dated in place.
-            </p>
-            <p>
-              Primary sources:{" "}
-              <a className="underline hover:text-ink-2" href="https://www.burbankca.gov/">burbankca.gov</a>{" · "}
-              <a className="underline hover:text-ink-2" href="https://burbank.granicus.com/ViewPublisher.php?view_id=6">meeting agendas &amp; video</a>{" · "}
-              <a className="underline hover:text-ink-2" href="https://results.lavote.gov/">LA County election results</a>{" · "}
-              <a className="underline hover:text-ink-2" href="https://www.burbankwaterandpower.com/">BWP</a>{" · "}
-              <a className="underline hover:text-ink-2" href="https://myburbank.com/">myBurbank</a>
-            </p>
-          </div>
-        </footer>
+        </div>
       </body>
     </html>
   );

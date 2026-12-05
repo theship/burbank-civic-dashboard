@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1100" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif">
+  <style>
+    .page { fill:#ffffff; stroke:#d0d7de; }
+    .box  { fill:#f6f8fa; stroke:#d0d7de; rx:6; }
+    .box2 { fill:#ffffff; stroke:#d0d7de; rx:6; }
+    .slot { fill:#eef1f4; stroke:#8c959f; stroke-dasharray:5 4; rx:6; }
+    .t    { fill:#1f2328; font-size:13px; font-weight:600; }
+    .h    { fill:#1f2328; font-size:17px; font-weight:700; }
+    .s    { fill:#656d76; font-size:10.5px; }
+    .tiny { fill:#8c959f; font-size:9px; letter-spacing:.06em; }
+    .chip { fill:#ffffff; stroke:#8c959f; rx:8; }
+    .dot  { fill:#656d76; }
+  </style>
+  <rect class="page" x="8" y="8" width="984" height="1084"/>
+  <text class="tiny" x="20" y="26">"THE DESK" — TOP OF DASHBOARD · the hero cycle viz + the machine-composed daily brief as ONE instrument · no human editor exists</text>
+
+  <!-- masthead -->
+  <rect class="box2" x="20" y="36" width="960" height="54"/>
+  <text class="h" x="32" y="62">Friday, December 5, 2026</text>
+  <text class="s" x="32" y="80">Transition season — new council seated in 9 days (Dec 14) · budget season opens ~April · composed 06:00 PT, rules below</text>
+  <rect class="chip" x="820" y="46" width="148" height="18"/><text class="tiny" x="828" y="58">↗ HOW THIS IS COMPOSED</text>
+  <text class="tiny" x="32" y="104">MASTHEAD = todayPacificYmd() + nearest YEAR_CYCLE season + nearest key TIMELINE event countdown. Same line feeds the hero viz's today-marker.</text>
+
+  <!-- hero + brief composite -->
+  <rect class="slot" x="20" y="116" width="960" height="110"/>
+  <text class="t" x="32" y="140">HERO CYCLE VISUALIZATION (other agent: year WHEEL + rail, hero-time-viz.md) — bird's-eye of the annual gov/community cycle</text>
+  <text class="s" x="32" y="158">Integration: the hero's rail reserves a docking slot (its §3) — THE BRIEF DOCKS THERE at ≥1024px (wheel left, brief right).</text>
+  <text class="s" x="32" y="172">Docket items appear as the wheel's next ticks; clicking a tick scrolls to that brief line. Today-marker, season shading and</text>
+  <text class="s" x="32" y="186">countdowns derive from the SAME data as the brief (calendar.ts + timeline.ts) — never two clocks. Hero absent → brief full-width.</text>
+
+  <!-- three columns -->
+  <text class="tiny" x="20" y="252">THE BRIEF — THREE FIXED SECTIONS, EACH WITH DETERMINISTIC COMPOSITION RULES AND A BOUNDED LENGTH</text>
+
+  <!-- docket -->
+  <rect class="box2" x="20" y="262" width="400" height="420"/>
+  <text class="t" x="32" y="286">① Today's docket</text>
+  <rect class="chip" x="300" y="272" width="108" height="16"/><text class="tiny" x="307" y="283">● LIVE + ■ DATED</text>
+  <g>
+    <circle class="dot" cx="40" cy="310" r="3"/>
+    <text class="s" x="52" y="306">TODAY 18:00 · City Council + Housing Authority</text>
+    <text class="tiny" x="52" y="320">accepts certified election · GRANICUS RSS · agenda ↗ · ＋tray</text>
+  </g>
+  <g>
+    <circle class="dot" cx="40" cy="344" r="3"/>
+    <text class="s" x="52" y="340">TODAY · BUSD board (separate agency) — 1st/3rd Thu rule</text>
+    <text class="tiny" x="52" y="354">STANDING rhythm matched to weekday · src ↗</text>
+  </g>
+  <g>
+    <circle class="dot" cx="40" cy="378" r="3"/>
+    <text class="s" x="52" y="374">IN 9 DAYS · Council swearing-in, mayor chosen (Dec 14)</text>
+    <text class="tiny" x="52" y="388">TIMELINE key event · lane: elections</text>
+  </g>
+  <g>
+    <circle class="dot" cx="40" cy="412" r="3"/>
+    <text class="s" x="52" y="408">IN 10 DAYS · BUSD first-interim fiscal test (Dec 15)</text>
+    <text class="tiny" x="52" y="422">MATTERS.next parsed date · → accountability row</text>
+  </g>
+  <rect class="box" x="32" y="436" width="376" height="104"/>
+  <text class="tiny" x="42" y="454">COMPOSITION RULES (DOCKET)</text>
+  <text class="s" x="42" y="470">1. getUpcomingMeetings() where date ≤ 7 days (today pinned first)</text>
+  <text class="s" x="42" y="484">2. TIMELINE events date ∈ [today, +14d], key:true first</text>
+  <text class="s" x="42" y="498">3. MATTERS rows whose `next` date ∈ [today, +14d]</text>
+  <text class="s" x="42" y="512">4. STANDING rhythms matching today's weekday/week-of-month</text>
+  <text class="s" x="42" y="526">Cap 7 lines; order by date, then lane priority; dedupe by title.</text>
+  <rect class="box" x="32" y="548" width="376" height="120"/>
+  <text class="tiny" x="42" y="566">QUIET-DAY STATE (NEVER FAKE URGENCY)</text>
+  <text class="s" x="42" y="582">"Nothing on the docket today. Next dated item:</text>
+  <text class="s" x="42" y="596">council meeting in 4 days." + standing rhythms line.</text>
+  <text class="s" x="42" y="612">+ "Meanwhile" slot: one evergreen pointer picked by</text>
+  <text class="s" x="42" y="626">hash(dateYmd) % curatedList — a research doc section or</text>
+  <text class="s" x="42" y="640">scoreboard metric ("Sunday reading: the sundown-town</text>
+  <text class="s" x="42" y="654">history and the 2020 apology →"). Deterministic, rotating.</text>
+
+  <!-- moved -->
+  <rect class="box2" x="436" y="262" width="400" height="420"/>
+  <text class="t" x="448" y="286">② What moved since yesterday</text>
+  <rect class="chip" x="716" y="272" width="94" height="16"/><text class="tiny" x="723" y="283">● LIVE · 15 MIN</text>
+  <g>
+    <circle class="dot" cx="456" cy="310" r="3"/>
+    <text class="s" x="468" y="306">myBurbank: "Providence names new CEO" · 7h ago ↗</text>
+  </g>
+  <g>
+    <circle class="dot" cx="456" cy="334" r="3"/>
+    <text class="s" x="468" y="330">New meeting video: Planning Board Dec 3 ▶ · 1d ago</text>
+  </g>
+  <g>
+    <circle class="dot" cx="456" cy="358" r="3"/>
+    <text class="s" x="468" y="354">BWP: 1 active outage (was 0) · outage map ↗</text>
+  </g>
+  <g>
+    <circle class="dot" cx="456" cy="382" r="3"/>
+    <text class="s" x="468" y="378">Status change: rent-cap ordinance → "returned to agenda"</text>
+    <text class="tiny" x="468" y="392">from MATTERS statusLabel diff vs committed data (git-dated)</text>
+  </g>
+  <rect class="box" x="448" y="406" width="376" height="150"/>
+  <text class="tiny" x="458" y="424">COMPOSITION RULES (MOVED) — STATELESS: DERIVED FROM</text>
+  <text class="tiny" x="458" y="436">ITEM TIMESTAMPS, NO DATABASE OF "YESTERDAY"</text>
+  <text class="s" x="458" y="452">1. News items pubDate ≤ 48h (myBurbank ranked first)</text>
+  <text class="s" x="458" y="466">2. YouTube videos published ≤ 72h</text>
+  <text class="s" x="458" y="480">3. Outages: any count &gt; 0 always earns a line</text>
+  <text class="s" x="458" y="494">4. AQI &gt; 100 or NWS alert earns a line; omitted otherwise</text>
+  <text class="s" x="458" y="508">5. Snapshot edits: datasets whose AS_OF is ≤ 7d old get</text>
+  <text class="s" x="458" y="522">   "updated: money-politics (Jan filings added)" lines</text>
+  <text class="s" x="458" y="536">Cap 6 lines. Empty → "No news in the last 48h." (honest)</text>
+  <rect class="box" x="448" y="568" width="376" height="100"/>
+  <text class="tiny" x="458" y="584">LINE ANATOMY (EVERY BRIEF LINE)</text>
+  <text class="s" x="458" y="599">[when] [lane dot+word] headline [src ↗] [☏ who] [＋ tray]</text>
+  <text class="s" x="458" y="613">when = absolute date always printed (cached HTML, 900s);</text>
+  <text class="s" x="458" y="627">relative ("in 3 days") is secondary. Entity names link to</text>
+  <text class="s" x="458" y="641">/who/[slug] dossiers. ☏ = WHO-TO-CALL chip: expands to the</text>
+  <text class="s" x="458" y="655">responsible human/body + channel + when to speak —</text>
+  <text class="s" x="458" y="666">mapped by rule, see who-to-call panel below.</text>
+
+  <!-- cycle -->
+  <rect class="box2" x="852" y="262" width="128" height="420"/>
+  <text class="t" x="862" y="286">③ The cycle</text>
+  <rect class="box" x="862" y="300" width="108" height="330"/>
+  <text class="tiny" x="870" y="318">YEAR RAIL</text>
+  <text class="s" x="870" y="336">Jan goals</text>
+  <text class="s" x="870" y="356">Apr budget</text>
+  <text class="s" x="870" y="376">Jun adopt</text>
+  <text class="s" x="870" y="396">Jul 4 drone</text>
+  <text class="s" x="870" y="416">Oct haunts</text>
+  <text class="s" x="870" y="436">Nov elect*</text>
+  <line x1="862" y1="452" x2="970" y2="452" stroke="#1f2328" stroke-width="2"/>
+  <text class="t" x="870" y="468">◀ DEC — now</text>
+  <text class="s" x="870" y="488">Dec 8 accept</text>
+  <text class="s" x="870" y="504">Dec 14 seat</text>
+  <text class="s" x="870" y="524">Dec 15 BUSD</text>
+  <text class="tiny" x="870" y="560">FROM YEAR_CYCLE</text>
+  <text class="tiny" x="870" y="572">+ TIMELINE;</text>
+  <text class="tiny" x="870" y="584">MIRRORS THE</text>
+  <text class="tiny" x="870" y="596">HERO VIZ. ON</text>
+  <text class="tiny" x="870" y="608">MOBILE, THIS</text>
+  <text class="tiny" x="870" y="620">RAIL = BIRDSEYE</text>
+  <text class="s" x="862" y="648">* even-yr only</text>
+  <text class="tiny" x="862" y="668">→ /get-involved cycle</text>
+
+  <!-- integrity footer -->
+  <rect class="box" x="20" y="694" width="960" height="120"/>
+  <text class="tiny" x="32" y="714">EDITORIAL INTEGRITY RULES — WHY RESIDENTS CAN TRUST A ROBOT EDITOR</text>
+  <text class="s" x="32" y="734">1. The brief NEVER generates prose: every line is a dated record or feed item rendered through a fixed template. No synthesis, no adjectives.</text>
+  <text class="s" x="32" y="752">2. Byline states the method: "Composed automatically at 06:00 PT from public feeds and the cited snapshot — composition rules ↗" (links to /research/data-feeds + methodology).</text>
+  <text class="s" x="32" y="770">3. Every line carries the same Src chip + freshness chip as the rest of the site; a feed outage shows "feed offline — official page ↗", never silence.</text>
+  <text class="s" x="32" y="788">4. Selection is reproducible: same inputs → same brief. Rules are versioned in the repo and legible to readers. A skeptical journalist can re-derive today's brief.</text>
+  <text class="s" x="32" y="806">5. Quiet days look quiet. The desk reports absence ("no meetings, no news") rather than padding — staying honest without daily maintenance.</text>
+
+  <!-- who to call -->
+  <rect class="box2" x="20" y="828" width="960" height="130"/>
+  <text class="tiny" x="32" y="846">☏ WHO-TO-CALL CHIP — ON EVERY BRIEF LINE AND EVERY PANEL (OWNER-CONFIRMED). CLICK → POPOVER (NO-JS: LINKS TO /get-involved#CONTACTS):</text>
+  <text class="s" x="32" y="864">[ Responsible: City Council — citycouncil@burbankca.gov · (818) 238-5750 ]  [ Speak: public comment Dec 8, 18:00, 275 E. Olive / eComment ↗ ]  [ Staff: City Clerk ]</text>
+  <text class="s" x="32" y="882">Routing is a rule table, not per-item curation: meeting → its body + clerk + comment window (calendar.ts) · outage → BWP line + GM dossier · budget/money claim →</text>
+  <text class="s" x="32" y="900">Financial Services head + council (EXEC_TEAM remit match) · schools → BUSD board, flagged "separate agency — not the city council" · plans → Community Development ·</text>
+  <text class="s" x="32" y="918">fallback → City Manager's office. Every popover ends with "more ways in → /get-involved". Only public office contacts, never personal ones (public-safe).</text>
+  <text class="s" x="32" y="936">The same chip appears on dossiers ("Reach this office") and scoreboard tiles ("off track → who owns this metric"). Complaint energy gets a correct address.</text>
+
+  <!-- 344 note -->
+  <rect class="box2" x="20" y="968" width="960" height="130"/>
+  <text class="tiny" x="32" y="988">AT 344PX (SEE mobile-344.svg)</text>
+  <text class="s" x="32" y="1006">The Desk IS the first screen: masthead → docket (collapsed to 3 lines + "more") → moved (3 lines) → cycle rail as a horizontal season strip.</text>
+  <text class="s" x="32" y="1022">Hero renders its own 344px form (wheel at 288–320px per hero-time-viz.md); brief follows. If hero absent: season strip + next-3 countdowns.</text>
+  <text class="s" x="32" y="1038">Morning-scan target on a phone: masthead + ①/②/③ visible within two thumb-scrolls; every line ≥44px tap target; large-print view via ⤢.</text>
+  <text class="s" x="32" y="1054">Server-first: the brief is plain HTML from the same feed calls the page already makes (revalidate 900) — zero client JS required to read it.</text>
+  <text class="s" x="32" y="1070">After Dec 14 with no human touch: masthead flips to "New council seated Dec 14 · mayor: not yet recorded here ⚠" via effective-dating.</text>
+</svg>

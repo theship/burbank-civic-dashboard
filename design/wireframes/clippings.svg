@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 780" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif">
+  <style>
+    .paper{ fill:#faf7f0; stroke:#d0cdc2; }
+    .card { fill:#ffffff; stroke:#d0cdc2; rx:6; }
+    .well { fill:#f7f3ea; stroke:#d0cdc2; rx:6; }
+    .t    { fill:#26251f; font-size:12px; font-weight:600; }
+    .s    { fill:#4f4d44; font-size:10.5px; }
+    .tiny { fill:#6a665b; font-size:8.5px; letter-spacing:.06em; }
+    .chip { fill:#ffffff; stroke:#94908a; rx:8; }
+    .amber{ fill:#fdf6e3; stroke:#e5c568; rx:8; }
+  </style>
+  <text class="tiny" x="16" y="20">CLIPPINGS — THE COLLECTION VIEW · desktop = right drawer, expandable to /clippings; at ≤767 the route IS the view · local-first, synced to the account (Supabase, RLS — research-sessions.md); no-JS shows sessions read-only</text>
+
+  <!-- ===== desktop drawer ===== -->
+  <rect class="paper" x="16" y="30" width="560" height="620"/>
+  <text class="tiny" x="28" y="48">A · DESKTOP DRAWER (420PX, OVER A SCRIM; ESC / ✕ CLOSES; OPENED FROM SIDEBAR FOOT "CLIPPINGS (3)")</text>
+  <rect x="140" y="58" width="420" height="580" fill="#ffffff" stroke="#26251f"/>
+  <text class="t" x="156" y="82">Your clippings (3)</text>
+  <text class="s" x="156" y="98">Private to your account — saved here first, then synced to your session.</text>
+  <rect class="chip" x="420" y="68" width="60" height="18"/><text class="tiny" x="428" y="80">⤢ FULL</text>
+  <rect class="chip" x="488" y="68" width="40" height="18"/><text class="tiny" x="500" y="80">✕</text>
+  <rect class="chip" x="156" y="108" width="128" height="18"/><text class="tiny" x="164" y="120">ORDER: AS CLIPPED ▾</text>
+  <text class="tiny" x="292" y="120">(AS CLIPPED · BY TYPE · BY PERSON/ORG) + DRAG ⠿ TO REORDER</text>
+  <text class="tiny" x="156" y="132">SESSION HEADER (NAME + SWITCHER ▾) SITS ABOVE ORDER — research-sessions.md §1.2</text>
+
+  <!-- row 1: docket item -->
+  <rect class="card" x="156" y="136" width="372" height="96"/>
+  <text class="s" x="166" y="152">⠿</text>
+  <rect class="chip" x="182" y="144" width="78" height="15"/><text class="tiny" x="188" y="155">DOCKET ITEM</text>
+  <rect class="chip" x="492" y="144" width="26" height="15"/><text class="tiny" x="500" y="155">✕</text>
+  <text class="t" x="182" y="174">Dec 8 · Council + Housing Authority — accepts certified results</text>
+  <text class="tiny" x="182" y="190">AGENDA ↗ · ☏ WHO · AS OF: LIVE FEED DEC 5 · CLIPPED: DEC 5</text>
+  <rect class="well" x="182" y="198" width="336" height="24"/>
+  <text class="s" x="190" y="214">Your note: "speak on item 2 — bring cert numbers" (exports with the item)</text>
+
+  <!-- row 2: claim with stale badge -->
+  <rect class="card" x="156" y="240" width="372" height="110"/>
+  <text class="s" x="166" y="256">⠿</text>
+  <rect class="chip" x="182" y="248" width="48" height="15"/><text class="tiny" x="190" y="259">CLAIM</text>
+  <rect class="amber" x="238" y="248" width="196" height="15"/><text class="tiny" x="244" y="259">◔ UPDATED SINCE YOU CLIPPED — VIEW CURRENT ↗</text>
+  <rect class="chip" x="492" y="248" width="26" height="15"/><text class="tiny" x="500" y="259">✕</text>
+  <text class="s" x="182" y="278">"RHNA delivery 20.6% of the 8,772-home target — ◼ off track"</text>
+  <text class="tiny" x="182" y="294">§ PLANS-ELECTIONS · ORIGINAL: HCD APR ↗ · ARCHIVED ⧉</text>
+  <text class="tiny" x="182" y="308">AS OF (WHEN CLIPPED): DEC 4, 2026 · CLIPPED: DEC 5 · NOW SHOWS: APR 2027 FIGURE</text>
+  <text class="tiny" x="182" y="336">YOUR COPY IS NEVER REWRITTEN — IT'S YOUR RECORD. THE BADGE LINKS TO THE CURRENT VALUE.</text>
+
+  <!-- row 3: person -->
+  <rect class="card" x="156" y="358" width="372" height="74"/>
+  <text class="s" x="166" y="374">⠿</text>
+  <rect class="chip" x="182" y="366" width="54" height="15"/><text class="tiny" x="190" y="377">PERSON</text>
+  <rect class="chip" x="492" y="366" width="26" height="15"/><text class="tiny" x="500" y="377">✕</text>
+  <text class="t" x="182" y="396">Nolan Southerland — council member-elect · /who/… ↗</text>
+  <text class="tiny" x="182" y="412">DOSSIER SNAPSHOT DEC 4 · CLIPPED: DEC 5 · 4 TAGS · ROLE FLIPS DEC 14 ◔</text>
+
+  <!-- capacity -->
+  <rect class="well" x="156" y="444" width="372" height="30"/>
+  <text class="tiny" x="166" y="463">CAPACITY (SHOWN FROM 180/200): "CLIPPINGS ARE GETTING HEAVY (180/200). EXPORT, THEN CLEAR." — NEVER SILENTLY DROPPED</text>
+
+  <!-- export bar -->
+  <rect class="well" x="156" y="486" width="372" height="64"/>
+  <text class="tiny" x="166" y="502">EXPORT — ALWAYS VISIBLE AT DRAWER FOOT</text>
+  <rect class="chip" x="166" y="510" width="80" height="20"/><text class="s" x="176" y="524">Export .md</text>
+  <rect class="chip" x="254" y="510" width="52" height="20"/><text class="s" x="262" y="524">.csv</text>
+  <rect class="chip" x="314" y="510" width="56" height="20"/><text class="s" x="322" y="524">.json</text>
+  <rect class="chip" x="378" y="510" width="94" height="20"/><text class="s" x="386" y="524">Copy as brief</text>
+  <rect class="chip" x="480" y="510" width="44" height="20"/><text class="s" x="486" y="524">⎙ PDF</text>
+  <text class="tiny" x="166" y="544">EVERY FORMAT CARRIES: CLIPPED TEXT · YOUR NOTE · PRIMARY SOURCE URL FIRST · ARCHIVE · AS-OF + CLIPPED-AT + ACCESS DATES</text>
+
+  <text class="tiny" x="156" y="572">FOOT: CLEAR ALL (CONFIRM, STATES COUNT) · "WHAT ARE CLIPPINGS?" ↗ GLOSSARY</text>
+  <text class="tiny" x="156" y="590">EMPTY STATE: AS WRITTEN IN tooltips.md §3 ("No clippings yet…")</text>
+  <text class="tiny" x="156" y="620">NO-JS: /clippings RENDERS YOUR SESSIONS READ-ONLY FROM THE ACCOUNT; COLLECTING</text>
+  <text class="tiny" x="156" y="632">NEEDS JS — ❝ CITE REMAINS THE PER-ITEM TWIN, STATED PLAINLY.</text>
+
+  <!-- ===== 344 full page ===== -->
+  <rect class="paper" x="600" y="30" width="200" height="620"/>
+  <text class="tiny" x="610" y="48">B · ≤767 — /clippings PAGE (344 SHOWN)</text>
+  <rect x="612" y="58" width="176" height="580" fill="#ffffff" stroke="#26251f" rx="8"/>
+  <text class="t" x="622" y="80">Your clippings (3)</text>
+  <text class="tiny" x="622" y="94">PRIVATE TO YOUR ACCOUNT —</text>
+  <text class="tiny" x="622" y="104">SYNCED TO YOUR SESSION.</text>
+  <rect class="chip" x="622" y="112" width="100" height="16"/><text class="tiny" x="628" y="123">AS CLIPPED ▾</text>
+  <rect class="card" x="622" y="136" width="156" height="78"/>
+  <text class="tiny" x="630" y="150">DOCKET ITEM · ✕</text>
+  <text class="s" x="630" y="166">Dec 8 Council…</text>
+  <text class="tiny" x="630" y="180">AS OF DEC 5 · CLIPPED DEC 5</text>
+  <text class="tiny" x="630" y="194">NOTE ▾ · AGENDA ↗ · ☏</text>
+  <rect class="card" x="622" y="222" width="156" height="90"/>
+  <text class="tiny" x="630" y="236">CLAIM · ✕</text>
+  <rect class="amber" x="630" y="242" width="140" height="14"/><text class="tiny" x="634" y="252">◔ UPDATED SINCE CLIPPED ↗</text>
+  <text class="s" x="630" y="270">"RHNA 20.6%…"</text>
+  <text class="tiny" x="630" y="284">§ · ORIGINAL ↗ · ⧉</text>
+  <text class="tiny" x="630" y="298">AS OF DEC 4 · CLIPPED DEC 5</text>
+  <rect class="card" x="622" y="320" width="156" height="64"/>
+  <text class="tiny" x="630" y="334">PERSON · ✕</text>
+  <text class="s" x="630" y="350">Southerland →</text>
+  <text class="tiny" x="630" y="364">SNAP DEC 4 · CLIPPED DEC 5</text>
+  <rect class="well" x="622" y="560" width="156" height="68"/>
+  <text class="tiny" x="630" y="576">EXPORT: .MD · .CSV · .JSON</text>
+  <text class="tiny" x="630" y="590">BRIEF / PDF · COPY AS BRIEF</text>
+  <text class="tiny" x="630" y="604">CLEAR ALL (CONFIRM)</text>
+  <text class="tiny" x="630" y="618">PLAIN FOOT, NOT STICKY</text>
+  <text class="tiny" x="612" y="648">REORDER AT ≤767: ↑↓ BUTTONS IN NOTE ▾</text>
+
+  <!-- ===== copy-as-brief composition ===== -->
+  <rect class="paper" x="824" y="30" width="220" height="620"/>
+  <text class="tiny" x="834" y="48">C · "COPY AS BRIEF" OUTPUT (MD)</text>
+  <rect class="card" x="834" y="58" width="200" height="420"/>
+  <text class="s" x="844" y="78"># Clippings brief</text>
+  <text class="tiny" x="844" y="94">Compiled Dec 5, 2026 from the</text>
+  <text class="tiny" x="844" y="105">Burbank Civic Dashboard (unofficial;</text>
+  <text class="tiny" x="844" y="116">cite the primary sources below).</text>
+  <text class="s" x="844" y="138">## Dec 8 · Council meeting</text>
+  <text class="tiny" x="844" y="152">— my note: "speak on item 2…"</text>
+  <text class="tiny" x="844" y="163">— agenda: [granicus url]</text>
+  <text class="tiny" x="844" y="174">— contact: citycouncil@…</text>
+  <text class="s" x="844" y="196">## RHNA 20.6% (as of Dec 4)</text>
+  <text class="tiny" x="844" y="210">— claim text, verbatim as clipped</text>
+  <text class="tiny" x="844" y="221">— primary: [HCD APR url]</text>
+  <text class="tiny" x="844" y="232">— archived: [wayback url]</text>
+  <text class="tiny" x="844" y="243">— research §: [doc anchor url]</text>
+  <text class="tiny" x="844" y="254">— clipped Dec 5 · accessed Dec 5</text>
+  <text class="tiny" x="844" y="265">— note: updated since clipped;</text>
+  <text class="tiny" x="844" y="276">   current figure at [panel url]</text>
+  <text class="s" x="844" y="298">## Nolan Southerland</text>
+  <text class="tiny" x="844" y="312">— dossier: [/who url] (snap Dec 4)</text>
+  <text class="tiny" x="844" y="334">ORDER = DRAWER ORDER (YOUR</text>
+  <text class="tiny" x="844" y="345">NARRATIVE); HEADERS FROM ITEM</text>
+  <text class="tiny" x="844" y="356">TITLES; DATELINES ALWAYS PAIRED</text>
+  <text class="tiny" x="844" y="367">(AS-OF + CLIPPED-AT + ACCESSED).</text>
+  <text class="tiny" x="834" y="498">ROW ANATOMY (ALL TYPES): ⠿ DRAG ·</text>
+  <text class="tiny" x="834" y="510">TYPE CHIP · TITLE/TEXT AS CLIPPED ·</text>
+  <text class="tiny" x="834" y="522">CARRIED PROVENANCE (§/ORIGINAL/⧉ OR</text>
+  <text class="tiny" x="834" y="534">AGENDA/☏ OR DOSSIER LINK) · DATELINE</text>
+  <text class="tiny" x="834" y="546">PAIR (AS-OF · CLIPPED-AT) · NOTE ·</text>
+  <text class="tiny" x="834" y="558">✕ REMOVE (UNDO TOAST, 6S) ·</text>
+  <text class="tiny" x="834" y="570">◔ UPDATED / ∅ NO-LONGER-PUBLISHED</text>
+  <text class="tiny" x="834" y="582">BADGES WHEN THE LIVE SITE MOVED.</text>
+  <text class="tiny" x="834" y="604">∅ CASE: "NO LONGER PUBLISHED —</text>
+  <text class="tiny" x="834" y="616">YOUR COPY RETAINED." NEVER DELETED</text>
+  <text class="tiny" x="834" y="628">FOR THE USER, NEVER REWRITTEN.</text>
+</svg>
