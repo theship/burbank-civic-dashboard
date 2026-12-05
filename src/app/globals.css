@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/*
+ * Dark-only "operations room" theme.
+ * Colors are the dark-mode steps of the validated reference dataviz palette
+ * (see research/data-feeds.md + the dataviz method): categorical slots stepped
+ * for a #191919 surface, status colors fixed, chrome inks as specified.
+ */
+@theme {
+  --color-page: #0b0b0b; /* page plane */
+  --color-surface: #191919; /* card / chart surface */
+  --color-surface-2: #222222; /* raised wells */
+  --color-ink: #efefef; /* primary ink */
+  --color-ink-2: #9c9c9c; /* secondary ink */
+  --color-ink-3: #6e6e6e; /* tertiary / de-emphasized */
+  --color-grid: #303030; /* hairline gridline */
+  --color-axis: #474747; /* baseline / axis */
+  --color-edge: rgba(255, 255, 255, 0.1); /* hairline ring */
+
+  /* categorical (dark steps, fixed order) */
+  --color-s1: #338ced; /* blue */
+  --color-s2: #e76624; /* orange */
+  --color-s3: #00a888; /* aqua */
+  --color-s4: #d28e05; /* yellow */
+  --color-s5: #e24d8b; /* magenta */
+  --color-s6: #0aac23; /* green */
+  --color-s7: #9887ef; /* violet */
+  --color-s8: #eb6263; /* red */
+
+  /* sequential blue steps (bars) */
+  --color-seq-300: #6aabf1;
+  --color-seq-450: #257de0;
+  --color-seq-600: #1757ac;
+
+  /* status (fixed, icon+label always) */
+  --color-good: #0aac23;
+  --color-warning: #fbb315;
+  --color-serious: #f18a59;
+  --color-critical: #dc3c3d;
+  --color-delta-good: #53c556; /* success text on dark */
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #1757ac;
+  color: #ffffff;
+}
+
+/* rendered research documents */
+.doc {
+  max-width: 72ch;
+  line-height: 1.65;
+  font-size: 0.9375rem;
+}
+.doc h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 1rem;
+}
+.doc h2 {
+  font-size: 1.15rem;
+  font-weight: 650;
+  margin: 2rem 0 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-grid);
+}
+.doc h3 {
+  font-size: 1rem;
+  font-weight: 650;
+  margin: 1.5rem 0 0.5rem;
+}
+.doc p {
+  margin: 0.75rem 0;
+  color: #d6d6d6;
+}
+.doc a {
+  color: var(--color-s1);
+  text-decoration: underline;
+  text-decoration-color: rgba(51, 140, 237, 0.4);
+  text-underline-offset: 2px;
+}
+.doc a:hover {
+  text-decoration-color: var(--color-s1);
+}
+.doc ul,
+.doc ol {
+  margin: 0.75rem 0;
+  padding-left: 1.5rem;
+  color: #d6d6d6;
+}
+.doc ul {
+  list-style: disc;
+}
+.doc ol {
+  list-style: decimal;
+}
+.doc li {
+  margin: 0.35rem 0;
+}
+.doc blockquote {
+  border-left: 3px solid var(--color-axis);
+  padding-left: 1rem;
+  color: var(--color-ink-2);
+  margin: 1rem 0;
+}
+.doc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin: 1rem 0;
+  display: block;
+  overflow-x: auto;
+}
+.doc th {
+  text-align: left;
+  color: var(--color-ink-2);
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-axis);
+  padding: 0.4rem 0.75rem 0.4rem 0;
+  white-space: nowrap;
+}
+.doc td {
+  border-bottom: 1px solid var(--color-grid);
+  padding: 0.4rem 0.75rem 0.4rem 0;
+  vertical-align: top;
+  color: #d6d6d6;
+}
+.doc code {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-grid);
+  border-radius: 4px;
+  padding: 0.1rem 0.3rem;
+  font-size: 0.85em;
+}
+.doc hr {
+  border: 0;
+  border-top: 1px solid var(--color-grid);
+  margin: 2rem 0;
+}
+.doc strong {
+  color: var(--color-ink);
+}

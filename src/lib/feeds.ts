@@ -1,0 +1,279 @@
+/**
+ * Server-side fetchers for the live tiles.
+ *
+ * Every endpoint here was verified reachable without auth on 2026-12-04
+ * (see research/data-feeds.md for the full inventory, robots notes, and
+ * citizen-access fallbacks). Each fetcher fails soft: on any error it
+ * returns null and the UI renders the official link instead.
+ */
+import { XMLParser } from "fast-xml-parser";
+
+const UA = {
+  // Generic client name on purpose; no personal information.
+  "User-Agent": "burbank-civic-dashboard/0.1 (public civic project)",
+  Accept: "*/*",
+};
+
+const parser = new XMLParser({
+  ignoreAttributes: false,
+  attributeNamePrefix: "@_",
+});
+
+async function get(url: string, revalidate: number): Promise<string | null> {
+  try {
+    const res = await fetch(url, { headers: UA, next: { revalidate } });
+    if (!res.ok) return null;
+    return await res.text();
+  } catch {
+    return null;
+  }
+}
+
+function toArray<T>(x: T | T[] | undefined): T[] {
+  if (x === undefined) return [];
+  return Array.isArray(x) ? x : [x];
+}
+
+/* ---------------- Meetings (Granicus agendas RSS) ---------------- */
+
+export type Meeting = { title: string; body: string; date: Date | null; link: string };
+
+const MONTHS: Record<string, number> = {
+  Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
+  Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11,
+};
+
+/** Granicus titles look like "City Council Meeting - Dec 08, 2026". */
+function parseGranicusTitle(title: string): { body: string; date: Date | null } {
+  const m = title.match(/^(.*?)\s*-\s*([A-Z][a-z]{2})\s+(\d{1,2}),\s*(\d{4})\s*$/);
+  if (!m) return { body: title, date: null };
+  const [, body, mon, day, year] = m;
+  const mi = MONTHS[mon];
+  if (mi === undefined) return { body: title, date: null };
+  return { body: body.trim(), date: new Date(Number(year), mi, Number(day)) };
+}
+
+export async function getUpcomingMeetings(): Promise<Meeting[] | null> {
+  const xml = await get(
+    "https://burbank.granicus.com/ViewPublisherRSS.php?view_id=6&mode=agendas",
+    1800,
+  );
+  if (!xml) return null;
+  try {
+    const doc = parser.parse(xml);
+    const items = toArray<Record<string, unknown>>(doc?.rss?.channel?.item);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const meetings = items
+      .map((it) => {
+        const title = String(it.title ?? "");
+        const { body, date } = parseGranicusTitle(title);
+        return { title, body, date, link: String(it.link ?? "") };
+      })
+      .filter((m) => m.date !== null && m.date >= today)
+      .sort((a, b) => (a.date as Date).getTime() - (b.date as Date).getTime());
+    return meetings.slice(0, 8);
+  } catch {
+    return null;
+  }
+}
+
+/* ---------------- Latest meeting videos (YouTube RSS) ---------------- */
+
+export type Video = { title: string; link: string; published: string };
+
+export async function getLatestVideos(): Promise<Video[] | null> {
+  const xml = await get(
+    "https://www.youtube.com/feeds/videos.xml?channel_id=UCNDlWLv3ZR1YlYRBxemNF3A",
+    1800,
+  );
+  if (!xml) return null;
+  try {
+    const doc = parser.parse(xml);
+    const entries = toArray<Record<string, unknown>>(doc?.feed?.entry);
+    return entries.slice(0, 3).map((e) => {
+      const link = toArray<Record<string, unknown>>(
+        e.link as Record<string, unknown> | Record<string, unknown>[] | undefined,
+      )[0];
+      return {
+        title: String(e.title ?? ""),
+        link: String((link?.["@_href"] as string) ?? "https://www.youtube.com/@TheBurbankChannel"),
+        published: String(e.published ?? ""),
+      };
+    });
+  } catch {
+    return null;
+  }
+}
+
+/* ---------------- News (myBurbank RSS + Google News RSS) ---------------- */
+
+export type NewsItem = { title: string; link: string; date: Date | null; source: string };
+
+function parseRssItems(xml: string, source: string): NewsItem[] {
+  const doc = parser.parse(xml);
+  const items = toArray<Record<string, unknown>>(doc?.rss?.channel?.item);
+  return items.map((it) => {
+    const d = it.pubDate ? new Date(String(it.pubDate)) : null;
+    return {
+      title: String(it.title ?? "").trim(),
+      link: String(it.link ?? ""),
+      date: d && !isNaN(d.getTime()) ? d : null,
+      source,
+    };
+  });
+}
+
+export async function getNews(): Promise<NewsItem[] | null> {
+  const [mb, gn] = await Promise.all([
+    get("https://myburbank.com/feed/", 1800),
+    get(
+      "https://news.google.com/rss/search?q=%22City%20of%20Burbank%22%20when%3A14d&hl=en-US&gl=US&ceid=US:en",
+      1800,
+    ),
+  ]);
+  const items: NewsItem[] = [];
+  try {
+    if (mb) items.push(...parseRssItems(mb, "myBurbank"));
+    if (gn)
+      items.push(
+        ...parseRssItems(gn, "Google News").map((n) => ({
+          ...n,
+          // Google News appends " - Outlet" to titles; keep it, it names the outlet.
+          source: "news",
+        })),
+      );
+  } catch {
+    /* fall through with whatever parsed */
+  }
+  if (items.length === 0) return null;
+  const seen = new Set<string>();
+  return items
+    .filter((n) => n.title && !seen.has(n.title) && seen.add(n.title))
+    .sort((a, b) => (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0))
+    .slice(0, 9);
+}
+
+/* ---------------- BWP outages ---------------- */
+
+export type Outages = { count: number };
+
+export async function getOutages(): Promise<Outages | null> {
+  const text = await get(
+    "https://pop.burbankwaterandpower.com/POP/model/PopOutage?ServiceType=Electric",
+    300,
+  );
+  if (text === null) return null;
+  try {
+    const data = JSON.parse(text);
+    return Array.isArray(data) ? { count: data.length } : null;
+  } catch {
+    return null;
+  }
+}
+
+/* ---------------- Weather + air quality ---------------- */
+
+export type Weather = {
+  tempF: number | null;
+  forecast: string | null;
+  aqi: number | null;
+};
+
+export async function getWeather(): Promise<Weather | null> {
+  const [obsText, fcText, aqText] = await Promise.all([
+    get("https://api.weather.gov/stations/KBUR/observations/latest", 1800),
+    get("https://api.weather.gov/gridpoints/LOX/154,51/forecast", 1800),
+    get(
+      "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=34.18&longitude=-118.31&current=us_aqi",
+      1800,
+    ),
+  ]);
+  try {
+    let tempF: number | null = null;
+    if (obsText) {
+      const c = JSON.parse(obsText)?.properties?.temperature?.value;
+      if (typeof c === "number") tempF = Math.round((c * 9) / 5 + 32);
+    }
+    let forecast: string | null = null;
+    if (fcText) {
+      const p = JSON.parse(fcText)?.properties?.periods?.[0];
+      if (p) forecast = `${p.name}: ${p.shortForecast}`;
+    }
+    let aqi: number | null = null;
+    if (aqText) {
+      const v = JSON.parse(aqText)?.current?.us_aqi;
+      if (typeof v === "number") aqi = Math.round(v);
+    }
+    if (tempF === null && forecast === null && aqi === null) return null;
+    return { tempF, forecast, aqi };
+  } catch {
+    return null;
+  }
+}
+
+/* ---------------- Election results (LA County RR/CC JSON) ---------------- */
+
+export type LiveContest = {
+  title: string;
+  rows: { name: string; votes: number; pct: number | null; winner: boolean }[];
+};
+
+type Candidate = { Name?: unknown; Votes?: unknown; Percentage?: unknown; Winner?: unknown };
+
+/**
+ * The GetElectionData payload's exact nesting isn't documented, so walk the
+ * tree generically: any object with a Title mentioning CITY OF BURBANK whose
+ * first array-valued property holds {Name, Votes} rows is a contest.
+ */
+function findBurbankContests(node: unknown, out: LiveContest[], depth = 0): void {
+  if (depth > 8 || out.length > 12 || node === null || typeof node !== "object") return;
+  if (Array.isArray(node)) {
+    for (const child of node) findBurbankContests(child, out, depth + 1);
+    return;
+  }
+  const obj = node as Record<string, unknown>;
+  const title = typeof obj.Title === "string" ? obj.Title : null;
+  if (title && title.toUpperCase().includes("CITY OF BURBANK")) {
+    for (const v of Object.values(obj)) {
+      if (
+        Array.isArray(v) &&
+        v.length > 0 &&
+        typeof v[0] === "object" &&
+        v[0] !== null &&
+        "Name" in (v[0] as object) &&
+        "Votes" in (v[0] as object)
+      ) {
+        const rows = (v as Candidate[])
+          .map((c) => ({
+            name: String(c.Name ?? ""),
+            votes: Number(c.Votes ?? 0),
+            pct: typeof c.Percentage === "number" ? c.Percentage : null,
+            winner: Boolean(c.Winner),
+          }))
+          .sort((a, b) => b.votes - a.votes);
+        // The payload holds zeroed placeholder structures too — only a
+        // contest with real vote totals counts.
+        if (rows.reduce((s, r) => s + r.votes, 0) > 0) out.push({ title, rows });
+        return; // one candidate array per contest
+      }
+    }
+  }
+  for (const v of Object.values(obj)) findBurbankContests(v, out, depth + 1);
+}
+
+export async function getLiveElection(): Promise<LiveContest[] | null> {
+  const text = await get(
+    "https://results.lavote.gov/ElectionResults/GetElectionData?electionID=4348",
+    3600,
+  );
+  if (!text) return null;
+  try {
+    const data = JSON.parse(text);
+    const out: LiveContest[] = [];
+    findBurbankContests(data, out);
+    return out.length > 0 ? out : null;
+  } catch {
+    return null;
+  }
+}
