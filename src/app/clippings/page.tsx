@@ -39,7 +39,7 @@ function asBrief(session: string, items: Clipping[]): string {
     lines.push(`${i + 1}. ${c.title}`);
     if (c.note) lines.push(`   Note: ${c.note}`);
     if (c.source) lines.push(`   Primary source: ${c.source}`);
-    lines.push(`   Via: burbank-civic dashboard ${c.href}${c.asOf ? ` (data as of ${c.asOf})` : ""}`);
+    lines.push(`   Via: burbank-civic-dashboard ${c.href}${c.asOf ? ` (data as of ${c.asOf})` : ""}`);
     lines.push(`   Clipped: ${fmtClippedAt(c.clippedAt)}`);
     lines.push("");
   });

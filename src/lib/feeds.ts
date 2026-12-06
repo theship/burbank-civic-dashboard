@@ -10,7 +10,7 @@ import { XMLParser } from "fast-xml-parser";
 
 const UA = {
   // Generic client name on purpose; no personal information.
-  "User-Agent": "burbank-civic-dashboard/0.1 (public civic project)",
+  "User-Agent": "burbank-civic-dashboard/0.2 (public civic project)",
   Accept: "*/*",
 };
 
