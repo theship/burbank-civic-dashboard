@@ -11,7 +11,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getSupabase } from "@/lib/supabase/browser";
 import { supabaseConfigured } from "@/lib/supabase/config";
-import { loadStore, useClippings, type Clipping } from "@/components/clip";
+import { loadStore, sanitizeClipping, useClippings, type Clipping } from "@/components/clip";
 
 type RemoteSession = { id: string; name: string; updated_at: string; count: number };
 
@@ -122,15 +122,17 @@ export function AccountSync() {
       setStatus("Couldn't retrieve that session — nothing local was touched.");
       return;
     }
-    const items: Clipping[] = (data ?? []).map((r) => ({
-      id: r.client_id as string,
-      title: r.title as string,
-      href: r.href as string,
-      source: (r.source as string | null) ?? undefined,
-      asOf: (r.as_of as string | null) ?? undefined,
-      note: (r.note as string | null) ?? undefined,
-      clippedAt: r.clipped_at as string,
-    }));
+    const items: Clipping[] = (data ?? []).map((r) =>
+      sanitizeClipping({
+        id: r.client_id as string,
+        title: r.title as string,
+        href: r.href as string,
+        source: (r.source as string | null) ?? undefined,
+        asOf: (r.as_of as string | null) ?? undefined,
+        note: (r.note as string | null) ?? undefined,
+        clippedAt: r.clipped_at as string,
+      }),
+    );
     update(() => ({ session: s.name, items }));
     setStatus(`Resumed “${s.name}” (${items.length} clipping${items.length === 1 ? "" : "s"}).`);
   }

@@ -13,7 +13,10 @@ import { supabaseConfigured } from "@/lib/supabase/config";
 
 function LoginBody() {
   const router = useRouter();
-  const next = useSearchParams().get("next") || "/";
+  // Only ever follow a same-site path: a crafted /login?next=https://evil or
+  // //evil link must not become a post-sign-in redirect.
+  const rawNext = useSearchParams().get("next") ?? "/";
+  const next = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);

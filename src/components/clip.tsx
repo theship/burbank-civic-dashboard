@@ -40,6 +40,18 @@ function dateline(d = new Date()): string {
   });
 }
 
+/**
+ * Clips are written from trusted code, but they re-enter from localStorage
+ * and from account sync — storage an attacker could reach is one bug away.
+ * So on every load: hrefs must be same-site paths, sources http(s); anything
+ * else is dropped to a harmless value rather than rendered into an anchor.
+ */
+export function sanitizeClipping(c: Clipping): Clipping {
+  const href = typeof c.href === "string" && c.href.startsWith("/") && !c.href.startsWith("//") ? c.href : "/";
+  const source = typeof c.source === "string" && /^https?:\/\//.test(c.source) ? c.source : undefined;
+  return { ...c, href, source };
+}
+
 export function loadStore(): ClipStore {
   if (typeof window === "undefined") return { session: dateline(), items: [] };
   try {
@@ -47,7 +59,7 @@ export function loadStore(): ClipStore {
     if (!raw) return { session: dateline(), items: [] };
     const parsed = JSON.parse(raw) as ClipStore;
     if (!Array.isArray(parsed.items)) throw new Error("bad shape");
-    return { session: parsed.session || dateline(), items: parsed.items };
+    return { session: parsed.session || dateline(), items: parsed.items.map(sanitizeClipping) };
   } catch {
     return { session: dateline(), items: [] };
   }

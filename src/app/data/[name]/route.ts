@@ -49,7 +49,8 @@ export async function GET(
   { params }: { params: Promise<{ name: string }> },
 ) {
   const { name } = await params;
-  const data = DATASETS[name];
+  // Object.hasOwn: a bare lookup would resolve "constructor"/"__proto__".
+  const data = Object.hasOwn(DATASETS, name) ? DATASETS[name] : undefined;
   if (data === undefined) {
     return Response.json({ error: "unknown dataset" }, { status: 404 });
   }

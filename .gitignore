@@ -42,3 +42,6 @@ next-env.d.ts
 
 # keep the documented example env
 !.env.example
+
+# local Claude Code settings (per-machine permissions)
+.claude/settings.local.json

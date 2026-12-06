@@ -49,5 +49,9 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Skip static assets and Next internals; data exports stay public either way.
+  // CAUTION: the extension skip means any future route ending .svg/.txt/.xml
+  // (a sitemap, a generated badge) bypasses the invite gate — pages themselves
+  // never check auth. Fine while the gate is only a cost control; revisit if
+  // it ever guards non-public content.
   matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml)$).*)"],
 };
