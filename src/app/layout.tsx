@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { AiNoteBanner } from "@/components/ai-note";
 import { SiteNav } from "@/components/nav";
 import { FreshnessLegend } from "@/components/ui";
 import { DOCS } from "@/lib/docs";
@@ -49,6 +50,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             docketCount={docketCount}
           />
           <div className="min-w-0 flex-1 flex flex-col">
+            <AiNoteBanner />
             <main className="flex-1 w-full mx-auto max-w-6xl px-4 sm:px-6 py-6">
               {children}
             </main>
@@ -62,6 +64,19 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                   linked in place. Items the research could not verify are marked.
                   Spot an error? Every fact links its source — corrections are
                   welcome and dated in place.
+                </p>
+                <p className="max-w-3xl">
+                  This site is also an experiment in using AI for social good.
+                  We fully intend to do no harm. At the same time, we can&apos;t
+                  guarantee that a frontier AI model will perform consistently
+                  according to our guidelines. Please{" "}
+                  <a
+                    className="underline hover:text-accent-hover"
+                    href="https://github.com/theship/burbank-civic-dashboard/issues"
+                  >
+                    contact us on the project&apos;s GitHub page
+                  </a>{" "}
+                  to discuss this further.
                 </p>
                 <nav id="footer-nav" aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-1">
                   {FOOTER_NAV.map((n) => (

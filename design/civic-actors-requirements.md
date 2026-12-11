@@ -105,8 +105,8 @@ pro-housing groups. One-sided coverage fails review.
   `relations: {type, to, src}[]`. Existing `PEOPLE`/`ORGS` fold into one
   actors list with kinds (ORGS are already `org`).
 - **Who's Who page**: sectioned by role-awareness, not alphabet — *In
-  office* · *Organized voices* · *Organizers & gatherings* (name pending §8.4)
-  · *Media* — with the existing tag filter working across all sections.
+  office* · *Organized voices* · *Organizers & gatherings* · *Media* — with
+  the existing tag filter working across all sections.
   Collective entries show the join path as a first-class line.
 - **Dossiers**: new entries get `/who/[slug]` pages automatically (the
   mention index and connection graph already compute from data). Typed
@@ -147,6 +147,11 @@ use, auto-updating actor data.
 2. **Role vocabulary** — DECIDED: keep all eight roles.
 3. **Who to call** — DECIDED: organized voices appear in the daily brief's
    contact routing (see §5).
-4. **Section naming** — OPEN: owner prefers replacing "collective actors";
-   candidates are "Collaborators" or "Organizers". Recommendation pending
-   discussion; current draft uses "Organizers & gatherings".
+4. **Section naming** — DECIDED: "Organizers & gatherings" (owner approved
+   2026-12-13; "collaborators" rejected for vagueness and its bad second
+   meaning in political writing).
+5. **AI disclosure placement** — DECIDED (owner, 2026-12-13): the
+   AI-experiment disclosure ships on every page as a quiet footer paragraph,
+   plus a first-visit dismissible banner (dismissal in localStorage). Built
+   ahead of this feature; the full statement lives in the who-gets-named
+   page when it ships.
