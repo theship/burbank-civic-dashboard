@@ -11,7 +11,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getSupabase } from "@/lib/supabase/browser";
+import { supabaseConfigured } from "@/lib/supabase/config";
 
 export type NavDoc = { slug: string; title: string };
 
@@ -126,6 +128,54 @@ function NavList({
   );
 }
 
+/**
+ * Account line in the YOUR WORK well: renders nothing on a keyless (public)
+ * deployment; otherwise shows Sign in, or the signed-in email with Sign out.
+ * Auth state is live via onAuthStateChange, so signing in/out anywhere
+ * (e.g. /login) updates the sidebar without a reload.
+ */
+function AccountLine({ onNavigate }: { onNavigate?: () => void }) {
+  const [email, setEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    const supabase = getSupabase();
+    if (!supabase) return;
+    supabase.auth.getUser().then(({ data }) => setEmail(data.user?.email ?? null));
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      setEmail(session?.user?.email ?? null);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  if (!supabaseConfigured) return null;
+
+  return (
+    <div className="mt-2 pt-2 border-t border-grid/60">
+      {email ? (
+        <div className="flex items-baseline justify-between gap-2 min-w-0">
+          <span className="text-2xs text-ink-3 truncate" title={`Signed in as ${email}`}>
+            {email}
+          </span>
+          <button
+            onClick={() => void getSupabase()?.auth.signOut()}
+            className="text-2xs text-ink-3 hover:text-critical underline shrink-0"
+          >
+            Sign out
+          </button>
+        </div>
+      ) : (
+        <Link
+          href="/login"
+          onClick={onNavigate}
+          className="block text-2xs text-ink-3 hover:text-accent-hover underline"
+        >
+          Sign in — sync clippings to your account
+        </Link>
+      )}
+    </div>
+  );
+}
+
 function Foot({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="mt-6 pt-4 border-t border-grid flex flex-col gap-2">
@@ -145,6 +195,7 @@ function Foot({ onNavigate }: { onNavigate?: () => void }) {
         >
           ＋ Your clippings
         </Link>
+        <AccountLine onNavigate={onNavigate} />
       </div>
       <Link
         href="/help"
