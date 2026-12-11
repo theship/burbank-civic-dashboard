@@ -8,8 +8,9 @@ its own page under Trust, linked from Who's Who ("who gets named here →").
 ---
 
 Who's Who maps the people and groups who *move* things in Burbank — not
-everyone who appears in the news. That's a deliberate standard, and since it
-decides who gets named on a public site, you deserve to see it spelled out.
+only officials, but also not everyone who appears in the news. That's a
+deliberate standard, and since it decides who gets named on a public site,
+you deserve to see it spelled out.
 It comes from our previous research and pilot work on mapping civic life, and
 it has three rules.
 
@@ -18,14 +19,15 @@ it has three rules.
 A person appears here only when a cited source documents a specific public
 civic act by that person: they spoke at the podium, testified, filed the
 petition, organized the meeting, founded the group, signed the ordinance,
-published the report, ran for the seat. The organizer on the flyer. The
-byline. The quoted spokesperson.
+published the report, ran for the seat. That includes the organizer named
+on the flyer, the byline on the op-ed, and the quoted spokesperson in the
+article.
 
 Being *mentioned* is not an act. Being *affected* is not an act. We never
-name victims, bystanders, minors, or residents who simply live near
-something — and when someone doesn't meet the standard, they're left out
-entirely, not parked in some "unverified" list. An entry describes what a
-person has publicly done, never their biography.
+intend to name victims, bystanders, minors, or residents who simply live
+near something. When someone doesn't meet the standard, they're left out
+entirely rather than parked in some "unverified" list. An entry describes
+what a person has publicly done, never their biography.
 
 ## Groups get in easier than individuals — on purpose
 
@@ -36,22 +38,23 @@ program run, public comment given as a group. Holding a coalition of
 residents to the same bar as a private person would erase exactly the
 organized community life this map exists to show.
 
-Every group entry that can carries a **join path** — the public way in, as
-the group itself publishes it. If residents organize together somewhere,
-you should be able to find the door.
+Wherever one exists, a group entry carries a **join path**: the public way
+in, as the group itself publishes it. If residents organize together
+somewhere, you should be able to find the door.
 
 ## Organized voices weigh the same as officials — on every side
 
-The tenants' union and the apartment association. The preservationists and
-the pro-housing group. Organized voices appear on multiple sides of each
-issue, with equal billing to the officials — because a reader deciding where
-to show up needs the whole field, not one flank of it. One-sided coverage is
-a defect here, and you should call it out when you see it.
+We do not intend to preference coverage of one group over the other — for
+example, a tenants' union versus an apartment association, or
+preservationists versus pro-housing groups. Organized voices appear on
+multiple sides of each issue, with equal billing to the officials, because a
+reader deciding where to show up needs the whole field rather than one flank
+of it. One-sided coverage is a defect here. If you see it, please tell us.
 
 ## The receipts
 
-Every entry cites the public record that admitted it — the minutes, the
-filing, the group's own published page. If you believe an entry fails this
-standard (or that someone who clears it is missing), the citation trail is
-how you check us, and the corrections path on the Trust page is how you tell
-us.
+Every entry cites the public record, for example: the meeting minutes, the
+clerk's filing, or the group's own published page. If you believe an entry
+fails this standard (or that someone who clears it is missing), we'd like to
+know. You can check the citation trail. Then use the corrections path on the
+Trust page to tell us.
