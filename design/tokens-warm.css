@@ -1,26 +1,26 @@
 /*
- * Burbank Civic Dashboard — WARM PAPER variant (Towndraft reconciliation).
+ * Burbank Civic Dashboard — WARM PAPER variant (pilot-theme reconciliation).
  * Design draft, Dec 5 2026. Alternative to design/tokens.css: same token
- * names, Towndraft-warm surfaces/inks/semantics, identical validated series.
+ * names, pilot-warm surfaces/inks/semantics, identical validated series.
  * Series s1–s4 re-validated on BOTH the white card and the cream page
  * (#faf7f0): ALL CHECKS PASS on each; s4 keeps the relief rule.
  * See design/design-system-addendum.md for contrast tables and rationale.
  */
 @theme {
-  /* ---- surfaces (Towndraft paper + white cards) ---- */
-  --color-page: #faf7f0; /* warm paper page plane (Towndraft, verbatim) */
+  /* ---- surfaces (pilot-theme paper + white cards) ---- */
+  --color-page: #faf7f0; /* warm paper page plane (pilot theme, verbatim) */
   --color-surface: #ffffff; /* white card / chart surface */
   --color-surface-2: #f7f3ea; /* paper-tinted wells & tiles on the white card */
 
   /* ---- ink ramp — warm; every step ≥4.5:1 on page, surface, and washes ---- */
-  --color-ink: #26251f; /* primary ink (Towndraft) — 15.4:1 white / 14.4:1 cream */
+  --color-ink: #26251f; /* primary ink (pilot theme) — 15.4:1 white / 14.4:1 cream */
   --color-ink-2: #4f4d44; /* secondary ink — 8.5:1 white / 7.9:1 cream */
-  --color-ink-3: #6a665b; /* tertiary ink — 5.7 white / 5.4 cream / ≥4.9 on washes; Towndraft #6f6b60 nudged darker to hold the 4.5 floor everywhere */
+  --color-ink-3: #6a665b; /* tertiary ink — 5.7 white / 5.4 cream / ≥4.9 on washes; the pilot theme's #6f6b60 nudged darker to hold the 4.5 floor everywhere */
 
   /* ---- chrome ---- */
   --color-grid: #e9e4d9; /* warm hairline gridline / row dividers */
   --color-axis: #94908a; /* baseline / axis — 3.2:1 on the white chart surface (charts never sit on bare paper) */
-  --color-edge: rgba(38, 37, 31, 0.14); /* hairline ring ≈ Towndraft line #e5e0d4 over white */
+  --color-edge: rgba(38, 37, 31, 0.14); /* hairline ring ≈ the pilot theme's line #e5e0d4 over white */
 
   /* ---- categorical series (UNCHANGED validated order) ---- */
   --color-s1: #0969da; /* blue — series 1 AND the interactive accent (green stays semantic; see addendum pushback) */
@@ -38,10 +38,10 @@
   --color-seq-600: #1757ac;
 
   /* ---- neutral series ---- */
-  --color-dim: #8a8f98; /* "status quo is gray" — dim/non-winner bars (Towndraft series gray, 3.25:1 on white) */
+  --color-dim: #8a8f98; /* "status quo is gray" — dim/non-winner bars (pilot-theme series gray, 3.25:1 on white) */
 
   /* ---- status / honesty semantics ---- */
-  --color-good: #256e46; /* VERIFIED green text (Towndraft dark step) — 6.2 white / 5.8 cream */
+  --color-good: #256e46; /* VERIFIED green text (pilot theme's dark step) — 6.2 white / 5.8 cream */
   --color-good-fill: #2e8a57; /* verified glyph/fill ONLY (4.0:1 — graphical, never text) */
   --color-warning: #9a5b06; /* PENDING amber — "never an alarm" — 5.4 white / 5.1 cream / 4.9 on own wash */
   --color-serious: #bc4c00; /* elevated concern — 5.0 white / 4.7 cream */
@@ -51,7 +51,7 @@
   /* ---- washes (chips, pills, banners) ---- */
   --color-good-muted: #e6f2ea; /* LIVE / verified wash (good text on it: 5.4:1) */
   --color-warning-muted: #fdf3d7; /* PENDING / CHECK wash (amber text on it: 4.9:1) */
-  --color-warning-edge: #e5c568; /* the pending chip's border (Towndraft) */
+  --color-warning-edge: #e5c568; /* the pending chip's border (pilot theme) */
   --color-serious-muted: #fff1e5; /* separate-agency chip wash */
   --color-critical-muted: #ffebe9; /* critical banner wash */
   --color-accent-muted: #e9edf8; /* AUTO pill / transition banner wash — accent TEXT on washes uses accent-hover (0969da lands 4.43 here) */
@@ -88,7 +88,7 @@
   --breakpoint-2xs: 23.4375rem;
 
   --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* Towndraft's Architects Daughter / Varela Round intentionally NOT adopted
+  /* the pilot theme's Architects Daughter / Varela Round intentionally NOT adopted
      (playful register — wrong for a civic instrument; see addendum §5). */
 }
 

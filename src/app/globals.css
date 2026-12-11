@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 /*
- * Warm-paper light theme — Towndraft surfaces × Primer structure.
+ * Warm-paper light theme — warm pilot-theme surfaces × Primer structure.
  * Tokens from design/tokens-warm.css (design-system.md + addendum):
  * series s1–s4 machine-validated on BOTH the white card and the cream
  * page (ALL CHECKS PASS; s4 ochre under the direct-labels relief rule).
  * Type scale r2: body unchanged, subheads/ledes raised, 11px = metadata only.
  */
 @theme {
-  /* ---- surfaces (Towndraft paper + white cards) ---- */
+  /* ---- surfaces (pilot-theme paper + white cards) ---- */
   --color-page: #faf7f0; /* warm paper page plane */
   --color-surface: #ffffff; /* white card / chart surface */
   --color-surface-2: #f7f3ea; /* paper-tinted wells & tiles on the white card */

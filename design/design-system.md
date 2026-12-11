@@ -9,10 +9,10 @@ comfortable type, ≥4.5:1 text everywhere, a per-panel large-print reading mode
 **Grounding.** Palette anchors verified against `@primer/primitives` 11.10.0
 light theme (`fgColor-default #1f2328`, `fgColor-muted #59636e`, canvas
 `#ffffff`/`#f6f8fa`, `borderColor-default #d1d9e0`, accent `#0969da`, success
-`#1a7f37`, attention `#9a6700`, danger `#d1242f`). **Towndraft:** no public
+`#1a7f37`, attention `#9a6700`, danger `#d1242f`). **the pilot theme:** no public
 reference findable (web search returns nothing by that name — likely a private
 repo); proceeding Primer-first as instructed. If the owner can share a
-Towndraft screenshot, tokens below are structured so hue anchors can be swapped
+the pilot theme screenshot, tokens below are structured so hue anchors can be swapped
 and re-validated in one pass.
 
 Series colors follow the project's dataviz discipline: fixed assignment order,
