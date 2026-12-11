@@ -91,11 +91,13 @@ export function useClippings() {
   }, []);
 
   const update = useCallback((fn: (s: ClipStore) => ClipStore) => {
-    setStore((prev) => {
-      const next = fn(prev);
-      saveStore(next);
-      return next;
-    });
+    // Compute from localStorage (the source of truth) and save OUTSIDE the
+    // React updater: saveStore dispatches a window event whose listeners
+    // (other mounted components, e.g. AccountSync) call setState, and React
+    // forbids that while another component is mid-render.
+    const next = fn(loadStore());
+    saveStore(next);
+    setStore(next);
   }, []);
 
   return { store, ready, update };
