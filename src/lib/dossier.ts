@@ -7,7 +7,7 @@
  * surface (a hotel chair inside the tax story, a union local inside an
  * election result).
  */
-import { PEOPLE, ORGS, type Entity, type Org } from "@/data/people";
+import { PEOPLE, ORGS, GATHERINGS, type Entity, type Org } from "@/data/people";
 import { TIMELINE, LANES } from "@/data/timeline";
 import { MATTERS } from "@/data/accountability";
 import { PLANS, UNIQUE, WATCHLIST } from "@/data/plans";
@@ -55,6 +55,12 @@ const ALIASES: Record<string, string[]> = {
   "iatse-locals-839-animation-guild-700-80-west-coast-office": ["IATSE", "Local 700", "Animation Guild"],
   "burbankusd-watch": ["BurbankUSD Watch"],
   myburbank: ["myBurbank"],
+  "burbank-teachers-association": ["BTA"],
+  "california-apartment-association": ["CAA"],
+  "magnolia-park-merchants-association": ["MPMA"],
+  "burbank-temporary-aid-center-btac": ["BTAC", "Temporary Aid Center"],
+  "burbank-council-pta": ["Council PTA"],
+  "burbank-arts-education-foundation": ["BAEF", "Arts & Education Foundation"],
   "nick-schultz": ["Schultz"],
   "tamala-takahashi": ["Takahashi"],
   "nikki-perez": ["Perez"],
@@ -73,6 +79,8 @@ const ALIASES: Record<string, string[]> = {
 export const SUBJECTS: Subject[] = [
   ...PEOPLE.map((entity) => ({ kind: "person" as const, entity })),
   ...ORGS.map((entity) => ({ kind: "org" as const, entity })),
+  // Gatherings share the org dossier shape; their join path renders on /who.
+  ...GATHERINGS.map((entity) => ({ kind: "org" as const, entity })),
 ];
 
 export function subjectFor(slug: string): Subject | null {
@@ -84,9 +92,16 @@ function needlesFor(subject: Subject): string[] {
   return [subject.entity.name, ...(ALIASES[slug] ?? [])];
 }
 
-function hit(text: string, needles: string[]): boolean {
+export function hit(text: string, needles: string[]): boolean {
   const lower = text.toLowerCase();
-  return needles.some((n) => lower.includes(n.toLowerCase()));
+  return needles.some((n) => {
+    // A short all-caps acronym must match as a whole word, so "BTA" never
+    // matches "BTAC" or "obtain".
+    if (n.length <= 5 && n === n.toUpperCase()) {
+      return new RegExp(`\\b${n}\\b`, "i").test(text);
+    }
+    return lower.includes(n.toLowerCase());
+  });
 }
 
 /** Every dataset record that names this entity, with its own citation. */

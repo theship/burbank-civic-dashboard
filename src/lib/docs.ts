@@ -109,6 +109,13 @@ export const DOCS: DocMeta[] = [
       "Per-capita benchmarking against Glendale, Pasadena, Santa Monica, and Torrance from State Controller data: spending, police, debt (Burbank has $0 governmental bonded debt), pension funding ~75%, staffing ratios, turnout, and every tax rate — with the arithmetic shown.",
   },
   {
+    slug: "civic-actors",
+    file: "civic-actors.md",
+    title: "Civic Actors",
+    blurb:
+      "The organized voices and collective life of Burbank — who's organized on each side of housing, transit, and schools, the clubs and aid networks residents act through, and each group's public join path; judged against the published who-gets-named standard.",
+  },
+  {
     slug: "data-feeds",
     file: "data-feeds.md",
     title: "Live Data Feed Inventory",

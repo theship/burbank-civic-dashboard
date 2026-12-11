@@ -7,6 +7,7 @@
 import type { Meeting, NewsItem, Video, Outages } from "@/lib/feeds";
 import { TIMELINE, LANES, type TimelineEvent } from "@/data/timeline";
 import { RHYTHM, cycleEntryFor, type MonthEntry } from "@/data/calendar";
+import { LANE_VOICES, TOPIC_VOICES } from "@/data/people";
 
 const DAY = 86400000;
 const parse = (ymd: string) => Date.parse(`${ymd}T12:00:00Z`);
@@ -18,6 +19,8 @@ export type Contact = {
   /** mailto:, tel:, or https: */
   href: string;
   note?: string;
+  /** an organized voice, not an official channel — render the side label visibly */
+  voice?: boolean;
 };
 
 export type DocketItem = {
@@ -79,22 +82,42 @@ const BWP: Contact = {
   note: "(818) 238-3700 · outages and rates",
 };
 
+/**
+ * Organized voices (requirements §5, owner decision): after the official
+ * channels, a docket item also offers the groups organized around its issue,
+ * balanced where contested. Lane-wide voices live in LANE_VOICES; voices that
+ * only fit a topic are matched against the item's own text (TOPIC_VOICES) so
+ * a tenants-vs-owners pair never shows on a transit or airport item.
+ */
+function voicesFor(lane: keyof typeof LANES | undefined, text: string): Contact[] {
+  const out: Contact[] = [...((lane && LANE_VOICES[lane]) || [])];
+  for (const t of TOPIC_VOICES) {
+    if (new RegExp(t.pattern, "i").test(text)) out.push(...t.voices);
+  }
+  const seen = new Set<string>();
+  return out
+    .filter((v) => (seen.has(v.label) ? false : (seen.add(v.label), true)))
+    .slice(0, 2)
+    .map((v) => ({ ...v, voice: true }));
+}
+
 /** The right first calls for a meeting body or a timeline lane. */
-export function contactsFor(x: { body?: string; lane?: keyof typeof LANES }): Contact[] {
+export function contactsFor(x: { body?: string; lane?: keyof typeof LANES; text?: string }): Contact[] {
   const body = (x.body ?? "").toLowerCase();
-  if (body.includes("council")) return [ECOMMENT, COUNCIL];
-  if (body.includes("planning")) return [ECOMMENT, COMDEV];
-  if (body.includes("water and power") || body.includes("bwp")) return [ECOMMENT, BWP];
-  if (body) return [ECOMMENT, CLERK];
+  const voices = voicesFor(x.lane, x.text ?? "");
+  if (body.includes("council")) return [ECOMMENT, COUNCIL, ...voices];
+  if (body.includes("planning")) return [ECOMMENT, COMDEV, ...voices];
+  if (body.includes("water and power") || body.includes("bwp")) return [ECOMMENT, BWP, ...voices];
+  if (body) return [ECOMMENT, CLERK, ...voices];
   switch (x.lane) {
     case "money":
-      return [FINANCE, COUNCIL];
+      return [FINANCE, COUNCIL, ...voices];
     case "election":
-      return [CLERK, COUNCIL];
+      return [CLERK, COUNCIL, ...voices];
     case "plans":
-      return [COMDEV, COUNCIL];
+      return [COMDEV, COUNCIL, ...voices];
     case "accountability":
-      return [COUNCIL, CLERK];
+      return [COUNCIL, CLERK, ...voices];
     default:
       return [COUNCIL];
   }
@@ -138,7 +161,7 @@ export function composeBrief(args: {
       when: whenLabel(m.ymd, todayYmd),
       ymd: m.ymd,
       href: m.link,
-      contacts: contactsFor({ body: m.body }),
+      contacts: contactsFor({ body: m.body, text: m.body }),
     });
   }
   for (const e of TIMELINE) {
@@ -163,7 +186,7 @@ export function composeBrief(args: {
       href: e.src,
       lane: e.lane,
       key: e.key,
-      contacts: contactsFor({ lane: e.lane }),
+      contacts: contactsFor({ lane: e.lane, text: `${e.title} ${e.detail ?? ""}` }),
     });
   }
   docket.sort((a, b) => a.ymd.localeCompare(b.ymd));

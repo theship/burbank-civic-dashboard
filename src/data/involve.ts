@@ -33,7 +33,8 @@ export const LADDER = [
       { text: "Women/girls: Zonta Club of Burbank Area (won a 2025 anti-trafficking ordinance); Burbank BPW (2nd Thursdays)", url: "https://myburbank.com/category/clubs/zonta/" },
       { text: "Schools/arts: Burbank Arts & Education Foundation; Burbank Council PTA", url: "https://www.burbankchamber.org/product-page/burbank-arts-education-foundation" },
       { text: "LGBTQ+: PFLAG Burbank (2nd Mondays, YMCA Social Impact Center); watch for Burbank Pride's Family Pride in the Park", url: "https://pflag.org/chapter/pflag-burbank" },
-      { text: "Service/basic needs: BTAC (now under Home Again LA) and the Burbank Coordinating Council's Holiday Baskets (since 1933)", url: "https://www.btacburbank.org/" },
+      { text: "Service/basic needs: BTAC (now under Home Again LA) and the Burbank Coordinating Council's Holiday Baskets (since 1933)", url: "https://www.givegab.com/nonprofits/burbank-temporary-aid-center/opportunities/volunteer-with-the-burbank-temporary-aid-center" },
+      { text: "Emergency prep: Burbank CERT — the Fire Department's free resident training (spring and fall classes; registration first come, first served)", url: "https://www.burbankcert.org/" },
     ],
   },
   {

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SUBJECTS, subjectFor, slugify, mentionsFor, connectionsFor } from "@/lib/dossier";
 import { pillFor } from "@/lib/temporal";
-import { Panel, Src, FreshPill } from "@/components/ui";
+import { LinkifyText, Panel, Src, FreshPill } from "@/components/ui";
 
 export function generateStaticParams() {
   return SUBJECTS.map((s) => ({ slug: slugify(s.entity.name) }));
@@ -41,7 +41,10 @@ export default async function Dossier({ params }: { params: Promise<{ slug: stri
         </Link>
         <div className="flex flex-wrap items-baseline justify-between gap-2 mt-1">
           <h1 className="text-2xl font-bold tracking-tight">{e.name}</h1>
-          <Src href={e.src} label="primary source" />
+          <span className="flex items-baseline gap-3">
+            <Src href={e.src} label="primary source" />
+            {e.src2 && <Src href={e.src2} label="second source" />}
+          </span>
         </div>
         <p className="text-lede text-ink-2 mt-1 leading-relaxed">
           {subject.kind === "person" ? subject.entity.role : subject.entity.kind}
@@ -67,11 +70,29 @@ export default async function Dossier({ params }: { params: Promise<{ slug: stri
         <p className="text-sm text-ink-2 leading-relaxed">
           {subject.kind === "person" ? subject.entity.moved : subject.entity.what}
         </p>
-        {subject.kind === "person" && subject.entity.meet && (
+        {e.meet && (
           <p className="text-xs text-ink-3">
-            <span className="uppercase tracking-wider text-2xs">Where to encounter them:</span>{" "}
-            {subject.entity.meet}
+            <span className="uppercase tracking-wider text-2xs">
+              Where to encounter {subject.kind === "person" ? "them" : "it"}:
+            </span>{" "}
+            {e.meet}
           </p>
+        )}
+        {e.join && (
+          <p className="text-xs leading-snug">
+            <span className="uppercase tracking-wider text-2xs text-good">Join:</span>{" "}
+            <span className="text-ink-2"><LinkifyText text={e.join} /></span>
+          </p>
+        )}
+        {e.relations && e.relations.length > 0 && (
+          <div className="text-xs text-ink-2 flex flex-col gap-0.5">
+            {e.relations.map((r) => (
+              <p key={`${r.type}:${r.to}`} className="leading-snug">
+                <span className="uppercase tracking-wider text-2xs text-ink-3">{r.type.replace("_", " ")}:</span>{" "}
+                {r.to} <Src href={r.src} />
+              </p>
+            ))}
+          </div>
         )}
       </Panel>
 

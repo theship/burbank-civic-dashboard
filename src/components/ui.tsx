@@ -6,6 +6,30 @@ import { ClipButton } from "@/components/clip";
 /* ------------------------------------------------------------------ */
 /* Citation link — every sourced fact gets one.                        */
 /* ------------------------------------------------------------------ */
+/** Plain text with any http(s) URL rendered as a clickable link. */
+export function LinkifyText({ text }: { text: string }) {
+  const parts = text.split(/(https?:\/\/[^\s]+)/g);
+  return (
+    <>
+      {parts.map((part, i) =>
+        /^https?:\/\//.test(part) ? (
+          <a
+            key={i}
+            href={part}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link underline break-all hover:text-accent-hover"
+          >
+            {part.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+          </a>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
 export function Src({ href, label = "source" }: { href: string; label?: string }) {
   return (
     <a

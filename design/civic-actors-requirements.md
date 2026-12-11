@@ -116,7 +116,7 @@ pro-housing groups. One-sided coverage fails review.
   `design/who-gets-named.md`; likely home is under Trust, linked prominently
   from Who's Who. Placement lands in the dev plan.
 - **Daily brief**: `contactsFor` gains organized-voice contacts per lane
-  (owner decision, 2026-12-13) — a rent item also offers the tenants' and
+  (owner decision, 2026-12-11) — a rent item also offers the tenants' and
   apartment-owners' groups alongside the official channel. The exact routing
   lands in the dev plan.
 
@@ -140,7 +140,7 @@ standards applied by hand (and by the research subagents' briefs), enforced
 at review time, not runtime. Also out of scope: scraping, any non-GET network
 use, auto-updating actor data.
 
-## 8. Open questions — owner decisions (2026-12-13)
+## 8. Open questions — owner decisions (2026-12-11)
 
 1. **Gatherings as entries** — DECIDED: yes, online spaces are in for v1
    (public groups only, never personal profiles, join path required).
@@ -148,9 +148,9 @@ use, auto-updating actor data.
 3. **Who to call** — DECIDED: organized voices appear in the daily brief's
    contact routing (see §5).
 4. **Section naming** — DECIDED: "Organizers & gatherings" (owner approved
-   2026-12-13; "collaborators" rejected for vagueness and its bad second
+   2026-12-11; "collaborators" rejected for vagueness and its bad second
    meaning in political writing).
-5. **AI disclosure placement** — DECIDED (owner, 2026-12-13): the
+5. **AI disclosure placement** — DECIDED (owner, 2026-12-11): the
    AI-experiment disclosure ships on every page as a quiet footer paragraph,
    plus a first-visit dismissible banner (dismissal in localStorage). Built
    ahead of this feature; the full statement lives in the who-gets-named

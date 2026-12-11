@@ -158,7 +158,10 @@ export default async function Desk() {
                           className="text-2xs uppercase tracking-wider text-link hover:text-accent-hover"
                           title={c.note}
                         >
-                          ☎ {c.label}
+                          {c.voice ? "◈" : "☎"} {c.label}
+                          {c.voice && c.note && (
+                            <span className="text-ink-3 normal-case tracking-normal"> · {c.note}</span>
+                          )}
                         </a>
                       ))}
                       <ClipButton title={`${d.title} (${d.when})`} fragment="brief" source={d.href} compact />

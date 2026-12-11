@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * First-visit AI-experiment disclosure (owner decision 2026-12-13): every new
+ * First-visit AI-experiment disclosure (owner decision 2026-12-11): every new
  * reader sees it once, deliberately; after dismissal the permanent footer
  * paragraph carries the same statement. Dismissal lives in localStorage, like
  * clippings — if storage is blocked we show nothing rather than nag on every

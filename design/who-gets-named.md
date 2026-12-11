@@ -32,7 +32,7 @@ Being *mentioned* is not an act. Being *affected* is not an act. We never
 intend to name victims, bystanders, minors, or residents who simply live
 near something. When someone doesn't meet the standard, they're left out
 entirely rather than parked in some "unverified" list. An entry describes
-what a person has publicly done, never their biography.
+what a person has publicly done, never their private life.
 
 ## Groups get in easier than individuals — on purpose
 

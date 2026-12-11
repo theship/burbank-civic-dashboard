@@ -134,8 +134,13 @@ export default function Trust() {
           </li>
         </ol>
         <p className="text-sm text-ink-2 mt-1">
-          The full research corpus — fifteen cited documents — is readable at{" "}
+          The full research corpus — sixteen cited documents — is readable at{" "}
           <Link href="/research" className="text-link underline hover:text-accent-hover">The Files</Link>.
+          Who appears on Who&apos;s Who is governed by its own published
+          standard:{" "}
+          <Link href="/trust/who-gets-named" className="text-link underline hover:text-accent-hover">
+            who gets named here
+          </Link>.
         </p>
       </Panel>
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { composeBrief, contactsFor } from "./brief";
 import { pillFor } from "./temporal";
-import { slugify, subjectFor, mentionsFor } from "./dossier";
+import { hit, slugify, subjectFor, mentionsFor } from "./dossier";
 import { councilFor, REORG_YMD } from "@/data/government";
 import type { Meeting } from "./feeds";
 
@@ -61,6 +61,29 @@ describe("composeBrief", () => {
     expect(contactsFor({ body: "City Council Meeting" })[1].href).toContain("citycouncil");
     expect(contactsFor({ lane: "money" })[0].label).toBe("Financial Services");
   });
+
+  it("appends organized voices by topic and lane, balanced where contested", () => {
+    const rent = contactsFor({ lane: "plans", text: "Rent stabilization study session" }).map((c) => c.label);
+    expect(rent).toContain("Burbank Tenants Union");
+    expect(rent).toContain("California Apartment Association");
+    // a transit item never gets the housing pair
+    const brt = contactsFor({ lane: "plans", text: "BRT lane conversion on Olive Ave" });
+    expect(brt.some((c) => c.voice)).toBe(false);
+    // the election lane always offers both sides of the race's central issue
+    const el = contactsFor({ lane: "election", text: "Candidate filing opens" });
+    expect(el.filter((c) => c.voice)).toHaveLength(2);
+    // voices are flagged and capped at two
+    const busd = contactsFor({ lane: "money", text: "BUSD budget study session" }).filter((c) => c.voice);
+    expect(busd.length).toBeLessThanOrEqual(2);
+    // a bodyless, laneless item gets no voices
+    expect(contactsFor({})).toHaveLength(1);
+  });
+
+  it("matches short acronym aliases on word boundaries only", () => {
+    expect(hit("the HALA/BTAC merger", ["BTA"])).toBe(false);
+    expect(hit("funds obtained by the district", ["BTA"])).toBe(false);
+    expect(hit("the BTA asked for 9%", ["BTA"])).toBe(true);
+  });
 });
 
 describe("temporal pills", () => {
@@ -99,5 +122,13 @@ describe("dossiers", () => {
     expect(mentions.length).toBeGreaterThan(2);
     // the election-night timeline event must be among them
     expect(mentions.some((m) => m.where.startsWith("Timeline"))).toBe(true);
+  });
+
+  it("serves dossiers for judged civic-actor entries", () => {
+    expect(subjectFor("david-donahue")).not.toBeNull();
+    expect(subjectFor("burbank-teachers-association")).not.toBeNull();
+    expect(subjectFor("kiwanis-club-of-burbank")).not.toBeNull();
+    // an unadmitted slug gets no dossier
+    expect(subjectFor("some-unadmitted-person")).toBeNull();
   });
 });
