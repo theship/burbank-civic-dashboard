@@ -42,7 +42,7 @@ tag can't say it —
 
 ## 3. The admission rules (the heart of this)
 
-**Rule P — named individuals.** The public-actor admission rule from our
+**Rule P — people named.** The public-actor admission rule from our
 previous research, kept nearly verbatim: a person is admitted **only when a cited source documents a
 specific public civic act by that person** — the organizer on the flyer, the
 speaker in the council minutes, the byline, the quoted spokesperson, the
@@ -105,9 +105,9 @@ pro-housing groups. One-sided coverage fails review.
   `relations: {type, to, src}[]`. Existing `PEOPLE`/`ORGS` fold into one
   actors list with kinds (ORGS are already `org`).
 - **Who's Who page**: sectioned by role-awareness, not alphabet — *In
-  office* · *Organized voices* · *Community & collective actors* · *Media* —
-  with the existing tag filter working across all sections. Collective
-  entries show the join path as a first-class line.
+  office* · *Organized voices* · *Organizers & gatherings* (name pending §8.4)
+  · *Media* — with the existing tag filter working across all sections.
+  Collective entries show the join path as a first-class line.
 - **Dossiers**: new entries get `/who/[slug]` pages automatically (the
   mention index and connection graph already compute from data). Typed
   relations render on the dossier when present.
@@ -115,9 +115,10 @@ pro-housing groups. One-sided coverage fails review.
   admission rules are a selling point, not internal policy. Draft copy is in
   `design/who-gets-named.md`; likely home is under Trust, linked prominently
   from Who's Who. Placement lands in the dev plan.
-- **Daily brief**: unchanged for now, except `contactsFor` *may* gain
-  organized-voice contacts per lane later — that's the dev-plan discussion,
-  not this doc.
+- **Daily brief**: `contactsFor` gains organized-voice contacts per lane
+  (owner decision, 2026-12-13) — a rent item also offers the tenants' and
+  apartment-owners' groups alongside the official channel. The exact routing
+  lands in the dev plan.
 
 ## 6. Guardrails (hard — this project's rules plus our pilots' privacy standard)
 
@@ -139,14 +140,13 @@ standards applied by hand (and by the research subagents' briefs), enforced
 at review time, not runtime. Also out of scope: scraping, any non-GET network
 use, auto-updating actor data.
 
-## 8. Open questions for the owner
+## 8. Open questions — owner decisions (2026-12-13)
 
-1. **Gatherings as entries** — include online spaces (public Facebook/Nextdoor
-   groups) alongside physical ones, or physical/recurring-meeting only for v1?
-2. **Role vocabulary** — keep all eight roles, or trim (e.g. drop `funder`
-   until a cited funder entry exists)?
-3. **Who to call** — should organized voices appear in the daily brief's
-   contact routing (e.g. a rent item also offers the tenants' union and the
-   apartment association), or stay on Who's Who/dossiers for v1?
-4. **Section naming** — "Community & collective actors" is a placeholder;
-   the designer may want the house voice here.
+1. **Gatherings as entries** — DECIDED: yes, online spaces are in for v1
+   (public groups only, never personal profiles, join path required).
+2. **Role vocabulary** — DECIDED: keep all eight roles.
+3. **Who to call** — DECIDED: organized voices appear in the daily brief's
+   contact routing (see §5).
+4. **Section naming** — OPEN: owner prefers replacing "collective actors";
+   candidates are "Collaborators" or "Organizers". Recommendation pending
+   discussion; current draft uses "Organizers & gatherings".

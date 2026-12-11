@@ -7,6 +7,11 @@ its own page under Trust, linked from Who's Who ("who gets named here →").
 
 ---
 
+**About this experiment.** This site is an experiment in using AI for social
+good. We fully intend to do no harm. At the same time, we can't guarantee
+that a frontier AI model will perform consistently according to our
+guidelines. If you'd like to discuss this, please contact us.
+
 Who's Who maps the people and groups who *move* things in Burbank — not
 only officials, but also not everyone who appears in the news. That's a
 deliberate standard, and since it decides who gets named on a public site,
