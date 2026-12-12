@@ -136,6 +136,14 @@ export default function Help() {
             link to the document it came from, and ＋ Clip collects it for export.
           </p>
           <p>
+            <strong className="text-ink">The data stays fresh on its own.</strong> Live feeds (meetings, news,
+            outages) refresh every few minutes, and the curated research is usually updated nightly, with
+            every change dated and cited. Your own data is a different matter entirely: clippings stay on
+            your device unless you choose to sync them, and{" "}
+            <Link href="/trust/your-data" className="text-link underline">your data, explained</Link>{" "}
+            spells out what this site collects and what it never does.
+          </p>
+          <p>
             <strong className="text-ink">You&apos;re the principal here.</strong> Everything is built to end in an
             action: a meeting to attend, an office to contact, a document to cite.
           </p>

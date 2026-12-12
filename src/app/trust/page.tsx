@@ -151,6 +151,10 @@ export default function Trust() {
           standard:{" "}
           <Link href="/trust/who-gets-named" className="text-link underline hover:text-accent-hover">
             who gets named here
+          </Link>. What the site collects about you, and what it never
+          does, is spelled out at{" "}
+          <Link href="/trust/your-data" className="text-link underline hover:text-accent-hover">
+            your data
           </Link>.
         </p>
       </Panel>

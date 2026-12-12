@@ -90,6 +90,20 @@ export function AccountSync() {
           .upsert(rows, { onConflict: "session_id,client_id" });
         if (e2) throw e2;
       }
+      // Saving is a snapshot: rows you deleted locally leave the account
+      // too, as the your-data policy promises. Stale rows are matched by
+      // their uuid, so odd characters in client ids can't break the filter.
+      const keep = new Set(local.items.map((c) => c.id));
+      const { data: remote, error: e3 } = await supabase
+        .from("clippings")
+        .select("id, client_id")
+        .eq("session_id", sess.id);
+      if (e3) throw e3;
+      const stale = (remote ?? []).filter((r) => !keep.has(r.client_id as string)).map((r) => r.id as string);
+      if (stale.length > 0) {
+        const { error: e4 } = await supabase.from("clippings").delete().in("id", stale);
+        if (e4) throw e4;
+      }
       setStatus(`Saved — “${local.session}” is in your account.`);
       void refreshSessions();
     } catch {
@@ -137,6 +151,27 @@ export function AccountSync() {
     setStatus(`Resumed “${s.name}” (${items.length} clipping${items.length === 1 ? "" : "s"}).`);
   }
 
+  async function deleteRemote(s: RemoteSession) {
+    const supabase = getSupabase();
+    if (!supabase) return;
+    if (
+      !window.confirm(
+        `Delete “${s.name}” (${s.count} clipping${s.count === 1 ? "" : "s"}) from your account? Anything on this device stays; the account copy is gone for good.`,
+      )
+    )
+      return;
+    setPending(true);
+    setStatus(`Deleting “${s.name}” from your account…`);
+    const { error } = await supabase.from("research_sessions").delete().eq("id", s.id);
+    setPending(false);
+    if (error) {
+      setStatus("Couldn't delete that session — it is still in your account.");
+      return;
+    }
+    setStatus(`Deleted — “${s.name}” is no longer in your account.`);
+    void refreshSessions();
+  }
+
   if (!supabaseConfigured) return null;
 
   return (
@@ -160,14 +195,24 @@ export function AccountSync() {
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="text-2xs uppercase tracking-wider text-ink-3">Resume</span>
               {sessions.map((s) => (
-                <button
-                  key={s.id}
-                  onClick={() => loadDown(s)}
-                  disabled={pending}
-                  className="text-xs text-link hover:text-accent-hover underline decoration-link/30 underline-offset-2 disabled:opacity-50"
-                >
-                  {s.name} ({s.count})
-                </button>
+                <span key={s.id} className="inline-flex items-baseline gap-1">
+                  <button
+                    onClick={() => loadDown(s)}
+                    disabled={pending}
+                    className="text-xs text-link hover:text-accent-hover underline decoration-link/30 underline-offset-2 disabled:opacity-50"
+                  >
+                    {s.name} ({s.count})
+                  </button>
+                  <button
+                    onClick={() => deleteRemote(s)}
+                    disabled={pending}
+                    aria-label={`Delete ${s.name} from your account`}
+                    title="Delete this session from your account"
+                    className="text-2xs text-ink-3 hover:text-warning disabled:opacity-50"
+                  >
+                    ✕
+                  </button>
+                </span>
               ))}
             </div>
           )}

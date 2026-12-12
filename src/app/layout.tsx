@@ -31,6 +31,7 @@ const FOOTER_NAV = [
   { href: "/who", label: "Who's who" },
   { href: "/get-involved", label: "Get involved" },
   { href: "/trust", label: "Data & method" },
+  { href: "/trust/your-data", label: "Your data" },
   { href: "/clippings", label: "Your clippings" },
   { href: "/help", label: "Help" },
 ];

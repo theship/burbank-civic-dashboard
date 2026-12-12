@@ -134,6 +134,13 @@ export default function Login() {
           An account carries your research — named clipping sessions, synced so
           you can resume on any device. Private to your account.
         </p>
+        <p className="text-xs text-ink-3 mt-2">
+          What we collect, and what we never do:{" "}
+          <Link href="/trust/your-data" className="underline hover:text-accent-hover">
+            your data, explained
+          </Link>
+          .
+        </p>
       </div>
       <Suspense>
         <LoginBody />
