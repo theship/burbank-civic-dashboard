@@ -137,13 +137,15 @@ export default function Trust() {
             Every research document ends with a dated Revisions section and
             links its own line-by-line commit history on GitHub, and each
             dataset&apos;s dateline above is bumped by the run that touches
-            it. Besides event-driven updates, a quarterly re-verification
-            pass re-fetches every entry&apos;s cited source and flags what
-            has gone stale.
+            it. A nightly automated run re-verifies the oldest citations on
+            rotation (every entry roughly quarterly) and records itself in
+            the changelog; anything touching a named person or group waits
+            for human review first — the pipeline is spelled out in the
+            research library&apos;s &quot;How This Site Updates Itself.&quot;
           </li>
         </ol>
         <p className="text-sm text-ink-2 mt-1">
-          The full research corpus — sixteen cited documents — is readable at{" "}
+          The full research corpus — sixteen cited documents, plus the pipeline explainer and a dated changelog — is readable at{" "}
           <Link href="/research" className="text-link underline hover:text-accent-hover">The Files</Link>.
           Who appears on Who&apos;s Who is governed by its own published
           standard:{" "}

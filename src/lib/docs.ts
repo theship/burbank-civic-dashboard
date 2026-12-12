@@ -119,6 +119,20 @@ export const DOCS: DocMeta[] = [
       "The organized voices and collective life of Burbank — who's organized on each side of housing, transit, and schools, the clubs and aid networks residents act through, and each group's public join path; judged against the published who-gets-named standard.",
   },
   {
+    slug: "operations",
+    file: "operations.md",
+    title: "How This Site Updates Itself",
+    blurb:
+      "The whole pipeline, inspectable: the three data stores, the nightly automated run and its two tiers, the judge and adversarial reviewer that gate changes to named people, what never changes silently, and the end-to-end audit trail.",
+  },
+  {
+    slug: "changelog",
+    file: "changelog.md",
+    title: "Changelog",
+    blurb:
+      "One dated entry per run that changed the research, newest first — what was added, re-verified, corrected, or proposed, with links to the detail.",
+  },
+  {
     slug: "data-feeds",
     file: "data-feeds.md",
     title: "Live Data Feed Inventory",

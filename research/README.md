@@ -22,10 +22,16 @@ The research is versioned in three layers, from coarse to fine:
 **Cadence.** Live feeds (meetings, news, outages, election nights) refresh
 themselves every 15–30 minutes. The curated research updates in two ways:
 event-driven runs when something lands (an election is certified, a budget
-adopted, a major vote taken), and a **quarterly re-verification pass** that
-re-fetches every entry's cited source, flags dead links, and flags entries
-whose newest evidence has gone stale. Entries that fail re-verification are
-corrected or removed, with a dated revision line.
+adopted, a major vote taken), and a **nightly automated run**
+([design/nightly-run.md](../design/nightly-run.md)) that records documented
+events, re-verifies the ~3 stalest citations per night (full rotation
+roughly quarterly), and appends to [changelog.md](changelog.md). Mechanical
+freshness lands directly; anything touching a named person or group goes
+through a judge and an independent adversarial reviewer, then a pull
+request the owner approves. Who's Who is additive by default: a test-
+enforced roster manifest means no entry disappears without a dated, cited
+removal record, and the civic calendar's year wheel is a stable layer no
+automated run edits.
 
 ## The documents
 
