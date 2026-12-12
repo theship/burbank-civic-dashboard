@@ -43,7 +43,7 @@ export function AiNoteBanner() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-ink-2">
         <p className="min-w-0">
           This site is an experiment in using AI for social good. We fully
-          intend to do no harm, and we can&apos;t guarantee that a frontier AI
+          intend to do no harm, but we can&apos;t guarantee that a frontier AI
           model will perform consistently according to our guidelines.{" "}
           <Link href="/trust" className="underline hover:text-accent-hover">
             Read how we work

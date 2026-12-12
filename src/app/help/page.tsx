@@ -138,10 +138,14 @@ export default function Help() {
           <p>
             <strong className="text-ink">The data stays fresh on its own.</strong> Live feeds (meetings, news,
             outages) refresh every few minutes, and the curated research is usually updated nightly, with
-            every change dated and cited. Your own data is a different matter entirely: clippings stay on
-            your device unless you choose to sync them, and{" "}
-            <Link href="/trust/your-data" className="text-link underline">your data, explained</Link>{" "}
-            spells out what this site collects and what it never does.
+            every change dated and cited.
+          </p>
+          <p>
+            <strong className="text-ink">Your data is yours.</strong> Reading needs no account and is never
+            tracked — no analytics, no third-party scripts. Clippings stay on your device; an account,
+            which is invitation-only, exists solely to sync them. The policy in full — what this site
+            collects, what it never does, and the controls you hold — is{" "}
+            <Link href="/trust/your-data" className="text-link underline">your data, explained</Link>.
           </p>
           <p>
             <strong className="text-ink">You&apos;re the principal here.</strong> Everything is built to end in an
