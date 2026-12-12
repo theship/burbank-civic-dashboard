@@ -80,6 +80,17 @@ or prompt, adds dependencies, touches secrets, emails anyone, or posts
 anywhere. Its outputs are Tier A commits, at most one Tier B pull
 request, and its own session log.
 
+## Environment requirements
+
+The run verifies by fetching, so its cloud environment must allow
+outbound HTTPS reads. The feed hosts are fixed (burbank.granicus.com,
+myburbank.com, results.lavote.gov, burbankwaterandpower.com,
+api.weather.gov, burbankca.gov), but re-verification follows each
+entry's own citation, which can point at any public host — so the
+environment needs broad read access, not a short allowlist. A run that
+cannot fetch skips the night and says so, as the first test run did on
+December 11, 2026.
+
 ## Conventions
 
 - Tier A commit messages start `nightly:` and name what moved and what
