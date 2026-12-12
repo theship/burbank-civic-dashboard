@@ -25,10 +25,11 @@ A person appears here only when a cited source documents a specific public
 civic act by that person: they spoke at the podium, testified, filed the
 petition, organized the meeting, founded the group, signed the ordinance,
 published the report, ran for the seat. That includes the organizer named
-on the flyer, the byline on the op-ed, and the quoted spokesperson in the
-article.
+on the flyer and the byline on the op-ed.
 
-Being *mentioned* is not an act. Being *affected* is not an act. We never
+Being *mentioned* is not an act. Being *quoted* is not an act either: even
+a spokesperson enters only when a source documents them doing something,
+not merely saying something. Being *affected* is not an act. We never
 intend to name victims, bystanders, minors, or residents who simply live
 near something. When someone doesn't meet the standard, they're left out
 entirely rather than parked in some "unverified" list. An entry describes

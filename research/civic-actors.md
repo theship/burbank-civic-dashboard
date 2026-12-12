@@ -117,13 +117,14 @@ entertainment, environmental groups, neighborhood associations and HOAs, and
 the city-budget lane (where the only organized voice found is the Chamber).
 These are open lanes for the next run.
 
-## An open editorial question
+## A rule made stricter
 
-The published standard admits "the quoted spokesperson," while the research
-rules used here treated a quote alone as insufficient and required a
-documented act. This run applied the stricter reading: nobody was admitted on
-a quotation alone. The two wordings should be reconciled; until then, the
-stricter rule governs.
+An earlier draft of the published standard admitted "the quoted
+spokesperson," while the research rules used here treated a quote alone as
+insufficient and required a documented act. This run applied the stricter
+reading — nobody was admitted on a quotation alone — and on December 11,
+2026 the project adopted it as the standard: being quoted is not an act,
+and the public standard now says so.
 
 ---
 

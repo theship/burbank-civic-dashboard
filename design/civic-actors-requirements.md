@@ -45,8 +45,9 @@ tag can't say it —
 **Rule P — people named.** The public-actor admission rule from our
 previous research, kept nearly verbatim: a person is admitted **only when a cited source documents a
 specific public civic act by that person** — the organizer on the flyer, the
-speaker in the council minutes, the byline, the quoted spokesperson, the
-petition filer. The test for "act" is the act-verb standard those pilots
+speaker in the council minutes, the byline, the petition filer. A quotation
+alone is not an act: even a spokesperson is admitted only on a documented
+act, not on being quoted (owner decision, 2026-12-11). The test for "act" is the act-verb standard those pilots
 settled on: spoke /
 testified / voted / filed / petitioned / organized / convened / chaired /
 elected / sponsored / introduced / published / presented / sued / led /

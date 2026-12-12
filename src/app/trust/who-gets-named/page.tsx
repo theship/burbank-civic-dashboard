@@ -48,12 +48,15 @@ export default function WhoGetsNamed() {
             public civic act by that person: they spoke at the podium,
             testified, filed the petition, organized the meeting, founded the
             group, signed the ordinance, published the report, ran for the
-            seat. That includes the organizer named on the flyer, the byline on
-            the op-ed, and the quoted spokesperson in the article.
+            seat. That includes the organizer named on the flyer and the byline
+            on the op-ed.
           </p>
           <p>
-            Being <em>mentioned</em> is not an act. Being <em>affected</em> is
-            not an act. We never intend to name victims, bystanders, minors, or
+            Being <em>mentioned</em> is not an act. Being <em>quoted</em> is
+            not an act either: even a spokesperson enters only when a source
+            documents them doing something, not merely saying something. Being{" "}
+            <em>affected</em> is not an act. We never intend to name victims,
+            bystanders, minors, or
             residents who simply live near something. When someone doesn&apos;t
             meet the standard, they&apos;re left out entirely rather than parked
             in some &quot;unverified&quot; list. An entry describes what a
