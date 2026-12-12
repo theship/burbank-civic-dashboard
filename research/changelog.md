@@ -18,6 +18,13 @@ what never changes — is explained in [operations.md](operations.md).
 - Introduced research versioning: dated Revisions sections in every
   document, per-document history links, dataset datelines bumped by the
   run that touches them, and the `research-2026-12-11` tag.
+- Stood up the nightly automated run (two tiers, judge and adversarial
+  reviewer for anything touching a named person, changelog duty) and shook
+  it down with three test runs; its citation sweep found two dead links,
+  both repaired the same evening with re-verified sources (Alissandra
+  Valdez's profile now cited to its archived copy; Shanna Warren's role
+  cited to the club's own staff page). The sweep's results seed
+  verification-log.json, which drives the run's re-verification rotation.
 - Introduced the additive-roster guardrail: all 57 Who's Who names are
   registered in a manifest, and removing any entry now requires a dated,
   cited removal record. The year's civic calendar ("the turning wheel")

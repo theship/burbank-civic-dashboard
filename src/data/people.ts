@@ -200,7 +200,7 @@ export const PEOPLE: Entity[] = [
     tags: ["Tenants", "Organizing"],
     moved: "Co-founded the decade's most consequential grassroots group — 'instrumental in passing the first renter protection ordinance in the city's history' (New Leaders Council profile).",
     meet: "BTU general meetings (Action Network signup).",
-    src: "https://newleaderscouncil.org/fellow/alissandra-valdez-2024-nlc-los-angeles-fellow",
+    src: "http://web.archive.org/web/20240416104044/https://www.newleaderscouncil.org/fellow/alissandra-valdez-2024-nlc-los-angeles-fellow/",
   },
   {
     name: "Nancy Klein",
@@ -234,9 +234,10 @@ export const PEOPLE: Entity[] = [
     roles: ["advocacy", "organizer"],
     role: "CEO, Boys & Girls Club of Burbank and Greater East Valley",
     tags: ["Nonprofits", "Youth"],
-    moved: "3,900+ youth served daily across ~31 sites; the WB-backlot 30th-anniversary gala shows the studio-nonprofit relationship lane.",
+    moved: "She has led the club for over a decade — already CEO at its 19th annual gala in 2014, which raised over $175,000 — serving Burbank and Greater East Valley youth during out-of-school hours through its main club and school-site programs.",
     meet: "BGC galas and volunteer programs.",
-    src: "https://www.burbankchamber.org/product-page/boys-and-girls-club-of-burbank",
+    src: "https://bgcburbank.org/main-club-staff/",
+    src2: "https://myburbank.com/boys-and-girls-club-of-burbank-raise-over-175-000-at-19th-gala-event/",
   },
   {
     name: "Tracy Tabb",

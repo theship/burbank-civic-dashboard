@@ -1,0 +1,229 @@
+{
+  "_note": "Citation verification ledger (design/nightly-run.md). The nightly run re-verifies the entries whose 'last' date is oldest among status 'ok', updates their date, and records changes. 'blocked' hosts sit behind bot walls (burbankca.gov and others per research/data-feeds.md): the run never tries to get past a bot wall; those citations are re-verified by a person, via the citizen-access paths data-feeds.md documents. 'dead' means the URL 404s and the entry needs a human-reviewed fix.",
+  "entries": {
+    "http://web.archive.org/web/20240416104044/https://www.newleaderscouncil.org/fellow/alissandra-valdez-2024-nlc-los-angeles-fellow/": {
+      "last": "2026-12-11",
+      "status": "ok"
+    },
+    "https://a44.asmdc.org/": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://actionnetwork.org/groups/burbank-tenants-union": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://animationguild.org/": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://bgcburbank.org/main-club-staff/": {
+      "last": "2026-12-11",
+      "status": "ok"
+    },
+    "https://burbank.civictracker.app/elections/2026/committees/csi_4cbb21b3ac2a444c/": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://burbank.civictracker.app/elections/2026/races/city-council/": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://burbank.civictracker.app/elections/committees/csi_12ab899b51cd3fd5/": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://caanet.org/city/burbank/": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://californiadsa.org/news/burbank-council-race-2024": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://la.streetsblog.org/2025/11/17/this-week-in-livable-streets-476": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://la.streetsblog.org/2026/06/11/guest-editorial-burbank-voters-approved-transit-why-is-city-hall-still-fighting-it": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://lamag.com/news/the-first-annual-burbank-family-pride/": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://mediacitygroove.com/about/": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://members.aagla.org/news/editorial-news-alert-burbank-moves-forward-with-rent-caps-and-other-damaging-policies": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://myburbank.com/": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://myburbank.com/?p=123708": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://myburbank.com/?p=132560": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://myburbank.com/?p=136106": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://myburbank.com/?p=157732": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://myburbank.com/boys-and-girls-club-of-burbank-raise-over-175-000-at-19th-gala-event/": {
+      "last": "2026-12-11",
+      "status": "ok"
+    },
+    "https://myburbank.com/burbank-students-shine-at-council-pta-reflections-ceremony-celebrating-creativity-and-belonging/": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://realtorparty.realtor/homepage/success-story/burbank-association-of-realtors-defeats-threat-of-extreme-rent-control": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://results.lavote.gov/text-results/4348": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://sites.google.com/view/brtforburbank/home": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://sites.google.com/view/indivisibleca27/stop-avelo-burbank": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://visitburbank.com/about-visit-burbank/": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://walkbikeburbank.org/?p=1840": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://www.burbankca.gov/christopher-rizzotti": {
+      "last": "2026-12-12",
+      "status": "blocked"
+    },
+    "https://www.burbankca.gov/documents/d/city-clerks-office/southerland_candidate-statement-2026": {
+      "last": "2026-12-12",
+      "status": "blocked"
+    },
+    "https://www.burbankca.gov/documents/d/city-clerks-office/van-gorder_candidate-statement-2026": {
+      "last": "2026-12-12",
+      "status": "blocked"
+    },
+    "https://www.burbankca.gov/documents/d/financial-services/acfr-2025": {
+      "last": "2026-12-12",
+      "status": "blocked"
+    },
+    "https://www.burbankca.gov/executive-team": {
+      "last": "2026-12-12",
+      "status": "blocked"
+    },
+    "https://www.burbankca.gov/konstantine-anthony": {
+      "last": "2026-12-12",
+      "status": "blocked"
+    },
+    "https://www.burbankca.gov/newsroom": {
+      "last": "2026-12-12",
+      "status": "blocked"
+    },
+    "https://www.burbankca.gov/nikki-perez": {
+      "last": "2026-12-12",
+      "status": "blocked"
+    },
+    "https://www.burbankca.gov/tamala-takahashi": {
+      "last": "2026-12-12",
+      "status": "blocked"
+    },
+    "https://www.burbankca.gov/web/community-development/economic-development": {
+      "last": "2026-12-12",
+      "status": "blocked"
+    },
+    "https://www.burbankchamber.org/": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://www.burbankchamber.org/boardofdirectors": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://www.burbankfairhousing.com/": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://www.burbankhistoricalsoc.org/public-events": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://www.burbankkiwanis.org/about-us/": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://www.burbanknoonrotary.org": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://www.burbanktenants.com/city-council-candidates-26": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://www.burbankusd.org/": {
+      "last": "2026-12-12",
+      "status": "blocked"
+    },
+    "https://www.burbankwaterandpower.com/": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://www.cta.org/educator/posts/burbank-site-structures-that-build-power": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://www.givegab.com/nonprofits/burbank-temporary-aid-center/opportunities/volunteer-with-the-burbank-temporary-aid-center": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://www.globest.com/2025/07/10/downtown-burbanks-entertainment-surge-attracting-housing-developments": {
+      "last": "2026-12-12",
+      "status": "blocked"
+    },
+    "https://www.hcd.ca.gov/community-development/housing-element/docs/lanburbank2nddraftout020122.pdf": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://www.lawa.org/news-releases/2020/vny-news-release-005": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://www.providence.org/locations/saint-joseph-medical-center": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://www.visitmagnoliapark.com/merchants": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://www.yimbylaw.org/press/burbank-lawsuit": {
+      "last": "2026-12-12",
+      "status": "ok"
+    },
+    "https://yimbyaction.org/candidates/mike-van-gorder": {
+      "last": "2026-12-12",
+      "status": "ok"
+    }
+  }
+}

@@ -11,9 +11,20 @@ points here, and this file governs when they disagree.
 
 **Tier A — mechanical freshness, committed to `main` directly:**
 
-- Re-verify the cited `src` of the ~3 entries whose evidence is oldest
-  (full rotation across all entries roughly every quarter). Dead links
-  and stale claims are corrected in place with a dated revision line.
+- Re-verify ~3 citations per night, picked from
+  `research/verification-log.json`: the URLs whose `last` date is oldest
+  among status `ok` (full rotation roughly quarterly). Update their
+  ledger dates. Dead links and stale claims are corrected in place with
+  a dated revision line; a dead link whose entry text would have to
+  change is Tier B.
+- **Bot walls are respected, not beaten.** A host that challenges
+  automated clients (burbankca.gov and others listed in
+  research/data-feeds.md) is marked `blocked` in the ledger and left for
+  a person to verify via the documented citizen-access paths. Blocked is
+  not dead: the citation stands.
+- One stuck duty never cancels the rest: if re-verification is blocked,
+  the feed scan and timeline work still happen, and the changelog entry
+  says what was skipped and why.
 - Bump `asOf` in `src/lib/temporal.ts` for each touched dataset.
 - Timeline entries for documented events that happened (a vote taken, an
   item docketed, a result certified), each with a source fetched during
