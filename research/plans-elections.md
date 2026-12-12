@@ -181,3 +181,11 @@ Measures CC and CD stemmed from the city's **February 23, 2026 settlement of a 2
 **Mobility & sustainability:** [Metro NoHo–Pasadena BRT](https://www.metro.net/projects/noho-pasadena-corridor/) · [Streetsblog LA — BRT groundbreaking](https://la.streetsblog.org/2026/05/28/metro-breaks-ground-on-north-hollywood-to-pasadena-bus-rapid-transit-line) · [City BRT litigation update](https://www.burbankca.gov/newsroom/-/newsdetail/20124/city-of-burbank-provides-update-on-metro-bus-rapid-transit) · [Metro Antelope Valley Line program](https://www.metro.net/projects/avl/) · [Metrolink SCORE Burbank](https://metrolinktrains.com/about/agency/score/burbank-project/) · [City Complete Streets Plan](https://burbankca.gov/web/community-development/complete-streets-plan) · [Safer Streets Burbank](https://www.burbankca.gov/web/community-development/safer-streets-burbank) · [BurbankBus COA](https://www.burbankca.gov/web/community-development/burbankbusCOA) · [BWP 2040 zero-carbon goal](https://www.burbankwaterandpower.com/power-content-information) · [City climate action / GGRP page](https://www.burbankca.gov/web/community-development/climate-action-plan) · [GGRP Update (SCH 2022030297)](https://ceqanet.lci.ca.gov/2022030297) · [City SB 1383 page](https://burbankca.gov/web/public-works/sb1383)
 
 **Goals & economy:** [Council Priority Action Plan (June 2025)](https://www.burbankca.gov/documents/d/city-managers-office/20250602-council-priority-action-plan-final-001) · [City Council Goals](https://www.burbankca.gov/web/city-managers-office/city-council-goals) · [Economic Development Division](https://www.burbankca.gov/web/community-development/economic-development) · [2024–2028 Economic Development Strategic Plan](https://www.burbankca.gov/documents/d/city-clerks-office/att3-burbank-2024-2028-economic-development-strategic-plan) · [ICSC — recruiting beyond the studios](https://icsc.com/news-and-views/icsc-exchange/burbank-is-recruiting-businesses-beyond-tv-and-movie-studios)
+
+## Revisions
+
+A dated record of substantive changes to this document; the full
+line-by-line history is the file's commit log on GitHub, linked at the
+top of this page.
+
+- **December 4, 2026** — initial public snapshot.

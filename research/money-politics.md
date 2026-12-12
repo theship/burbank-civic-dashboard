@@ -194,3 +194,11 @@ Filed **four Form 496 independent-expenditure reports in Burbank totaling $18,06
 **Press:** [myBurbank — Civic Tracker introduction (Oct 23, 2026)](https://myburbank.com/civic-tracker-offers-look-at-the-money-behind-burbanks-city-council-campaigns/) · [myBurbank — 2022 money roundup](https://myburbank.com/candidates-report-money-raised-and-spent-with-a-week-to-go-before-election/) · [Burbank Leader — "New PAC Enters Burbank Rent Debate" (Sept 2025)](https://outlooknewspapers.com/burbankleader/news/new-pac-enters-burbank-rent-debate-ahead-of-key-city-council-meeting/article_72f14a8c-edf7-41ea-ae69-c3054eee49ed.html) · [Burbank Leader — "PACs Raise $630,000…" (Oct 2024)](https://outlooknewspapers.com/burbankleader/news/pacs-raise-630-000-to-influence-burbanks-election-boost-wilke-and-rizzotti/article_e46cae4e-87f2-11ef-89af-37329fd22810.html) · [LAist — DSA wins (Nov 12, 2026)](https://laist.com/news/politics/democratic-socialists-of-america-candidates-are-winning-big-in-southern-california)
 
 **Self-published / advocacy:** [davidforburbank.com endorsements](https://davidforburbank.com/endorsements) · [CAA on Measure RC](https://caanet.org/caa-defeats-rent-control-in-burbank/) · [REALTOR Party on Measure RC](https://realtorparty.realtor/homepage/success-story/burbank-association-of-realtors-defeats-threat-of-extreme-rent-control) · [Ballotpedia — Measure RC](https://ballotpedia.org/Burbank,_California,_Measure_RC,_Rent_Control_Ordinance_(November_2020))
+
+## Revisions
+
+A dated record of substantive changes to this document; the full
+line-by-line history is the file's commit log on GitHub, linked at the
+top of this page.
+
+- **December 4, 2026** — initial public snapshot.

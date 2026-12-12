@@ -248,3 +248,11 @@ Ranked by leverage over jobs, tax base, land, and agenda-setting, as of December
 ---
 
 *Compiled 2026-12-04 from public web sources, with city PDFs read via Internet Archive captures of burbankca.gov URLs. Nothing here is investment advice; ownership entities change — verify against current LA County Assessor/Recorder records before relying on any ownership claim.*
+
+## Revisions
+
+A dated record of substantive changes to this document; the full
+line-by-line history is the file's commit log on GitHub, linked at the
+top of this page.
+
+- **December 4, 2026** — initial public snapshot.

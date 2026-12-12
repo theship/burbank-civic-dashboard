@@ -171,3 +171,11 @@ Board during 2026 (five trustee areas): **Abby Pontzer Kamkar** (president, Jan.
 13. **Superintendent: Dr. Thomas McCoy since July 1, 2026** (4-year contract approved Mar. 26, 2026; Paramo resigned June 5, 2025; Macias interim 2025-26) — https://www.fcmat.org/PublicationsReports/burbank-usd-fhra-final-report.pdf
 14. **Measure ABC (Nov. 5, 2024): $458,205,000 school facilities bond PASSED 63.68%–36.32%** (29,199–16,656; 55% needed; no money for salaries) — https://results.lavote.gov/text-results/4324
 15. **Next hard data point: 2026-27 first interim report, due to the board by Dec. 15, 2026** (first test of whether the $6M cut plan holds) — statutory timeline per Ed. Code 42130-42131: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=EDC&sectionNum=42130
+
+## Revisions
+
+A dated record of substantive changes to this document; the full
+line-by-line history is the file's commit log on GitHub, linked at the
+top of this page.
+
+- **December 4, 2026** — initial public snapshot.

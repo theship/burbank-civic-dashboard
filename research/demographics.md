@@ -224,3 +224,11 @@ Each line: metric — value (year/basis) — source.
 - [Ballotpedia: Measure RC (Nov 2020)](https://ballotpedia.org/Burbank,_California,_Measure_RC,_Rent_Control_Ordinance_(November_2020))
 
 **Cross-references in this corpus:** civic-ecosystem.md (Tenants Union, DSA-LA), plans-elections.md (Housing Element, RHNA 8,772, Nov 2026 results), finances.md (ballot-measure history), history.md (sundown-town history), data-feeds.md (which city feeds block bots and the workarounds).
+
+## Revisions
+
+A dated record of substantive changes to this document; the full
+line-by-line history is the file's commit log on GitHub, linked at the
+top of this page.
+
+- **December 4, 2026** — initial public snapshot.

@@ -2,7 +2,30 @@
 
 Deep-dive research on Burbank, California — its government, finances, plans, civic ecosystem, and community life — compiled to drive a public dashboard ("state of the government") and a get-involved guide.
 
-**Researched: December 4, 2026.** All documents cite sources inline, preferring primary sources (city documents, county election results, agency filings). Claims that could not be verified are marked **(unverified)** in place — nothing is invented to fill gaps.
+**Researched: December 4, 2026; revised in dated runs since.** All documents cite sources inline, preferring primary sources (city documents, county election results, agency filings). Claims that could not be verified are marked **(unverified)** in place — nothing is invented to fill gaps.
+
+## Versioning
+
+The research is versioned in three layers, from coarse to fine:
+
+1. **Dated revision notes in each document.** Every document ends with a
+   "Revisions" section: one dated line per substantive change. Corrections
+   are made in place and dated, as the Trust page promises.
+2. **Dataset datelines.** Each dataset the site serves declares an `asOf`
+   dateline and an update trigger in `src/lib/temporal.ts` (the "temporal
+   contract"). A research run that touches a dataset bumps its dateline the
+   same day.
+3. **Git.** The repository is public, every research page links its own
+   file's commit history ("full history ↗"), and each research run is
+   tagged `research-YYYY-MM-DD`.
+
+**Cadence.** Live feeds (meetings, news, outages, election nights) refresh
+themselves every 15–30 minutes. The curated research updates in two ways:
+event-driven runs when something lands (an election is certified, a budget
+adopted, a major vote taken), and a **quarterly re-verification pass** that
+re-fetches every entry's cited source, flags dead links, and flags entries
+whose newest evidence has gone stale. Entries that fail re-verification are
+corrected or removed, with a dated revision line.
 
 ## The documents
 
@@ -22,6 +45,7 @@ Deep-dive research on Burbank, California — its government, finances, plans, c
 | [records-texture.md](records-texture.md) | The adversarial record and the community's own voice: audit finding 2024-001 read in full (~$9M grant misbooking), the 2015 State Controller RDA findings, claims paid $11.6M, the litigation docket (Metro BRT; CVRA settled), no grand-jury focus in a decade, no internal auditor, the biggest public-comment nights (sanctuary 75 speakers; rent cap's 3 a.m. session; Flock/ICE), r/Burbank themes (no usernames), ANCA-Burbank and Armenian civic life, Burbank Housing Corp, and the definitive no-neighborhood-associations finding. |
 | [money-politics.md](money-politics.md) | Who funded the 2026 election, from the actual eFile filings: the **$500 local contribution limit**, 12 candidates' ≈$271k, the landlord committee "Don't L.A. My Burbank" (ex-Burbank Fair Housing PAC, ≈$163.6k in, CAA PAC's $10k = the cycle's largest gift), union IEs (~$31k fire, ~$20k police) that all backed losers, the DSA winners' ~$1.10-per-vote campaigns, self-loans, zero measure committees, the 2024 record $630k PAC cycle, and city labor-cost context ($249M total comp 2024). |
 | [benchmarks.md](benchmarks.md) | Burbank vs Glendale, Pasadena, Santa Monica, Torrance — FY 24-25 State Controller actuals with the arithmetic shown: spending/police/debt/pension per capita (Burbank: $0 governmental bonded debt, lowest of five; pensions ~75.4% funded = CalPERS-typical), staffing ratios, property-tax share (~18.5¢ on the dollar), turnout ≥54.4%, TOT and sales-tax rate tables — including the **11.00% sales-rate correction** superseding finances.md. |
+| [civic-actors.md](civic-actors.md) | The organized voices and collective life of Burbank, from the December 11, 2026 judged research run: who's organized on each side of housing, transit, and schools, the service clubs and aid networks residents act through, each group's published join path, the holds and rejections, and the balance gaps named honestly. Admission follows the published standard at /trust/who-gets-named. |
 | [data-feeds.md](data-feeds.md) | Engineering reference for the dashboard: every live feed tested with HTTP results. Burbank is on **Granicus** (not PrimeGov — that portal no longer resolves); confirmed working: Granicus agenda/minutes RSS, LA County election JSON, BWP outage JSON, BurbankBus GTFS-RT, NWS weather, YouTube/myBurbank/Google News RSS, Open-Meteo AQI, plus county/state data APIs. burbankca.gov itself (and BPD, permits, NetFile, airport, EMMA) blocks bots — citizen access paths documented for each. |
 
 ## Cross-cutting synthesis

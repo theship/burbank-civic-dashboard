@@ -8,6 +8,9 @@ export type DocMeta = {
   blurb: string;
 };
 
+/** The public repository; research docs link their own commit history here. */
+export const REPO = "https://github.com/theship/burbank-civic-dashboard";
+
 /** The research library (files live in /research at the repo root). */
 export const DOCS: DocMeta[] = [
   {

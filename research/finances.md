@@ -180,3 +180,11 @@ The [FY 2024-25 Annual Comprehensive Financial Report](https://www.burbankca.gov
 - [Ballotpedia: Measure P (Nov 2018)](https://ballotpedia.org/Burbank,_California,_Measure_P,_Sales_Tax_(November_2018)) · [Measure T (June 2018)](https://ballotpedia.org/Burbank,_California,_Measure_T,_Utility_Funds_Transfer_Charter_Amendment_(June_2018)) · [Measure RC (Nov 2020)](https://ballotpedia.org/Burbank,_California,_Measure_RC,_Rent_Control_Ordinance_(November_2020))
 - [Burbank Republican Party: "Vote No on Measure C"](https://burbank.gop/record/vote-no-on-measure-c/) (advocacy; used only for the identity of the opposition and cross-checked figures)
 - [myBurbank: city budgets on OpenGov](https://myburbank.com/?p=63849)
+
+## Revisions
+
+A dated record of substantive changes to this document; the full
+line-by-line history is the file's commit log on GitHub, linked at the
+top of this page.
+
+- **December 4, 2026** — initial public snapshot.

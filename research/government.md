@@ -197,3 +197,11 @@ The City Clerk maintains the roster. Per the city's [Granicus boards portal](htt
 **Inaccessible to automated tools (accessible to citizens in any browser):** burbankca.gov PDF documents and some pages return HTTP 403 to non-browser clients — e.g. the [FY 26-27 org charts](https://www.burbankca.gov/web/management-services/organizational-charts), [Guide to Burbank 2026](https://www.burbankca.gov/documents/d/city-clerks-office/guide-to-burbank-2026-may-2026-2), and the [BCC Handbook](https://www.burbankca.gov/documents/d/city-clerks-office/bcc-handbook-july-2026). Citizens can open these directly or request copies from the City Clerk, (818) 238-5851 / cityclerks@burbankca.gov.
 
 **Unverified items (flagged inline):** the exact year Justin Hess became City Manager (2019, widely reported, not restated on the current city page); DeBell Golf Club's current management/concession arrangement; current residential availability of ONE Burbank fiber; the mayor and vice mayor to be chosen at the December 14, 2026 reorganization (occurs after this document's research date). (Correction, Dec 4, 2026: the county *did* certify the results on Nov 27, 2026 — the figures above are the certified finals, not a semi-final update as this document first said.)
+
+## Revisions
+
+A dated record of substantive changes to this document; the full
+line-by-line history is the file's commit log on GitHub, linked at the
+top of this page.
+
+- **December 4, 2026** — initial public snapshot.

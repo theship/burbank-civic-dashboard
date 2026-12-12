@@ -302,3 +302,11 @@ The SCO data confirms the 1983 vintage and every rate in Resolution 26-29,718's 
 **CalPERS [primary record]**
 - [Preliminary 14.8% return FY 2025-26; PERF funded 85%, up from 79%](https://www.calpers.ca.gov/newsroom/calpers-news/2026/calpers-posts-preliminary-investment-return-for-fiscal-year-2025-26)
 - [Preliminary 11.6% return FY 2024-25](https://www.calpers.ca.gov/newsroom/calpers-news/2025/calpers-announces-preliminary-116-return-for-2024-25-fiscal-year)
+
+## Revisions
+
+A dated record of substantive changes to this document; the full
+line-by-line history is the file's commit log on GitHub, linked at the
+top of this page.
+
+- **December 4, 2026** — initial public snapshot.

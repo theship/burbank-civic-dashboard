@@ -131,3 +131,12 @@ and the public standard now says so.
 *Compiled by the project's research process and reviewed against the
 published admission standard. An unofficial compilation; cite the primary
 sources, not this page. Corrections: see /trust.*
+
+## Revisions
+
+A dated record of substantive changes to this document; the full
+line-by-line history is the file's commit log on GitHub, linked at the
+top of this page.
+
+- **December 11, 2026** — created from the judged civic-actors research run: 21 entries admitted, 3 held, 3 rejected.
+- **December 11, 2026** — the stricter quote rule adopted as the standard: being quoted is not an act.

@@ -280,3 +280,11 @@ Each item: metric — value — source — year.
 
 **Utility resilience**
 - [BWP Wildfire Mitigation Plan page](https://www.burbankwaterandpower.com/wildfire-mitigation-plan) · [2023 WMP](https://burbankwaterandpower.com/images/administrative/downloads/2023%20Wildfire%20Mitigation%20Plan.pdf) · [2025 draft WMP](https://stat.burbankwaterandpower.com/images/administrative/downloads/Wildfire-Mitigation-Plan-2025-DRAFT.pdf) · [Harden the Grid](https://www.burbankwaterandpower.com/harden-the-grid) · [Guidehouse independent evaluation](https://burbankwaterandpower.com/images/administrative/downloads/2023%20Independent%20Evaluator%20Report%20by%20Guidehouse.pdf) [primary record / self-published]
+
+## Revisions
+
+A dated record of substantive changes to this document; the full
+line-by-line history is the file's commit log on GitHub, linked at the
+top of this page.
+
+- **December 4, 2026** — initial public snapshot.

@@ -197,3 +197,11 @@ The system is run by **Burbank Parks & Recreation** ([burbankca.gov/web/parks-re
 ---
 
 *Compiled 2026-12-04 from public web sources. Event dates recur annually but shift; always confirm with the organizer before attending. Items marked (unverified) could not be confirmed against a 2025–2026 source and should be re-checked.*
+
+## Revisions
+
+A dated record of substantive changes to this document; the full
+line-by-line history is the file's commit log on GitHub, linked at the
+top of this page.
+
+- **December 4, 2026** — initial public snapshot.

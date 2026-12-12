@@ -132,6 +132,15 @@ export default function Trust() {
             Spot an error? Every fact links its source, so it can be checked —
             and fixed with a dateline.
           </li>
+          <li>
+            <span className="font-medium text-ink">The research is versioned.</span>{" "}
+            Every research document ends with a dated Revisions section and
+            links its own line-by-line commit history on GitHub, and each
+            dataset&apos;s dateline above is bumped by the run that touches
+            it. Besides event-driven updates, a quarterly re-verification
+            pass re-fetches every entry&apos;s cited source and flags what
+            has gone stale.
+          </li>
         </ol>
         <p className="text-sm text-ink-2 mt-1">
           The full research corpus — sixteen cited documents — is readable at{" "}

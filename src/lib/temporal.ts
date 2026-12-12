@@ -89,7 +89,7 @@ export const CONTRACTS: Record<string, TemporalContract> = {
   },
   people: {
     basis: "snapshot",
-    asOf: "December 4, 2026",
+    asOf: "December 11, 2026",
     nextChange: "Dec 14, 2026 — new council seated",
     trigger: "Roles re-verified after the reorganization and as appointments turn over.",
     imminent: true,
@@ -106,7 +106,7 @@ export const CONTRACTS: Record<string, TemporalContract> = {
   },
   involve: {
     basis: "snapshot",
-    asOf: "December 4, 2026",
+    asOf: "December 11, 2026",
     trigger: "Group meeting rhythms re-verified quarterly.",
   },
   meetings: { basis: "live-feed", trigger: "Granicus agenda RSS, fetched on view (cached ≤15 min)." },

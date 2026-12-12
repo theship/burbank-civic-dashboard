@@ -205,3 +205,11 @@ Site: `https://www.burbankwaterandpower.com/` — **HTTP 200 to curl** (Liferay,
 5. **Weather + AQI** — NWS gridpoint forecast + KBUR obs + Open-Meteo `us_aqi`, revalidate 10–30 min.
 6. **News** — myBurbank RSS merged with Google News RSS, revalidate 30 min.
 7. **Election results (seasonal)** — `GetElectionData?electionID=…` filtered to “BURBANK”, revalidate 5 min on election nights.
+
+## Revisions
+
+A dated record of substantive changes to this document; the full
+line-by-line history is the file's commit log on GitHub, linked at the
+top of this page.
+
+- **December 4, 2026** — initial public snapshot.

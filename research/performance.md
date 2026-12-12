@@ -210,3 +210,11 @@ All items below were reported by named outlets or are in official records; this 
 
 **Peer cities**
 - [Santa Monica performance dashboard](https://santamonica.gov/press/2019/04/09/new-performance-dashboard-shares-progress-on-community-outcomes-with-the-public) · [Santa Monica scorecard](https://www.santamonica.gov/topic-explainers/scorecard) · [ICMA award](https://santamonica.gov/blog/santa-monica-s-office-of-performance-management-wins-national-award) · [Glendale community satisfaction survey](https://www.glendaleca.gov/government/departments/office-of-the-city-manager/communications-community-relations/community-satisfaction-survey) · [Pasadena open data history](https://www.coloradoboulevard.net/events/beyond-hackathons-whats-next-for-open-data-in-pasadena)
+
+## Revisions
+
+A dated record of substantive changes to this document; the full
+line-by-line history is the file's commit log on GitHub, linked at the
+top of this page.
+
+- **December 4, 2026** — initial public snapshot.

@@ -179,3 +179,11 @@ Items marked **(unverified)** in the text, and known source conflicts, for futur
 - Date of the DOJ/FBI announcement declining charges in the police investigation: not confirmed.
 - Citywide Armenian American population share: no authoritative figure located.
 - Results of the November 2026 Burbank municipal election: not confirmed in sources consulted as of the research date.
+
+## Revisions
+
+A dated record of substantive changes to this document; the full
+line-by-line history is the file's commit log on GitHub, linked at the
+top of this page.
+
+- **December 4, 2026** — initial public snapshot.
