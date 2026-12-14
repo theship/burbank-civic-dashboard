@@ -6,6 +6,12 @@ the line-by-line record is the public repository's commit history. How
 runs work — what updates automatically, what waits for human review, and
 what never changes — is explained in [operations.md](operations.md).
 
+## December 14, 2026 — nightly run
+
+- Re-verified two citations for the Boys & Girls Club CEO's Who's Who entry: the club's staff page (lists Shanna Warren as Chief Executive Officer) and the 2014 myBurbank gala article (headline and text confirm the 19th gala, over $175,000, and her title). No link rot; no entry text changed.
+- Skipped: the archived New Leaders Council copy cited for Alissandra Valdez (web.archive.org is blocked by this run's network policy, so it could not be fetched; its ledger date is unchanged and the citation stands).
+- Feed scan: Granicus shows the Dec 14 council reorganization and a Dec 15 joint meeting docketed, both already on the timeline as expected events; no vote or result had occurred yet, so no timeline entries were added. results.lavote.gov returned a bot challenge and was left alone. No dataset was edited, so no `asOf` changed.
+
 ## December 11, 2026 — the civic actors run
 
 - Added 21 judged entries to Who's Who (19 organizations, 2 people): the
