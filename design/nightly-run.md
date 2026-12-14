@@ -116,7 +116,7 @@ no code.
   unmerged with a comment saying so.
 - No protected path appears in the diff (the stable layers above,
   `.github/`, `package-lock.json`).
-- The `ci / checks` status is green on the PR head. Pending checks are
+- The required status check `checks` is green on the PR head. Pending checks are
   waited out (up to ~15 minutes), never bypassed.
 - The gatekeeper merges with squash, deletes the branch, and appends
   nothing itself. If any condition fails, it comments on the PR with the
@@ -128,6 +128,10 @@ no code.
 Merging publishes: `main` deploys to production automatically. The
 separation is the point — the researcher cannot merge, and the
 gatekeeper cannot write.
+
+Both agents run where `gh`'s GraphQL commands are unavailable: PRs are
+opened, listed, inspected, merged, and commented on via the REST API
+(`gh api repos/…`), which their prompts spell out.
 
 ## Environment requirements
 
