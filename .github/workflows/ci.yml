@@ -1,0 +1,25 @@
+# CI for every pull request and push to main. The "checks" job name is
+# load-bearing: the main-branch ruleset requires a status check with this
+# exact context before any PR can merge.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Build first: tsc needs Next's generated route types (PageProps,
+      # LayoutProps), which only exist after a build.
+      - run: npm run build
+      - run: npx tsc --noEmit
+      - run: npx vitest run

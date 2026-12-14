@@ -1,9 +1,9 @@
 {
-  "_note": "Citation verification ledger (design/nightly-run.md). The nightly run re-verifies the entries whose 'last' date is oldest among status 'ok', updates their date, and records changes. 'blocked' hosts sit behind bot walls (burbankca.gov and others per research/data-feeds.md): the run never tries to get past a bot wall; those citations are re-verified by a person, via the citizen-access paths data-feeds.md documents. 'dead' means the URL 404s and the entry needs a human-reviewed fix.",
+  "_note": "Citation verification ledger (design/nightly-run.md). The nightly run re-verifies the entries whose 'last' date is oldest among status 'ok', updates their date, and records changes. 'blocked' hosts are unreachable for the run: bot walls (burbankca.gov and others per research/data-feeds.md) or hosts the cloud environment's egress policy denies (web.archive.org): the run never tries to get past a bot wall; those citations are re-verified by a person, via the citizen-access paths data-feeds.md documents. 'dead' means the URL 404s and the entry needs a human-reviewed fix.",
   "entries": {
     "http://web.archive.org/web/20240416104044/https://www.newleaderscouncil.org/fellow/alissandra-valdez-2024-nlc-los-angeles-fellow/": {
-      "last": "2026-12-11",
-      "status": "ok"
+      "last": "2026-12-12",
+      "status": "blocked"
     },
     "https://a44.asmdc.org/": {
       "last": "2026-12-12",

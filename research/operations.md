@@ -41,6 +41,12 @@ the oldest citations on rotation (every entry gets re-verified roughly
 quarterly), fixing dead links with a dated note, bumping each touched
 dataset's dateline, and recording documented events — a vote taken, an
 item docketed — on the timeline with sources fetched during the run.
+Even this tier does not write to the published site directly: the
+research agent opens a pull request, and a second, separate agent — a
+gatekeeper whose only power is merging — checks that the changes stay
+inside Tier A's narrow boundaries and that every automated test passed
+before it merges. The agent that researches cannot publish, and the
+agent that publishes cannot write.
 
 **Tier B, proposed but never self-approved**, is anything that touches a
 named person or group: a new entry, a changed description, anything that
