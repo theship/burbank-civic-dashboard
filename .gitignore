@@ -45,3 +45,7 @@ next-env.d.ts
 
 # local Claude Code settings (per-machine permissions)
 .claude/settings.local.json
+
+# local agent scratch, never committed
+reports/
+research_notes/
