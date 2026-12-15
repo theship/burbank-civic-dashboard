@@ -6,6 +6,11 @@ the line-by-line record is the public repository's commit history. How
 runs work — what updates automatically, what waits for human review, and
 what never changes — is explained in [operations.md](operations.md).
 
+## December 14, 2026 — nightly run (second run of the day)
+
+- Re-verified three citations, all reachable with matching content, no link rot, no entry text changed: Assemblymember Nick Schultz's AD-44 site (Nick Schultz's Who's Who entry and the state-delegation list), the Burbank Tenants Union Action Network page, and the Animation Guild's home page.
+- Feed scan: Granicus lists the Dec 14 council reorganization (with the Dec 14 Sustainable Burbank Commission) and the Dec 15 joint meeting as docketed; no minutes or myBurbank report of any outcome existed yet, so no timeline entries were added. myBurbank's recent items had no council actions to record. results.lavote.gov, burbankca.gov were not fetched (bot challenge per data-feeds.md). No dataset was edited, so no `asOf` changed.
+
 ## December 14, 2026 — nightly run
 
 - Re-verified two citations for the Boys & Girls Club CEO's Who's Who entry: the club's staff page (lists Shanna Warren as Chief Executive Officer) and the 2014 myBurbank gala article (headline and text confirm the 19th gala, over $175,000, and her title). No link rot; no entry text changed.
