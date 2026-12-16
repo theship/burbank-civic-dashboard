@@ -121,6 +121,13 @@ export const TIMELINE: TimelineEvent[] = [
     src: "https://www.burbankca.gov/web/city-council-office/meetings",
   },
   {
+    date: "2026-12-14",
+    lane: "election",
+    title: "Council reorganizes: Konstantine Anthony elected mayor, Nikki Perez vice mayor",
+    detail: "Elected by the council at its annual reorganization meeting.",
+    src: "https://myburbank.com/city-council-elects-councilmember-konstantine-anthony-as-burbanks-new-mayor/",
+  },
+  {
     date: "2027-01-01",
     lane: "money",
     title: "Hotel tax goes to 12%; electric +9.9% and water +14% rate steps",

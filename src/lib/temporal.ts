@@ -96,7 +96,7 @@ export const CONTRACTS: Record<string, TemporalContract> = {
   },
   timeline: {
     basis: "snapshot",
-    asOf: "December 4, 2026",
+    asOf: "December 15, 2026",
     trigger: "Events are dated; past events are records, future events are expectations and say so.",
   },
   calendar: {

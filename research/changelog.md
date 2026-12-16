@@ -6,6 +6,14 @@ the line-by-line record is the public repository's commit history. How
 runs work — what updates automatically, what waits for human review, and
 what never changes — is explained in [operations.md](operations.md).
 
+## December 15, 2026 — nightly run
+
+- Timeline: recorded the Dec 14 council reorganization outcome (Councilmember Konstantine Anthony elected mayor, Councilmember Nikki Perez vice mayor), sourced to myBurbank's report fetched tonight. The earlier "expected" entry is unchanged. `asOf` for the timeline is now December 15, 2026.
+- Re-verified three citations, all reachable with matching content, no link rot, no entry text changed: California Apartment Association's Burbank page, California DSA's Burbank council-race page, and the Streetsblog LA "This Week in Livable Streets" post of Nov 17, 2025. Also re-checked the Civic Tracker 2026 council race page (still loads).
+- Marked two Civic Tracker committee pages `blocked` (Cloudflare bot challenge; not circumvented, citations stand for a person to verify).
+- Feed scan: Granicus minutes feed has no reorganization minutes yet. results.lavote.gov, burbankca.gov were not fetched (bot challenge per data-feeds.md).
+- Flag for the owner (Tier B, not done): the Who's Who people dataset's `nextChange` ("Dec 14, 2026 — new council seated") and any role text for the mayor/vice mayor may need a dated edit.
+
 ## December 14, 2026 — nightly run (second run of the day)
 
 - Re-verified three citations, all reachable with matching content, no link rot, no entry text changed: Assemblymember Nick Schultz's AD-44 site (Nick Schultz's Who's Who entry and the state-delegation list), the Burbank Tenants Union Action Network page, and the Animation Guild's home page.

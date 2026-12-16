@@ -22,27 +22,27 @@
       "status": "ok"
     },
     "https://burbank.civictracker.app/elections/2026/committees/csi_4cbb21b3ac2a444c/": {
-      "last": "2026-12-12",
-      "status": "ok"
+      "last": "2026-12-15",
+      "status": "blocked"
     },
     "https://burbank.civictracker.app/elections/2026/races/city-council/": {
-      "last": "2026-12-12",
+      "last": "2026-12-15",
       "status": "ok"
     },
     "https://burbank.civictracker.app/elections/committees/csi_12ab899b51cd3fd5/": {
-      "last": "2026-12-12",
-      "status": "ok"
+      "last": "2026-12-15",
+      "status": "blocked"
     },
     "https://caanet.org/city/burbank/": {
-      "last": "2026-12-12",
+      "last": "2026-12-15",
       "status": "ok"
     },
     "https://californiadsa.org/news/burbank-council-race-2024": {
-      "last": "2026-12-12",
+      "last": "2026-12-15",
       "status": "ok"
     },
     "https://la.streetsblog.org/2025/11/17/this-week-in-livable-streets-476": {
-      "last": "2026-12-12",
+      "last": "2026-12-15",
       "status": "ok"
     },
     "https://la.streetsblog.org/2026/06/11/guest-editorial-burbank-voters-approved-transit-why-is-city-hall-still-fighting-it": {
