@@ -6,6 +6,12 @@ the line-by-line record is the public repository's commit history. How
 runs work — what updates automatically, what waits for human review, and
 what never changes — is explained in [operations.md](operations.md).
 
+## December 16, 2026 — nightly run
+
+- Re-verified three citations, all reachable with matching content, no link rot, no entry text changed: the Streetsblog LA guest editorial of Jun 11, 2026 on Burbank transit, LAmag's "The First Annual Burbank Family Pride," and the myBurbank teachers-protest article (`?p=123708`). The Media City Groove About page returned a 403 on one fetch and loaded on another, so it was left for a later night and its ledger date is unchanged.
+- Feed scan: Granicus lists the Dec 15 joint council meeting as docketed, but no minutes for it (or for the Dec 14 reorganization) are published yet, and myBurbank's recent items contain no new council action beyond the mayor report already on the timeline. No timeline entries were added, so no `asOf` changed. results.lavote.gov and burbankca.gov were not fetched (bot challenge per data-feeds.md).
+- Carried flag for the owner (Tier B, not done): the Who's Who `nextChange` ("Dec 14, 2026 — new council seated") and mayor/vice mayor role text may need a dated edit.
+
 ## December 15, 2026 — nightly run
 
 - Timeline: recorded the Dec 14 council reorganization outcome (Councilmember Konstantine Anthony elected mayor, Councilmember Nikki Perez vice mayor), sourced to myBurbank's report fetched tonight. The earlier "expected" entry is unchanged. `asOf` for the timeline is now December 15, 2026.
