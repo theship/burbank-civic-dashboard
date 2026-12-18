@@ -10,13 +10,14 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getSupabase } from "@/lib/supabase/browser";
 import { supabaseConfigured } from "@/lib/supabase/config";
+import { isSitePath } from "@/lib/sessions";
 
 function LoginBody() {
   const router = useRouter();
-  // Only ever follow a same-site path: a crafted /login?next=https://evil or
-  // //evil link must not become a post-sign-in redirect.
+  // Only ever follow a same-site path: a crafted /login?next=https://evil,
+  // //evil or /\evil link must not become a post-sign-in redirect.
   const rawNext = useSearchParams().get("next") ?? "/";
-  const next = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/";
+  const next = isSitePath(rawNext) ? rawNext : "/";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
