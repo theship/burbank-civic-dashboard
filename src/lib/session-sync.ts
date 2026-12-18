@@ -48,10 +48,13 @@ export async function fetchClippings(sb: SupabaseClient, sessionId: string): Pro
 const UNIQUE_VIOLATION = "23505";
 
 /**
- * Write one session as a snapshot: the session row, every clipping in the
- * reader's order, and deletion of rows no longer in it (the your-data
- * promise — deleting locally deletes from the account). Returns the row id
- * and the name actually stored (suffixed if another session had it).
+ * Write one session: the session row, then removals, then every clipping in
+ * the reader's order. Only clips the reader removed on this device
+ * (`s.removed`) are deleted from the account — a clip another device added
+ * is never collateral. Removals go first so a full session (the 200 cap
+ * trigger) can still swap clips. Every write is scoped to `uid` on top of
+ * RLS. Returns the row id and the name actually stored (suffixed if another
+ * session had it).
  */
 export async function pushSession(
   sb: SupabaseClient,
@@ -65,14 +68,15 @@ export async function pushSession(
   for (let attempt = 2; ; attempt++) {
     const row = { user_id: uid, name, updated_at: updatedAt };
     const res = id
-      ? await sb.from("research_sessions").update(row).eq("id", id).select("id").maybeSingle()
+      ? await sb.from("research_sessions").update(row).eq("id", id).eq("user_id", uid).select("id").maybeSingle()
       : await sb.from("research_sessions").insert(row).select("id").single();
     if (!res.error && res.data) {
       id = res.data.id as string;
       break;
     }
     if (!res.error && !res.data && id) {
-      // the row vanished between list and push: re-create it
+      // deleted on another device between list and push, and edited here
+      // since: re-create it (planSync only sends this case on purpose)
       id = undefined;
       continue;
     }
@@ -81,6 +85,18 @@ export async function pushSession(
       continue;
     }
     throw res.error ?? new Error("no session row");
+  }
+
+  const removed = new Set(s.removed ?? []);
+  if (removed.size > 0) {
+    // matched by uuid, so odd characters in client ids can't break a filter
+    const { data: remote, error } = await sb.from("clippings").select("id, client_id").eq("session_id", id).eq("user_id", uid);
+    if (error) throw error;
+    const ids = (remote ?? []).filter((r) => removed.has(r.client_id as string)).map((r) => r.id as string);
+    if (ids.length > 0) {
+      const { error: e2 } = await sb.from("clippings").delete().in("id", ids).eq("user_id", uid);
+      if (e2) throw e2;
+    }
   }
 
   const rows = s.items.map((c, i) => ({
@@ -99,21 +115,13 @@ export async function pushSession(
     const { error } = await sb.from("clippings").upsert(rows, { onConflict: "session_id,client_id" });
     if (error) throw error;
   }
-  // Stale rows are matched by their uuid, so odd characters in client ids
-  // can't break the filter.
-  const keep = new Set(s.items.map((c) => c.id));
-  const { data: remote, error: e3 } = await sb.from("clippings").select("id, client_id").eq("session_id", id);
-  if (e3) throw e3;
-  const stale = (remote ?? []).filter((r) => !keep.has(r.client_id as string)).map((r) => r.id as string);
-  if (stale.length > 0) {
-    const { error } = await sb.from("clippings").delete().in("id", stale);
-    if (error) throw error;
-  }
   return { id: id as string, name, updatedAt };
 }
 
-export async function deleteRemoteSessions(sb: SupabaseClient, ids: string[]): Promise<void> {
-  if (ids.length === 0) return;
-  const { error } = await sb.from("research_sessions").delete().in("id", ids);
+/** Delete sessions from `uid`'s account; returns the ids now gone (deleted, or already absent). */
+export async function deleteRemoteSessions(sb: SupabaseClient, uid: string, ids: string[]): Promise<string[]> {
+  if (ids.length === 0) return [];
+  const { error } = await sb.from("research_sessions").delete().in("id", ids).eq("user_id", uid);
   if (error) throw error;
+  return ids;
 }

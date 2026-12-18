@@ -4,6 +4,7 @@ import {
   addClip,
   applyPulled,
   autoName,
+  clipId,
   currentSession,
   declineOrphans,
   deleteSession,
@@ -12,7 +13,9 @@ import {
   isPending,
   markPushed,
   mergeClips,
+  mergeRemote,
   offerable,
+  sanitizeClipping,
   parseStore,
   planSync,
   replacePlaceholder,
@@ -121,6 +124,43 @@ describe("auth transitions", () => {
   });
 });
 
+describe("shared device", () => {
+  it("B's signed-out clips never land in A's orphan or get offered to A", () => {
+    let s = setAuth(emptyStore(T0), "A", T0);
+    s = setAuth(s, null, later(1)); // A leaves: orphan with lastOwner A
+    s = setAuth(s, "B", later(2));
+    s = setAuth(s, null, later(3)); // B leaves
+    s = addClip(s, clip("B's clip"), later(4)).store;
+    expect(currentSession(s).lastOwner).toBe("B");
+    expect(offerable(setAuth(s, "A", later(5)))).toHaveLength(0);
+    expect(offerable(setAuth(s, "B", later(5)))).toHaveLength(1);
+  });
+
+  it("signed out, another account's orphans are not listed", () => {
+    let s = setAuth(emptyStore(T0), "A", T0);
+    s = setAuth(s, null, later(1));
+    s = addClip(s, clip("A's"), later(2)).store;
+    s = setAuth(s, "B", later(3));
+    s = setAuth(s, null, later(4));
+    expect(visibleSessions(s).some((x) => x.items.length > 0)).toBe(false);
+  });
+
+  it("a deletion queued by A is tagged with A", () => {
+    let s = setAuth(emptyStore(T0), "A", T0);
+    s = addClip(s, clip("x"), later(1)).store;
+    const snap = planSync(s, []).push[0];
+    s = markPushed(s, "A", snap, "rA", snap.touchedAt);
+    s = deleteSession(s, snap.key, later(2));
+    expect(s.tombstones).toEqual([{ uid: "A", id: "rA" }]);
+  });
+
+  it("rejects backslash paths that browsers treat as another site", () => {
+    expect(sanitizeClipping({ id: "x", title: "x", href: "/\\evil.com", clippedAt: "" }).href).toBe("/");
+    expect(sanitizeClipping({ id: "x", title: "x", href: "//evil.com", clippedAt: "" }).href).toBe("/");
+    expect(sanitizeClipping({ id: "x", title: "x", href: "/numbers#a", clippedAt: "" }).href).toBe("/numbers#a");
+  });
+});
+
 describe("merge rules", () => {
   const base: Clipping = { id: "x", title: "X", href: "/x", clippedAt: "2026-12-05T10:00:00.000Z" };
 
@@ -136,6 +176,21 @@ describe("merge rules", () => {
     const r = mergeClips([{ ...base, note: "first" }], [{ ...base, note: "second" }]);
     expect(r.items.map((c) => c.note)).toEqual(["first", "second"]);
     expect(new Set(r.items.map((c) => c.id)).size).toBe(2);
+  });
+
+  it("merging the same noted clip twice doesn't duplicate it", () => {
+    const once = mergeClips([{ ...base, note: "first" }], [{ ...base, note: "second" }]).items;
+    expect(mergeClips(once, [{ ...base, note: "second" }]).items).toHaveLength(2);
+  });
+
+  it("Add puts signed-out clips in a new session when the current one can't hold them", () => {
+    let s = setAuth(emptyStore(T0), "u1", T0);
+    for (let i = 0; i < 200; i++) s = addClip(s, clip(`c${i}`), T0).store;
+    s = setAuth(s, null, later(1));
+    s = addClip(s, clip("out"), later(2)).store;
+    s = acceptOrphans(setAuth(s, "u1", later(3)), later(4));
+    expect(offerable(s)).toHaveLength(0);
+    expect(currentSession(s).items.map((c) => c.title)).toEqual(["out"]);
   });
 
   it("appends in arrival order and returns what doesn't fit", () => {
@@ -160,7 +215,7 @@ describe("sync planning", () => {
     s = addClip(s, clip("A"), later(1)).store;
     const plan = planSync(s, []);
     expect(plan.push).toHaveLength(1);
-    s = markPushed(s, plan.push[0], "r1", plan.push[0].touchedAt);
+    s = markPushed(s, "u1", plan.push[0], "r1", plan.push[0].touchedAt);
     expect(planSync(s, [remote("r1", later(1))]).push).toHaveLength(0);
   });
 
@@ -169,7 +224,7 @@ describe("sync planning", () => {
     s = addClip(s, clip("A"), later(1)).store;
     const snap = planSync(s, []).push[0];
     s = editCurrent(s, (items) => items.map((c) => ({ ...c, note: "typed meanwhile" })), later(1));
-    s = markPushed(s, snap, "r1", snap.touchedAt);
+    s = markPushed(s, "u1", snap, "r1", snap.touchedAt);
     expect(isPending(currentSession(s))).toBe(true);
   });
 
@@ -178,24 +233,78 @@ describe("sync planning", () => {
     expect(planSync(s, []).push).toHaveLength(0);
   });
 
-  it("pulls when another device wrote later (last write wins)", () => {
+  it("pulls when another device wrote later and nothing is pending here", () => {
     let s = setAuth(emptyStore(T0), "u1", T0);
     s = addClip(s, clip("A"), later(1)).store;
     const snap = planSync(s, []).push[0];
-    s = markPushed(s, snap, "r1", snap.touchedAt);
+    s = markPushed(s, "u1", snap, "r1", snap.touchedAt);
     expect(planSync(s, [remote("r1", later(10))]).pull.map((r) => r.id)).toEqual(["r1"]);
-    // a local edit newer than the other device's write wins instead
-    s = editCurrent(s, (i) => i, later(20));
-    const p = planSync(s, [remote("r1", later(10))]);
+  });
+
+  it("merges instead of replacing when both devices changed (offline clip survives)", () => {
+    let s = setAuth(emptyStore(T0), "u1", T0);
+    s = addClip(s, clip("A"), later(1)).store;
+    const snap = planSync(s, []).push[0];
+    s = markPushed(s, "u1", snap, "r1", snap.touchedAt);
+    s = addClip(s, clip("Z offline"), later(2)).store; // pending
+    const p = planSync(s, [remote("r1", later(10))]); // phone wrote later
     expect(p.pull).toHaveLength(0);
-    expect(p.push).toHaveLength(1);
+    expect(p.merge.map((r) => r.id)).toEqual(["r1"]);
+    const phone = [
+      { id: clipId("/numbers#A", "A"), title: "A", href: "/numbers#A", clippedAt: later(1).toISOString() },
+      { id: "phone-Y", title: "Y", href: "/y", clippedAt: later(9).toISOString() },
+    ];
+    s = mergeRemote(s, currentSession(s).key, p.merge[0], phone, later(11));
+    expect(currentSession(s).items.map((c) => c.title)).toEqual(["A", "Z offline", "Y"]);
+    const after = planSync(s, [remote("r1", later(10))]);
+    expect(after.merge).toHaveLength(0);
+    expect(after.push).toHaveLength(1);
+  });
+
+  it("a merge does not resurrect a clip removed here", () => {
+    let s = setAuth(emptyStore(T0), "u1", T0);
+    s = addClip(s, clip("A"), later(1)).store;
+    const snap = planSync(s, []).push[0];
+    s = markPushed(s, "u1", snap, "r1", snap.touchedAt);
+    s = editCurrent(s, () => [], later(2));
+    const id = clipId("/numbers#A", "A");
+    expect(currentSession(s).removed).toEqual([id]);
+    s = mergeRemote(s, currentSession(s).key, remote("r1", later(10)), [
+      { id, title: "A", href: "/numbers#A", clippedAt: later(1).toISOString() },
+    ], later(11));
+    expect(currentSession(s).items).toEqual([]);
+  });
+
+  it("only removals pushed are cleared; a re-clip cancels a removal", () => {
+    let s = setAuth(emptyStore(T0), "u1", T0);
+    s = addClip(s, clip("A"), later(1)).store;
+    s = editCurrent(s, () => [], later(2));
+    s = addClip(s, clip("A"), later(3)).store;
+    expect(currentSession(s).removed).toEqual([]);
+  });
+
+  it("ignores a push result for a session that is no longer this account's", () => {
+    let s = setAuth(emptyStore(T0), "u1", T0);
+    s = addClip(s, clip("A"), later(1)).store;
+    const snap = planSync(s, []).push[0];
+    const asB = markPushed(s, "u2", snap, "rB", snap.touchedAt);
+    expect(currentSession(asB).remoteId).toBeUndefined();
+  });
+
+  it("queues deletion of a row created by a push for a session deleted mid-flight", () => {
+    let s = setAuth(emptyStore(T0), "u1", T0);
+    s = addClip(s, clip("A"), later(1)).store;
+    const snap = planSync(s, []).push[0];
+    s = deleteSession(s, snap.key, later(2));
+    s = markPushed(s, "u1", snap, "r9", snap.touchedAt);
+    expect(s.tombstones).toEqual([{ uid: "u1", id: "r9" }]);
   });
 
   it("follows a deletion from another device unless edited here since", () => {
     let s = setAuth(emptyStore(T0), "u1", T0);
     s = addClip(s, clip("A"), later(1)).store;
     const snap = planSync(s, []).push[0];
-    s = markPushed(s, snap, "r1", snap.touchedAt);
+    s = markPushed(s, "u1", snap, "r1", snap.touchedAt);
     expect(planSync(s, []).drop).toEqual([snap.key]);
     s = editCurrent(s, (i) => i, later(5));
     const p = planSync(s, []);
@@ -207,9 +316,9 @@ describe("sync planning", () => {
     let s = setAuth(emptyStore(T0), "u1", T0);
     s = addClip(s, clip("A"), later(1)).store;
     const snap = planSync(s, []).push[0];
-    s = markPushed(s, snap, "r1", snap.touchedAt);
+    s = markPushed(s, "u1", snap, "r1", snap.touchedAt);
     s = deleteSession(s, snap.key, later(2));
-    expect(s.tombstones).toEqual(["r1"]);
+    expect(s.tombstones).toEqual([{ uid: "u1", id: "r1" }]);
     expect(currentSession(s).owner).toBe("u1");
   });
 });

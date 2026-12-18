@@ -47,8 +47,17 @@ export type LocalSession = {
   syncedAt?: string;
   /** research_sessions.updated_at as last seen from the server */
   remoteUpdatedAt?: string;
+  /**
+   * Clip ids removed here since the last successful push. Sync deletes
+   * exactly these from the account — never "whatever isn't in my copy",
+   * which would erase clips another device added meanwhile.
+   */
+  removed?: string[];
   items: Clipping[];
 };
+
+/** A session deleted here, awaiting deletion in the account it belongs to. */
+export type Tombstone = { uid: string; id: string };
 
 export type Store = {
   v: 2;
@@ -56,8 +65,10 @@ export type Store = {
   sessions: LocalSession[];
   /** the signed-in account as last known on this device */
   uid?: string;
-  /** remote session ids deleted here, awaiting deletion in the account */
-  tombstones: string[];
+  /** the account most recently signed in here (kept after sign-out) */
+  lastUid?: string;
+  /** sessions deleted here, awaiting deletion in their own account only */
+  tombstones: Tombstone[];
 };
 
 /** What the switcher lists from the account (see session-sync.ts). */
@@ -100,6 +111,11 @@ export function cleanName(raw: string): string | null {
   return v.length > 0 ? v : null;
 }
 
+/** A same-site path: "/x", never "//host" or "/" + backslash + "host" (browsers treat both as another site). */
+export function isSitePath(href: string): boolean {
+  return href.startsWith("/") && href[1] !== "/" && href[1] !== "\\";
+}
+
 /**
  * Clips are written from trusted code, but they re-enter from localStorage
  * and from account sync — storage an attacker could reach is one bug away.
@@ -107,7 +123,7 @@ export function cleanName(raw: string): string | null {
  * else is dropped to a harmless value rather than rendered into an anchor.
  */
 export function sanitizeClipping(c: Clipping): Clipping {
-  const href = typeof c.href === "string" && c.href.startsWith("/") && !c.href.startsWith("//") ? c.href : "/";
+  const href = typeof c.href === "string" && isSitePath(c.href) ? c.href : "/";
   const source = typeof c.source === "string" && /^https?:\/\//.test(c.source) ? c.source : undefined;
   const note = typeof c.note === "string" && c.note.length > 0 ? c.note.slice(0, NOTE_MAX) : undefined;
   return {
@@ -164,7 +180,10 @@ export function parseStore(raw: string | null, now = new Date()): Store {
         current,
         sessions,
         uid: typeof p.uid === "string" ? p.uid : undefined,
-        tombstones: Array.isArray(p.tombstones) ? p.tombstones.filter((t) => typeof t === "string") : [],
+        lastUid: typeof p.lastUid === "string" ? p.lastUid : undefined,
+        tombstones: Array.isArray(p.tombstones)
+          ? p.tombstones.filter((t): t is Tombstone => Boolean(t) && typeof t.uid === "string" && typeof t.id === "string")
+          : [],
       };
     }
     if (p && Array.isArray(p.items)) {
@@ -198,7 +217,7 @@ export function shouldSync(s: LocalSession, uid: string | undefined): boolean {
 /** The sessions the current reader may see and switch between. */
 export function visibleSessions(store: Store): LocalSession[] {
   return store.sessions
-    .filter((s) => (store.uid ? s.owner === store.uid : !s.owner))
+    .filter((s) => (store.uid ? s.owner === store.uid : !s.owner && s.lastOwner === store.lastUid))
     .sort((a, b) => (a.touchedAt < b.touchedAt ? 1 : -1));
 }
 
@@ -227,7 +246,13 @@ function mapSession(store: Store, key: string, fn: (s: LocalSession) => LocalSes
 
 /** Change the current session's contents (notes, order, removals). */
 export function editCurrent(store: Store, fn: (items: Clipping[]) => Clipping[], now = new Date()): Store {
-  return mapSession(store, store.current, (s) => touch({ ...s, items: fn(s.items).slice(0, SESSION_CAP) }, now));
+  return mapSession(store, store.current, (s) => {
+    const items = fn(s.items).slice(0, SESSION_CAP);
+    const kept = new Set(items.map((c) => c.id));
+    const gone = s.items.filter((c) => !kept.has(c.id)).map((c) => c.id);
+    const removed = gone.length > 0 ? [...new Set([...(s.removed ?? []), ...gone])] : s.removed;
+    return touch({ ...s, items, removed }, now);
+  });
 }
 
 export type ClipResult = "added" | "exists" | "full";
@@ -246,7 +271,12 @@ export function addClip(
   if (cur.items.some((x) => x.id === id)) return { store, result: "exists" };
   if (cur.items.length >= SESSION_CAP) return { store, result: "full" };
   const clip = sanitizeClipping({ ...c, id, clippedAt: now.toISOString() });
-  return { store: mapSession(store, cur.key, (s) => touch({ ...s, items: [...s.items, clip] }, now)), result: "added" };
+  return {
+    store: mapSession(store, cur.key, (s) =>
+      touch({ ...s, items: [...s.items, clip], removed: s.removed?.filter((r) => r !== id) }, now),
+    ),
+    result: "added",
+  };
 }
 
 export function renameSession(store: Store, key: string, raw: string, now = new Date()): Store {
@@ -270,7 +300,7 @@ export function switchTo(store: Store, key: string): Store {
 export function deleteSession(store: Store, key: string, now = new Date()): Store {
   const gone = store.sessions.find((s) => s.key === key);
   if (!gone) return store;
-  const tombstones = gone.remoteId ? [...store.tombstones, gone.remoteId] : store.tombstones;
+  const tombstones = gone.remoteId && gone.owner ? [...store.tombstones, { uid: gone.owner, id: gone.remoteId }] : store.tombstones;
   let next: Store = { ...store, sessions: store.sessions.filter((s) => s.key !== key), tombstones };
   if (next.current === key) next = pickCurrent(next, now);
   return next;
@@ -293,18 +323,20 @@ export function pickCurrent(store: Store, now = new Date()): Store {
 export function setAuth(store: Store, uid: string | null, now = new Date()): Store {
   const next = uid ?? undefined;
   const cur = currentSession(store);
-  if (next === store.uid && cur && cur.owner === next) return store;
+  if (next === store.uid && cur && cur.owner === next && (next || cur.lastOwner === store.lastUid)) return store;
   if (!next) {
-    const lastOwner = store.uid;
-    const signedOut: Store = { ...store, uid: undefined };
+    // Continue only in an orphan made after this same account left; any
+    // other account's leftovers stay put, so they're never offered to it.
+    const lastUid = store.uid ?? store.lastUid;
+    const signedOut: Store = { ...store, uid: undefined, lastUid };
     const vis = visibleSessions(signedOut);
     if (vis.length > 0) return { ...signedOut, current: vis[0].key };
-    const s = makeSession(autoName([], now), undefined, now, lastOwner);
+    const s = makeSession(autoName([], now), undefined, now, lastUid);
     return { ...signedOut, current: s.key, sessions: [...store.sessions, s] };
   }
   // Signing in. An empty orphan carries nothing worth offering: drop it.
   const kept = store.sessions.filter((s) => s.owner || s.items.length > 0);
-  return pickCurrent({ ...store, uid: next, sessions: kept }, now);
+  return pickCurrent({ ...store, uid: next, lastUid: next, sessions: kept }, now);
 }
 
 /**
@@ -329,7 +361,9 @@ export function mergeClips(target: Clipping[], incoming: Clipping[]): { items: C
         items[i] = { ...have, note: c.note, clippedAt: c.clippedAt < have.clippedAt ? c.clippedAt : have.clippedAt };
         continue;
       }
-      // two different notes on the same claim: keep both rows
+      // two different notes on the same claim: keep both rows — unless an
+      // earlier merge already kept this exact note under a suffixed id
+      if (items.some((x) => x.id.startsWith(`${c.id}#`) && x.note === c.note)) continue;
       let n = 2;
       while (items.some((x) => x.id === `${c.id}#${n}`)) n++;
       if (items.length >= SESSION_CAP) {
@@ -356,6 +390,10 @@ export function acceptOrphans(store: Store, now = new Date()): Store {
   let next = store;
   const cur = currentSession(next);
   if (cur.owner !== store.uid) next = pickCurrent(next, now);
+  const incoming = offer.reduce((n, o) => n + o.items.length, 0);
+  // Not enough room in the current session: the clips get a new one
+  // rather than an "Add" that silently does nothing.
+  if (currentSession(next).items.length + incoming > SESSION_CAP) next = startSession(next, [], now);
   const target = currentSession(next);
   let items = target.items;
   const leftovers = new Map<string, Clipping[]>();
@@ -381,21 +419,49 @@ export function declineOrphans(store: Store): Store {
 
 /* ---------------- reconciling with the account ---------------- */
 
-/** Record a successful push of `pushed` (a snapshot taken before the network call). */
-export function markPushed(store: Store, pushed: LocalSession, remoteId: string, remoteUpdatedAt: string): Store {
-  return mapSession(store, pushed.key, (s) => ({
-    ...s,
+/**
+ * Record a successful push of `pushed` (a snapshot taken before the network
+ * call) for account `uid`. If the session was deleted here while the push
+ * was in flight, queue the account row it just created for deletion too.
+ */
+export function markPushed(store: Store, uid: string, pushed: LocalSession, remoteId: string, remoteUpdatedAt: string): Store {
+  const s = store.sessions.find((x) => x.key === pushed.key);
+  if (!s) {
+    if (pushed.remoteId === remoteId && store.tombstones.some((t) => t.id === remoteId)) return store;
+    return { ...store, tombstones: [...store.tombstones, { uid, id: remoteId }] };
+  }
+  if (s.owner !== uid) return store;
+  const pushedRemoved = new Set(pushed.removed ?? []);
+  return mapSession(store, pushed.key, (x) => ({
+    ...x,
     remoteId,
     remoteUpdatedAt,
     syncedAt: pushed.touchedAt,
+    removed: (x.removed ?? []).filter((r) => !pushedRemoved.has(r)),
     // name may have been suffixed server-side to stay unique
-    name: s.touchedAt === pushed.touchedAt ? pushed.name : s.name,
+    name: x.touchedAt === pushed.touchedAt ? pushed.name : x.name,
   }));
+}
+
+/**
+ * The account copy changed on another device while this one has unsynced
+ * work. Clipped text is immutable, so there's nothing to arbitrate per row:
+ * keep everything here, add the other device's clips that this one doesn't
+ * have (unless removed here), and push the union. Nothing is lost.
+ */
+export function mergeRemote(store: Store, key: string, remote: RemoteSession, remoteItems: Clipping[], now = new Date()): Store {
+  return mapSession(store, key, (s) => {
+    const have = new Set(s.items.map((c) => c.id));
+    const removed = new Set(s.removed ?? []);
+    const extra = remoteItems.filter((c) => !have.has(c.id) && !removed.has(c.id)).map(sanitizeClipping);
+    const items = [...s.items, ...extra].slice(0, SESSION_CAP);
+    return touch({ ...s, items, remoteUpdatedAt: remote.updated_at }, now);
+  });
 }
 
 /** Install a session's rows as fetched from the account. */
 export function applyPulled(store: Store, remote: RemoteSession, items: Clipping[]): Store {
-  const existing = store.sessions.find((s) => s.remoteId === remote.id);
+  const existing = store.sessions.find((s) => s.remoteId === remote.id && s.owner === store.uid);
   const base: LocalSession = existing ?? {
     key: newKey(),
     name: remote.name,
@@ -409,6 +475,7 @@ export function applyPulled(store: Store, remote: RemoteSession, items: Clipping
     ...base,
     name: remote.name,
     items: items.map(sanitizeClipping),
+    removed: [],
     touchedAt: remote.updated_at,
     syncedAt: remote.updated_at,
     remoteUpdatedAt: remote.updated_at,
@@ -421,6 +488,8 @@ export function applyPulled(store: Store, remote: RemoteSession, items: Clipping
 export type SyncPlan = {
   /** local sessions to push (pending, owned, worth syncing) */
   push: LocalSession[];
+  /** pending sessions the account also changed: fetch, merge, then push */
+  merge: RemoteSession[];
   /** remote sessions whose rows should be pulled into existing mirrors */
   pull: RemoteSession[];
   /** local mirrors whose remote row is gone (deleted on another device) */
@@ -428,14 +497,14 @@ export type SyncPlan = {
 };
 
 /**
- * Compare the local mirror with the account's list. Last write wins per
- * session: a pending local change newer than the server's copy is pushed;
- * a server copy newer than the local one is pulled. Remote sessions this
+ * Compare the local mirror with the account's list. An untouched local
+ * copy follows the account (pull); a pending one with no newer account
+ * copy is pushed; when both changed, the two are merged, never replaced. Remote sessions this
  * device has never mirrored are *not* pulled here — they're listed in the
  * switcher and fetched on demand.
  */
 export function planSync(store: Store, remote: RemoteSession[] | null): SyncPlan {
-  const plan: SyncPlan = { push: [], pull: [], drop: [] };
+  const plan: SyncPlan = { push: [], merge: [], pull: [], drop: [] };
   if (!store.uid) return plan;
   const byId = new Map((remote ?? []).map((r) => [r.id, r]));
   for (const s of store.sessions) {
@@ -449,8 +518,9 @@ export function planSync(store: Store, remote: RemoteSession[] | null): SyncPlan
       continue;
     }
     const serverNewer = r && s.remoteUpdatedAt && r.updated_at > s.remoteUpdatedAt;
-    if (serverNewer && (!isPending(s) || r.updated_at > s.touchedAt)) {
-      plan.pull.push(r);
+    if (serverNewer) {
+      if (isPending(s)) plan.merge.push(r);
+      else plan.pull.push(r);
       continue;
     }
     if (shouldSync(s, store.uid)) plan.push.push(s);

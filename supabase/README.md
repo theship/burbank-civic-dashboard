@@ -22,6 +22,9 @@ and clippings stay in the browser.
    bounded separately by the schema's caps (200 clippings per session,
    50 sessions per user).
 4. **Run the schema**: SQL Editor → paste all of `supabase/schema.sql` → Run.
+   (If you ran an earlier copy before Dec 18, 2026, re-run just the
+   `enforce_clipping_cap` function from it: the fixed version no longer
+   counts edits to an existing clipping against a full session.)
    It creates `research_sessions` + `clippings` with row-level security
    (only a user's own sign-in is ever served their rows) and the 200-per-
    session cap.

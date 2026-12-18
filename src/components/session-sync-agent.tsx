@@ -25,6 +25,7 @@ import {
   declineOrphans,
   dropSessions,
   markPushed,
+  mergeRemote,
   planSync,
   replacePlaceholder,
   resumeTarget,
@@ -73,7 +74,10 @@ let timer: number | undefined;
 
 function needsWork(): boolean {
   const s = loadStore();
-  return Boolean(s.uid) && (s.tombstones.length > 0 || s.sessions.some((x) => shouldSync(x, s.uid)));
+  return (
+    Boolean(s.uid) &&
+    (s.tombstones.some((t) => t.uid === s.uid) || s.sessions.some((x) => shouldSync(x, s.uid)))
+  );
 }
 
 function schedule(ms = 1200) {
@@ -82,23 +86,49 @@ function schedule(ms = 1200) {
   timer = window.setTimeout(() => void runSync(), ms);
 }
 
+class AccountChanged extends Error {}
+
+/**
+ * One tab syncs at a time: two tabs racing to insert the same new session
+ * would otherwise each create an account row.
+ */
 async function runSync(opts: { resume?: boolean } = {}) {
+  const locks = typeof navigator !== "undefined" ? navigator.locks : undefined;
+  if (locks) await locks.request("bc:session-sync", () => syncOnce(opts));
+  else await syncOnce(opts);
+}
+
+async function syncOnce(opts: { resume?: boolean }) {
   const sb = getSupabase();
-  if (!sb || !loadStore().uid) return;
+  // The account this pass works for, fixed for the whole pass: if anyone
+  // signs out or in meanwhile, the pass stops before its next write.
+  const uid = loadStore().uid;
+  if (!sb || !uid) return;
   if (inflight) {
     again = true;
     return;
   }
   inflight = true;
+  const same = () => {
+    if (loadStore().uid !== uid) throw new AccountChanged();
+  };
+  let failed = false;
   if (needsWork()) setState({ phase: "saving", note: null });
   try {
-    const tomb = loadStore().tombstones;
+    // The auth cookie must be this same account's — otherwise every RLS
+    // read comes back empty and would look like "deleted everywhere".
+    const { data: me } = await sb.auth.getUser();
+    if (me.user?.id !== uid) throw new AccountChanged();
+
+    const tomb = loadStore().tombstones.filter((t) => t.uid === uid).map((t) => t.id);
     if (tomb.length > 0) {
-      await deleteRemoteSessions(sb, tomb);
-      updateStore((s) => ({ ...s, tombstones: s.tombstones.filter((t) => !tomb.includes(t)) }));
+      const gone = await deleteRemoteSessions(sb, uid, tomb);
+      same();
+      updateStore((s) => ({ ...s, tombstones: s.tombstones.filter((t) => !(t.uid === uid && gone.includes(t.id))) }));
     }
 
     let remote = await fetchRemoteSessions(sb);
+    same();
     setState({ remote });
 
     if (opts.resume) {
@@ -106,6 +136,7 @@ async function runSync(opts: { resume?: boolean } = {}) {
       if (target) {
         setState({ phase: "loading" });
         const items = await fetchClippings(sb, target.id);
+        same();
         updateStore((s) => replacePlaceholder(applyPulled(s, target, items), target.id));
       }
     }
@@ -114,21 +145,41 @@ async function runSync(opts: { resume?: boolean } = {}) {
     updateStore((s) => dropSessions(s, plan.drop));
     for (const r of plan.pull) {
       const items = await fetchClippings(sb, r.id);
+      same();
       updateStore((s) => applyPulled(s, r, items));
     }
-    const uid = loadStore().uid as string;
-    if (plan.push.length > 0) {
+    for (const r of plan.merge) {
+      const items = await fetchClippings(sb, r.id);
+      same();
+      updateStore((s) => {
+        const local = s.sessions.find((x) => x.remoteId === r.id && x.owner === uid);
+        return local ? mergeRemote(s, local.key, r, items) : s;
+      });
+    }
+
+    // Push everything pending, one session at a time: a session the
+    // database refuses (a cap, a bad row) is reported, never a blocker for
+    // the others.
+    const toPush = loadStore().sessions.filter((x) => shouldSync(x, uid));
+    if (toPush.length > 0) {
       setState({ phase: "saving" });
-      for (const snap of plan.push) {
-        const res = await pushSession(sb, uid, snap);
-        updateStore((s) => markPushed(s, { ...snap, name: res.name }, res.id, res.updatedAt));
+      for (const snap of toPush) {
+        try {
+          const res = await pushSession(sb, uid, snap);
+          same();
+          updateStore((s) => markPushed(s, uid, { ...snap, name: res.name }, res.id, res.updatedAt));
+        } catch (e) {
+          if (e instanceof AccountChanged) throw e;
+          failed = true;
+        }
       }
       remote = await fetchRemoteSessions(sb);
+      same();
       setState({ remote });
     }
-    setState({ phase: "idle" });
-  } catch {
-    setState({ phase: "failed" });
+    setState({ phase: failed ? "failed" : "idle" });
+  } catch (e) {
+    setState({ phase: e instanceof AccountChanged ? "idle" : "failed" });
   } finally {
     inflight = false;
     if (again) {
@@ -142,7 +193,9 @@ async function runSync(opts: { resume?: boolean } = {}) {
 
 /** Make a session current, fetching it from the account if this device has no copy. */
 export async function openRemoteSession(r: RemoteSession): Promise<void> {
-  const mirrored = loadStore().sessions.find((s) => s.remoteId === r.id);
+  const uid = loadStore().uid;
+  if (!uid) return;
+  const mirrored = loadStore().sessions.find((s) => s.remoteId === r.id && s.owner === uid);
   if (mirrored) {
     updateStore((s) => switchTo(s, mirrored.key));
     return;
@@ -152,6 +205,7 @@ export async function openRemoteSession(r: RemoteSession): Promise<void> {
   setState({ phase: "loading", note: null });
   try {
     const items = await fetchClippings(sb, r.id);
+    if (loadStore().uid !== uid) return setState({ phase: "idle" });
     updateStore((s) => {
       const next = applyPulled(s, r, items);
       const key = next.sessions.find((x) => x.remoteId === r.id)?.key;

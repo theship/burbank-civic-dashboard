@@ -76,7 +76,7 @@ function switcherRows(store: Store, remote: RemoteSession[] | null): Row[] {
   const mirrored = new Set(local.map((s) => s.remoteId).filter(Boolean));
   const rows: (Row & { at: string })[] = local.map((s) => ({ kind: "local" as const, s, count: s.items.length, at: s.touchedAt }));
   for (const r of remote ?? []) {
-    if (!mirrored.has(r.id) && !store.tombstones.includes(r.id)) rows.push({ kind: "remote", r, at: r.updated_at });
+    if (!mirrored.has(r.id) && !store.tombstones.some((t) => t.id === r.id)) rows.push({ kind: "remote", r, at: r.updated_at });
   }
   return rows.sort((a, b) => (a.at < b.at ? 1 : -1));
 }
@@ -153,7 +153,8 @@ function ClippingsBody() {
         <div className="bg-surface-2 border border-edge rounded-lg px-4 py-3 text-sm text-ink-2 print:hidden" role="region" aria-label="Clippings saved while signed out">
           <p>
             {offerCount} clipping{offerCount === 1 ? " was" : "s were"} saved on this device while you were
-            signed out — add {offerCount === 1 ? "it" : "them"} to “{current.owner === store.uid ? current.name : "your latest session"}”?
+            signed out — add {offerCount === 1 ? "it" : "them"} to{" "}
+            {current.items.length + offerCount > SESSION_CAP ? "a new session (this one is too full)" : `“${current.name}”`}?
           </p>
           <div className="flex gap-2 mt-2">
             <button onClick={acceptOffer} className="text-xs bg-link text-page rounded px-2.5 py-1 hover:bg-accent-hover">
