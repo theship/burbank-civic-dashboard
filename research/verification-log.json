@@ -54,15 +54,15 @@
       "status": "ok"
     },
     "https://mediacitygroove.com/about/": {
-      "last": "2026-12-12",
+      "last": "2026-12-17",
       "status": "ok"
     },
     "https://members.aagla.org/news/editorial-news-alert-burbank-moves-forward-with-rent-caps-and-other-damaging-policies": {
-      "last": "2026-12-12",
-      "status": "ok"
+      "last": "2026-12-17",
+      "status": "blocked"
     },
     "https://myburbank.com/": {
-      "last": "2026-12-12",
+      "last": "2026-12-17",
       "status": "ok"
     },
     "https://myburbank.com/?p=123708": {
@@ -70,7 +70,7 @@
       "status": "ok"
     },
     "https://myburbank.com/?p=132560": {
-      "last": "2026-12-12",
+      "last": "2026-12-17",
       "status": "ok"
     },
     "https://myburbank.com/?p=136106": {
