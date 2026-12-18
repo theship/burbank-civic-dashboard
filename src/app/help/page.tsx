@@ -17,7 +17,7 @@ const VIEWS: { view: string; what: string; href: string }[] = [
   { view: "Act → Get involved", what: "Where to show up this month, how to speak at meetings, who to call about what.", href: "/get-involved" },
   { view: "Trust → Data & method", what: "What's current, what's stale, when each dataset changes next, and every dataset as JSON. We flag our own staleness.", href: "/trust" },
   { view: "Search (⌕)", what: "Finds people, committees, claims, and datasets — not the open web.", href: "/search" },
-  { view: "Your clippings", what: "Your private collection of clipped claims; exports with citations, including a printable brief. Saved on this device first.", href: "/clippings" },
+  { view: "Your clippings", what: "Your private collection of clipped claims; exports with citations, kept in named research sessions, including a PDF brief. Saved on this device first, then synced to your account when you're signed in.", href: "/clippings" },
 ];
 
 const SCENARIO: { step: string; detail: React.ReactNode }[] = [
@@ -142,8 +142,8 @@ export default function Help() {
           </p>
           <p>
             <strong className="text-ink">Your data is yours.</strong> Reading needs no account and is never
-            tracked — no analytics, no third-party scripts. Clippings stay on your device; an account,
-            which is invitation-only, exists solely to sync them. The policy in full — what this site
+            tracked — no analytics, no third-party scripts. Clippings are saved on your device first; an account,
+            which is invitation-only, exists solely to carry your research sessions across devices. The policy in full — what this site
             collects, what it never does, and the controls you hold — is{" "}
             <Link href="/trust/your-data" className="text-link underline">your data, explained</Link>.
           </p>
@@ -153,7 +153,7 @@ export default function Help() {
           </p>
           <p className="text-sm text-ink-3">
             What this site is not: it&apos;s unofficial, snapshot-dated, solo-maintained; no comments, no
-            tracking, and your clippings stay on your device.
+            tracking, and your clippings stay private to you.
           </p>
         </div>
       </Panel>

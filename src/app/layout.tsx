@@ -3,6 +3,7 @@ import Link from "next/link";
 import "./globals.css";
 import { AiNoteBanner } from "@/components/ai-note";
 import { SiteNav } from "@/components/nav";
+import { SessionSyncAgent } from "@/components/session-sync-agent";
 import { FreshnessLegend } from "@/components/ui";
 import { DOCS } from "@/lib/docs";
 import { getUpcomingMeetings, todayPacificYmd } from "@/lib/feeds";
@@ -44,6 +45,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full">
+        <SessionSyncAgent />
         <div className="lg:flex min-h-screen">
           <SiteNav
             docs={DOCS.map((d) => ({ slug: d.slug, title: d.title }))}

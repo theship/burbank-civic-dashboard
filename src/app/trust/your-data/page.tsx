@@ -5,7 +5,7 @@ import { Panel } from "@/components/ui";
 /**
  * The user-data policy. This page documents what the running code actually
  * does — supabase/schema.sql, supabase/notifications.sql, src/components/
- * clip.tsx and account-sync.tsx are the implementation it describes. If the
+ * clip.tsx, session-sync-agent.tsx and lib/sessions.ts are the implementation it describes. If the
  * code changes what it collects, this page changes in the same commit.
  */
 
@@ -21,14 +21,14 @@ export default function YourData() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Your data</h1>
         <p className="text-lede text-ink-2 mt-2 leading-relaxed">
-          The short version: reading is anonymous, your clippings live in
-          your own browser unless you choose otherwise, and we run no
+          The short version: reading is anonymous, your clippings are saved
+          in your own browser first and sync only to your own account, and we run no
           analytics, no trackers, and no ads. Nothing is ever sold or
           shared. The longer version follows, and it describes what the
           code actually does.
         </p>
         <p className="text-xs text-ink-3 mt-2">
-          Dated {`December 11, 2026`}. Changes to this policy are made in
+          Dated {`December 18, 2026`}. Changes to this policy are made in
           the same commit as the code they describe, so the{" "}
           <a
             href="https://github.com/theship/burbank-civic-dashboard/commits/main/src/app/trust/your-data/page.tsx"
@@ -59,20 +59,39 @@ export default function YourData() {
         <div className="text-sm text-ink-2 leading-relaxed flex flex-col gap-2">
           <p>
             When you clip something, the clipping is written to your own
-            browser&apos;s storage and nowhere else. It never leaves your
-            device unless you create an account and press &quot;Save to
-            account.&quot; Clearing your browser&apos;s site data deletes
-            local clippings completely; we could not recover them if we
-            wanted to, because we never had them.
+            browser&apos;s storage first — clipping never waits on a network.
+            Without an account, that is the only place it ever lives.
+            Clearing your browser&apos;s site data deletes local clippings
+            completely; we could not recover them if we wanted to, because
+            we never had them.
           </p>
           <p>
-            If you do sync, we store exactly what you see: the clipped
+            Signed in, your clippings are private to your account: they
+            follow from this device to your research session in the
+            site&apos;s database (Supabase) in the background, so you can
+            resume on any device. Clipping is the only act that writes to
+            your account — we store no reading history and no searches.
+            Clips you make while signed out stay on the device, and the
+            next time that account signs in you are asked once whether to
+            add them; they are never merged silently.
+          </p>
+          <p>
+            What syncs is exactly what you see: the clipped
             item&apos;s title, its page link on this site, its source
             citation, any note you wrote, and when you clipped it —
             organized into the named research sessions you created, capped
             at 50 sessions of 200 clippings. Deleting a clipping or session
             in the app deletes it from the database, and deleting your
             account deletes all of it, immediately and automatically.
+          </p>
+          <p>
+            Row-level security means the site serves your rows only to your
+            own sign-in; no other reader can ever see them. Like any hosted
+            service, the database operator (the maintainer) could
+            technically access stored rows — nothing you clip or write is
+            ever published, and no feature is built on reading it. If you
+            want research that never leaves your hands, export the file,
+            then delete the session.
           </p>
         </div>
       </Panel>

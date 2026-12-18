@@ -258,3 +258,21 @@ body {
 .doc strong {
   color: var(--color-ink);
 }
+
+/* ---- research brief print rules (design/research-sessions.md §3.2) ---- */
+@media print {
+  .brief {
+    color: #000;
+    font-size: 11pt;
+    max-width: 65ch;
+  }
+  .brief a {
+    color: #000;
+  }
+  /* URLs survive paper: every citation link's text IS its full URL
+     (src/components/brief.tsx), so nothing needs appending here. */
+  .brief-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
