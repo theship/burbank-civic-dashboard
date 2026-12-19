@@ -6,6 +6,12 @@ the line-by-line record is the public repository's commit history. How
 runs work — what updates automatically, what waits for human review, and
 what never changes — is explained in [operations.md](operations.md).
 
+## December 18, 2026 — nightly run
+
+- Re-verified three myBurbank citations, all reachable (HTTP 200) with matching headlines, no link rot, no entry text changed: the Olive Ave lane-reduction protest article (`?p=136106`), the article on complaints filed against BUSD board members (`?p=157732`), and the Council PTA Reflections ceremony article.
+- Feed scan: Granicus lists the Dec 22 council meeting and the Dec 24 Infrastructure Oversight Board as dark; no minutes for the Dec 14 or Dec 15 meetings are published yet (the minutes feed's newest item is a Planning Commission meeting of Oct 26). myBurbank's recent items contain no new documented council action beyond the mayor report already on the timeline. No timeline entries were added, so no `asOf` changed. results.lavote.gov and burbankca.gov were not fetched (bot challenge per data-feeds.md).
+- Carried flag for the owner (Tier B, not done): the Who's Who `nextChange` ("Dec 14, 2026 — new council seated") and mayor/vice mayor role text may need a dated edit.
+
 ## December 17, 2026 — nightly run
 
 - Re-verified three citations, all reachable with matching content, no link rot, no entry text changed: Media City Groove's About page (Fronnie Lewis, launched July 2010, no paywall), the myBurbank article on the Burbank Arts and Education Foundation's $100,026 presentation to BUSD (Nov 16, 2023), and the myBurbank home page.
