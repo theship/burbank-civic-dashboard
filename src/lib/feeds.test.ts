@@ -8,7 +8,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { parser, parseGranicusTitle, findBurbankContests, type LiveContest } from "./feeds";
+import { parser, parseGranicusTitle, findBurbankContests, parseWeather, type LiveContest } from "./feeds";
 
 const fx = (name: string) =>
   readFileSync(path.join(__dirname, "__fixtures__", name), "utf8");
@@ -108,5 +108,37 @@ describe("YouTube Atom fixture (2026-12-04)", () => {
     const entries = doc?.feed?.entry as { title?: unknown; link?: unknown }[];
     expect(Array.isArray(entries)).toBe(true);
     expect(entries.length).toBeGreaterThan(0);
+  });
+});
+
+describe("parseWeather staleness", () => {
+  const now = new Date("2026-12-21T17:00:00Z");
+  const obs = (ts: string, c: number | null = 15) =>
+    JSON.stringify({ properties: { timestamp: ts, temperature: { value: c } } });
+  const fc = JSON.stringify({
+    properties: {
+      periods: [
+        { name: "Sunday Night", shortForecast: "Clear", endTime: "2026-12-21T06:00:00-08:00" },
+        { name: "Monday", shortForecast: "Sunny", endTime: "2026-12-21T18:00:00-08:00" },
+      ],
+    },
+  });
+
+  it("uses a fresh observation and the first forecast period that hasn't ended", () => {
+    const w = parseWeather(obs("2026-12-21T16:53:00Z"), fc, null, now);
+    expect(w?.tempF).toBe(59);
+    expect(w?.observedAt).toBe("2026-12-21T16:53:00.000Z");
+    expect(w?.forecast).toBe("Monday: Sunny");
+  });
+
+  it("drops an observation older than three hours", () => {
+    const w = parseWeather(obs("2026-12-20T09:00:00Z"), fc, null, now);
+    expect(w?.tempF).toBeNull();
+    expect(w?.observedAt).toBeNull();
+  });
+
+  it("returns no forecast when every period has ended", () => {
+    const w = parseWeather(null, fc, null, new Date("2026-12-23T00:00:00Z"));
+    expect(w).toBeNull();
   });
 });

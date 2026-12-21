@@ -109,10 +109,10 @@ export const CONTRACTS: Record<string, TemporalContract> = {
     asOf: "December 11, 2026",
     trigger: "Group meeting rhythms re-verified quarterly.",
   },
-  meetings: { basis: "live-feed", trigger: "Granicus agenda RSS, fetched on view (cached ≤15 min)." },
-  news: { basis: "live-feed", trigger: "News RSS feeds, fetched on view (cached ≤15 min)." },
-  outages: { basis: "live-feed", trigger: "BWP outage JSON, fetched on view (cached ≤15 min)." },
-  weather: { basis: "live-feed", trigger: "NWS + Open-Meteo, fetched on view (cached ≤15 min)." },
+  meetings: { basis: "live-feed", trigger: "Granicus agenda RSS, refreshed in the browser on view (upstream cached ≤10 min)." },
+  news: { basis: "live-feed", trigger: "News RSS feeds, refreshed in the browser on view (upstream cached ≤10 min)." },
+  outages: { basis: "live-feed", trigger: "BWP outage JSON, refreshed in the browser on view (upstream cached ≤10 min)." },
+  weather: { basis: "live-feed", trigger: "NWS + Open-Meteo, refreshed in the browser on view (upstream cached ≤10 min)." },
 };
 
 /** The pill a dataset's contract renders as. */
