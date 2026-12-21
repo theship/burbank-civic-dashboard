@@ -6,6 +6,12 @@ the line-by-line record is the public repository's commit history. How
 runs work — what updates automatically, what waits for human review, and
 what never changes — is explained in [operations.md](operations.md).
 
+## December 20, 2026 — nightly run
+
+- Re-verified three citations, all reachable (HTTP 200) with matching content, no link rot, no entry text changed: the indivisibleCA27 "STOP AVELO Burbank" page, the Visit Burbank "About" page, and the Walk Bike Burbank About page (`?p=1840`).
+- Feed scan: Granicus still lists the Dec 22 council meeting and Dec 24 Infrastructure Oversight Board as dark; no minutes for the Dec 14 or Dec 15 meetings are published (the minutes feed's newest item is a Planning Commission meeting of Oct 26). myBurbank's newest items include the film permit fee discount program article, which gives no meeting date or vote, so nothing was added to the timeline. No dataset was edited, so no `asOf` changed. results.lavote.gov and burbankca.gov were not fetched (bot challenge per data-feeds.md).
+- Carried flag for the owner (Tier B, not done): the Who's Who `nextChange` ("Dec 14, 2026 — new council seated") and mayor/vice mayor role text may need a dated edit.
+
 ## December 19, 2026 — nightly run
 
 - Re-verified three citations, all reachable (HTTP 200) with matching content, no link rot, no entry text changed: the REALTOR Party success story on the Burbank Association of REALTORS and rent control, the LA County results text page (`results.lavote.gov/text-results/4348`, Burbank contests present), and the BRT for Burbank site.
