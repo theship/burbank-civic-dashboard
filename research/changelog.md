@@ -6,6 +6,13 @@ the line-by-line record is the public repository's commit history. How
 runs work — what updates automatically, what waits for human review, and
 what never changes — is explained in [operations.md](operations.md).
 
+## December 22, 2026 — nightly run
+
+- Re-verified three citations, all reachable (HTTP 200) with matching page titles, no link rot, no entry text changed: the Burbank Historical Society public events page, the Kiwanis Club of Burbank "About Our Club" page, and the Burbank Tenants Union 2026 candidate questionnaire page.
+- Marked the Burbank Noon Rotary home page `blocked`: its host returned a Cloudflare challenge ("Just a moment...", HTTP 403) to an automated client. Not circumvented; the citation stands for a person to verify.
+- Feed scan: Granicus still lists the Dec 22 council meeting and Dec 24 Infrastructure Oversight Board as dark; no minutes for the Dec 14 or Dec 15 meetings are published (the minutes feed's newest item is a Planning Commission meeting of Oct 26). myBurbank's newest items give no new documented council vote or action beyond what is on the timeline, so nothing was added. No dataset was edited, so no `asOf` changed. results.lavote.gov and burbankca.gov were not fetched (bot challenge per data-feeds.md).
+- Carried flag for the owner (Tier B, not done): the Who's Who `nextChange` ("Dec 14, 2026 — new council seated") and mayor/vice mayor role text may need a dated edit.
+
 ## December 21, 2026 — nightly run
 
 - Re-verified three citations, all reachable (HTTP 200) with matching content, no link rot, no entry text changed: the Burbank Chamber of Commerce home page, its Board of Directors page, and the BurbankFairHousing home page.
