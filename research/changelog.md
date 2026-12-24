@@ -6,6 +6,12 @@ the line-by-line record is the public repository's commit history. How
 runs work — what updates automatically, what waits for human review, and
 what never changes — is explained in [operations.md](operations.md).
 
+## December 23, 2026 — nightly run
+
+- Re-verified three citations, all reachable (HTTP 200) with matching page titles, no link rot, no entry text changed: the Burbank Water and Power home page, the CTA "Burbank: Site Structures That Build Power" article, and the Burbank Temporary Aid Center volunteer page on GiveGab.
+- Feed scan: Granicus lists the Dec 22 council meeting and Dec 24 Infrastructure Oversight Board as dark; still no minutes for the Dec 14 or Dec 15 meetings (the minutes feed's newest item is a Planning Commission meeting of Oct 26). myBurbank's newest items (through Dec 23) give no new documented council vote or action, so nothing was added to the timeline. No dataset was edited, so no `asOf` changed. results.lavote.gov and burbankca.gov were not fetched (bot challenge per data-feeds.md).
+- Carried flag for the owner (Tier B, not done): the Who's Who `nextChange` ("Dec 14, 2026 — new council seated") and mayor/vice mayor role text may need a dated edit.
+
 ## December 22, 2026 — nightly run
 
 - Re-verified three citations, all reachable (HTTP 200) with matching page titles, no link rot, no entry text changed: the Burbank Historical Society public events page, the Kiwanis Club of Burbank "About Our Club" page, and the Burbank Tenants Union 2026 candidate questionnaire page.
