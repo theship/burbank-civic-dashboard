@@ -212,38 +212,79 @@ export type Weather = {
   tempF: number | null;
   forecast: string | null;
   aqi: number | null;
+  /** ISO time of the KBUR observation the temperature came from */
+  observedAt: string | null;
 };
 
-export async function getWeather(): Promise<Weather | null> {
-  const [obsText, fcText, aqText] = await Promise.all([
-    get("https://api.weather.gov/stations/KBUR/observations/latest", 1800),
-    get("https://api.weather.gov/gridpoints/LOX/154,51/forecast", 1800),
-    get(
-      "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=34.18&longitude=-118.31&current=us_aqi",
-      1800,
-    ),
-  ]);
+/** Observations older than this are dropped rather than shown as "now". */
+const MAX_OBS_AGE_MS = 3 * 60 * 60 * 1000;
+
+/**
+ * Pure parser for the three weather payloads, so staleness rules are
+ * testable. NWS sometimes serves an old observation or a forecast whose
+ * first period has already ended; neither may be presented as current.
+ */
+export function parseWeather(
+  obsText: string | null,
+  fcText: string | null,
+  aqText: string | null,
+  now: Date = new Date(),
+): Weather | null {
+  const t = now.getTime();
+  let tempF: number | null = null;
+  let observedAt: string | null = null;
   try {
-    let tempF: number | null = null;
     if (obsText) {
-      const c = JSON.parse(obsText)?.properties?.temperature?.value;
-      if (typeof c === "number") tempF = Math.round((c * 9) / 5 + 32);
+      const props = JSON.parse(obsText)?.properties;
+      const c = props?.temperature?.value;
+      const ts = Date.parse(String(props?.timestamp ?? ""));
+      if (typeof c === "number" && Number.isFinite(ts) && t - ts <= MAX_OBS_AGE_MS) {
+        tempF = Math.round((c * 9) / 5 + 32);
+        observedAt = new Date(ts).toISOString();
+      }
     }
-    let forecast: string | null = null;
+  } catch {
+    /* fail soft */
+  }
+  let forecast: string | null = null;
+  try {
     if (fcText) {
-      const p = JSON.parse(fcText)?.properties?.periods?.[0];
-      if (p) forecast = `${p.name}: ${p.shortForecast}`;
+      const periods = JSON.parse(fcText)?.properties?.periods;
+      if (Array.isArray(periods)) {
+        // First period that hasn't ended yet, not blindly periods[0].
+        const p = periods.find((x) => {
+          const end = Date.parse(String(x?.endTime ?? ""));
+          return Number.isFinite(end) && end > t;
+        });
+        if (p?.name && p?.shortForecast) forecast = `${p.name}: ${p.shortForecast}`;
+      }
     }
-    let aqi: number | null = null;
+  } catch {
+    /* fail soft */
+  }
+  let aqi: number | null = null;
+  try {
     if (aqText) {
       const v = JSON.parse(aqText)?.current?.us_aqi;
       if (typeof v === "number") aqi = Math.round(v);
     }
-    if (tempF === null && forecast === null && aqi === null) return null;
-    return { tempF, forecast, aqi };
   } catch {
-    return null;
+    /* fail soft */
   }
+  if (tempF === null && forecast === null && aqi === null) return null;
+  return { tempF, forecast, aqi, observedAt };
+}
+
+export async function getWeather(): Promise<Weather | null> {
+  const [obsText, fcText, aqText] = await Promise.all([
+    get("https://api.weather.gov/stations/KBUR/observations/latest", 600),
+    get("https://api.weather.gov/gridpoints/LOX/154,51/forecast", 600),
+    get(
+      "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=34.18&longitude=-118.31&current=us_aqi",
+      600,
+    ),
+  ]);
+  return parseWeather(obsText, fcText, aqText);
 }
 
 /* ---------------- Election results (LA County RR/CC JSON) ---------------- */
