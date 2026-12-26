@@ -22,6 +22,9 @@ and clippings stay in the browser.
    bounded separately by the schema's caps (200 clippings per session,
    50 sessions per user).
 4. **Run the schema**: SQL Editor → paste all of `supabase/schema.sql` → Run.
+   (If you ran an earlier copy before Dec 18, 2026, re-run just the
+   `enforce_clipping_cap` function from it: the fixed version no longer
+   counts edits to an existing clipping against a full session.)
    It creates `research_sessions` + `clippings` with row-level security
    (only a user's own sign-in is ever served their rows) and the 200-per-
    session cap.
@@ -56,8 +59,15 @@ and clippings stay in the browser.
 
 - `/login` — email + password only, no signup, no password reset UI
   (reset by re-inviting from the dashboard).
-- `/clippings` — stays local-first; signed in, it adds "Save session to
-  account" and a resume list. Sync failure never touches local data.
+- `/clippings` — stays local-first: every clip lands in the current
+  research session on the device instantly. Signed in, sessions sync in
+  the background (`src/components/session-sync-agent.tsx`), the switcher
+  lists every session in the account, and a fresh device resumes the
+  last-active one. Clips made while signed out are offered to the account
+  once, never merged silently. Sync failure never touches local data.
+- `/clippings/[id]` and `/clippings/[id]/brief` — one session, server-
+  rendered from the reader's own rows (works with JavaScript off); the
+  brief prints to PDF through the browser.
 - `src/proxy.ts` — refreshes the auth cookie on each request; enforces the
   gate only when `NEXT_PUBLIC_SITE_GATE=invite`.
 

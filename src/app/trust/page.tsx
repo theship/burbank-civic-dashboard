@@ -163,8 +163,8 @@ export default function Trust() {
         <p className="text-sm text-ink-2 max-w-3xl">
           Reading this site requires no account and leaves no trail here:
           there are no analytics, no trackers, and no third-party scripts.
-          Clippings you collect stay on your device. An account exists only
-          to sync them, is invitation-only, and holds an email address and
+          Clippings you collect are saved on your device first. An account exists only
+          to carry them across devices as research sessions, is invitation-only, and holds an email address and
           nothing else. The policy in full — what we collect, what we never
           do, and the controls you hold — is the single page{" "}
           <Link href="/trust/your-data" className="text-link underline hover:text-accent-hover">
