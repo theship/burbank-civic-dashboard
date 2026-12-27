@@ -6,6 +6,12 @@ the line-by-line record is the public repository's commit history. How
 runs work — what updates automatically, what waits for human review, and
 what never changes — is explained in [operations.md](operations.md).
 
+## December 26, 2026 — nightly run
+
+- Re-verified three citations, all reachable (HTTP 200) with matching page titles, no link rot, no entry text changed: the Assemblymember Nick Schultz AD44 official site, the Burbank Tenants Union Action Network group page, and the Animation Guild home page.
+- Feed scan: Granicus lists the Dec 29 council meeting as dark and the Dec 28 Planning Commission as canceled; still no minutes for the Dec 14 or Dec 15 meetings (the minutes feed's newest item is a Planning Commission meeting of Oct 26). myBurbank's newest items (through Dec 25) give no new documented council vote or action, so nothing was added to the timeline. No dataset was edited, so no `asOf` changed. results.lavote.gov and burbankca.gov were not fetched (bot challenge per data-feeds.md).
+- Carried flag for the owner (Tier B, not done): the Who's Who `nextChange` ("Dec 14, 2026 — new council seated") and mayor/vice mayor role text may need a dated edit.
+
 ## December 25, 2026 — nightly run
 
 - Re-verified three citations, all reachable (HTTP 200) with matching page titles, no link rot, no entry text changed: the Magnolia Park Merchants Association merchants page, the YIMBY Law "Sues City of Burbank" press release, and the YIMBY Action Mike Van Gorder endorsement page.
