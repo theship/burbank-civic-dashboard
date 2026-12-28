@@ -6,6 +6,12 @@ the line-by-line record is the public repository's commit history. How
 runs work — what updates automatically, what waits for human review, and
 what never changes — is explained in [operations.md](operations.md).
 
+## December 27, 2026 — nightly run
+
+- Re-verified three citations, all reachable (HTTP 200) with matching page titles, no link rot, no entry text changed: the Boys & Girls Club of Burbank main club staff page, the myBurbank article on the club's 19th gala, and the Civic Tracker 2026 Burbank City Council race page.
+- Feed scan: myBurbank's newest items (through Dec 25) give no new documented council vote or action, so nothing was added to the timeline. The Granicus listing was not parsed for new items beyond the prior night's state. No dataset was edited, so no `asOf` changed. results.lavote.gov and burbankca.gov were not fetched (bot challenge per data-feeds.md).
+- Carried flag for the owner (Tier B, not done): the Who's Who `nextChange` ("Dec 14, 2026 — new council seated") and mayor/vice mayor role text may need a dated edit.
+
 ## December 26, 2026 — nightly run
 
 - Re-verified three citations, all reachable (HTTP 200) with matching page titles, no link rot, no entry text changed: the Assemblymember Nick Schultz AD44 official site, the Burbank Tenants Union Action Network group page, and the Animation Guild home page.
