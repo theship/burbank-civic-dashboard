@@ -24,6 +24,7 @@ import { MATTERS, MATTERS_NOTE } from "@/data/accountability";
 import { SCOREBOARD, SCOREBOARD_NOTE, VERDICT_META } from "@/data/ontrack";
 import { CivicOrbit } from "@/components/CivicOrbit";
 import { ClipButton } from "@/components/clip";
+import { LiveWeather } from "@/components/live-weather";
 import {
   Panel,
   Tile,
@@ -107,15 +108,9 @@ export default async function Desk() {
           whether the government is on track, every claim linked to its source.
         </p>
         <p className="text-xs text-ink-3 mt-2">
-          Live tiles pull public feeds; everything else is a cited snapshot as of {AS_OF}.{" "}
-          {weather && (
-            <span className="tabular-nums">
-              · {weather.tempF !== null ? `${weather.tempF}°F` : ""}
-              {weather.aqi != null && ` · AQI ${weather.aqi} (${weather.aqi <= 50 ? "good" : weather.aqi <= 100 ? "moderate" : "unhealthy+"})`}
-              {weather.forecast ? ` · ${weather.forecast}` : ""}
-            </span>
-          )}
+          Live tiles pull public feeds; everything else is a cited snapshot as of {AS_OF}.
         </p>
+        <LiveWeather initial={weather} />
       </div>
 
       {/* ---- the daily brief ---- */}
