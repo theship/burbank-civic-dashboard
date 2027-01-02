@@ -28,7 +28,7 @@ create table if not exists public.clippings (
   client_id text not null check (char_length(client_id) between 1 and 2400),
   title text not null check (char_length(title) between 1 and 300),
   -- hrefs are same-site paths; sources are http(s) citations
-  href text not null check (char_length(href) <= 2048 and href like '/%' and href not like '//%'),
+  href text not null check (char_length(href) <= 2048 and href like '/%' and substr(href, 2, 1) not in ('/', E'\\')),
   source text check (source is null or (char_length(source) <= 2048 and source ~ '^https?://')),
   as_of text check (as_of is null or char_length(as_of) <= 60),
   note text check (note is null or char_length(note) <= 1000),
@@ -65,6 +65,12 @@ create or replace function public.enforce_clipping_cap()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
   perform 1 from public.research_sessions where id = new.session_id for update;
+  -- An upsert (INSERT … ON CONFLICT DO UPDATE) fires this trigger even when
+  -- the row already exists and only its note or order changes; that is not
+  -- a new clipping, so it must not count against a full session.
+  if exists (select 1 from public.clippings where session_id = new.session_id and client_id = new.client_id) then
+    return new;
+  end if;
   if (select count(*) from public.clippings where session_id = new.session_id) >= 200 then
     raise exception 'session is full (200 clippings) — export or delete first';
   end if;
